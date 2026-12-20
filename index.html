@@ -835,7 +835,7 @@ function renderGallery(){
   $('#galleryCount').textContent = GALLERY.length + ' 张 · 开放许可';
   box.innerHTML = GALLERY.map(g => `
     <figure class="g-card">
-      <div class="g-shot"><img src="${esc(g.img)}" alt="${esc(g.alt)}" loading="lazy"></div>
+      <div class="g-shot"><img src="${esc(g.img)}" alt="${esc(g.alt)}"></div>
       <figcaption class="g-body">
         <h3>${esc(g.name)}</h3>
         <p>${esc(g.note)}</p>
