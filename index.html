@@ -155,8 +155,10 @@ h2{font-size:clamp(23px,2.8vw,32px);letter-spacing:-.025em;margin:9px 0 8px;font
 .look{font-size:13px;color:#b9c4d4;margin:0 0 14px}
 .score{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:10px;
   border-top:1px dashed var(--line);padding-top:12px;font-size:13px;color:#dbe3ee}
-.score b{font-size:15px;color:var(--accent);letter-spacing:.02em;font-weight:900;white-space:nowrap}
-.score small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.score b{font-size:15px;color:var(--accent);letter-spacing:.02em;font-weight:900;white-space:nowrap;
+  flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.score small{display:block;font-size:11px;color:var(--muted);font-weight:400;text-align:right;
+  flex:0 1 auto;max-width:46%;line-height:1.4}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:14px;padding:40px 0}
 
 /* 资讯列表 */
@@ -305,14 +307,76 @@ h2{font-size:clamp(23px,2.8vw,32px);letter-spacing:-.025em;margin:9px 0 8px;font
 .g-credit a:hover{color:var(--accent)}
 
 footer{border-top:1px solid var(--line);margin-top:20px}
-.foot{max-width:1180px;margin:0 auto;padding:34px 24px 46px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.foot p{margin:0;font-size:12.5px;color:#66738a;max-width:52ch}
+.foot{max-width:1180px;margin:0 auto;padding:36px 24px 46px;display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.foot-main{max-width:56ch}
+.foot-main .logo{font-size:14px;margin-bottom:10px}
+.foot p{margin:0 0 8px;font-size:12.5px;color:#66738a;line-height:1.85}
+.foot-tech{color:#4f5b6d !important;font-size:11.5px !important}
+.foot-qr{display:flex;flex-direction:column;align-items:center;gap:7px}
+.foot-qr img{width:104px;height:104px;border-radius:10px;border:1px solid var(--line);background:#fff;object-fit:contain}
+.foot-qr span{font-size:11px;color:#5f6c80}
 
 /* toast */
 #toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
   background:var(--accent);color:#0b1016;font-size:13px;font-weight:700;padding:10px 20px;border-radius:999px;
   transition:.26s;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== 赛事卡片 · 配图版 ===== */
+.card{padding:0}
+.ev-shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0d1219;border-bottom:1px solid var(--line)}
+.ev-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.2,.7,.3,1);filter:saturate(.92)}
+.card:hover .ev-shot img{transform:scale(1.045)}
+.ev-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,17,0) 45%,rgba(8,11,17,.85) 100%)}
+.shot-tag{position:absolute;left:13px;right:13px;bottom:11px;z-index:2;display:flex;align-items:center;gap:7px}
+.ev-round{font-size:10.5px;letter-spacing:.1em;color:#d3dded;background:rgba(255,255,255,.12);
+  backdrop-filter:blur(8px);border-radius:6px;padding:3px 8px;font-weight:700}
+.ev-live{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:#fff;
+  background:rgba(255,72,50,.92);border-radius:6px;padding:3px 8px;letter-spacing:.04em}
+.ev-live i{width:5px;height:5px;border-radius:50%;background:#fff;animation:pulse 1.15s infinite}
+@keyframes pulse{50%{opacity:.2}}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.card-body .score{margin-top:auto}
+
+/* ===== 头条焦点卡 ===== */
+.ev-feature{display:grid;grid-template-columns:1.08fr .92fr;border:1px solid var(--line);border-radius:18px;
+  overflow:hidden;margin-bottom:20px;background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  text-decoration:none;transition:.22s;position:relative}
+.ev-feature:hover{border-color:rgba(212,247,95,.32);box-shadow:0 22px 54px rgba(0,0,0,.55);transform:translateY(-2px)}
+.ev-feature .fx{position:relative;overflow:hidden;min-height:238px;background:#0d1219}
+.ev-feature .fx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ev-feature:hover .fx img{transform:scale(1.04)}
+.ev-feature .fx::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,11,17,.1),rgba(17,22,33,.55))}
+.ev-feature .fb{padding:24px 26px;display:flex;flex-direction:column;gap:9px;justify-content:center}
+.ev-feature .fk{font-size:10.5px;letter-spacing:.22em;color:var(--accent);font-weight:700}
+.ev-feature h3{margin:0;font-size:20px;line-height:1.35;letter-spacing:-.015em}
+.ev-feature .meta{margin:0;font-size:12px}
+.ev-feature .look{margin:0;font-size:13px;color:#b9c4d4;line-height:1.7}
+.ev-feature .score{border-top:1px dashed var(--line);padding-top:11px;margin-top:4px;display:flex;
+  align-items:baseline;justify-content:space-between;gap:10px;font-size:12px;color:#dbe3ee}
+.ev-feature .score b{font-size:16px;color:var(--accent);font-weight:900;letter-spacing:.01em}
+.ev-feature .score small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+
+/* ===== 分盘表 ===== */
+.result-list{margin:20px 0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.015)}
+.result-row{display:flex;gap:13px;align-items:baseline;padding:11px 15px;border-top:1px solid var(--line)}
+.result-row:first-child{border-top:none}
+.result-row .no{font-size:11px;font-weight:700;color:var(--accent);min-width:24px;letter-spacing:.04em}
+.result-row .who{font-size:13.5px;color:#dfe7f1;flex:1;line-height:1.6}
+.result-row .set{font-size:11.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.result-cap{font-size:11px;letter-spacing:.16em;color:#5f6c80;text-transform:uppercase;margin:24px 0 2px}
+.hero-shot{margin:0 0 22px;border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative}
+.hero-shot img{width:100%;display:block;aspect-ratio:16/8;object-fit:cover}
+.hero-shot .cap{position:absolute;right:10px;bottom:9px;font-size:10.5px;color:#9fadc0;background:rgba(8,11,17,.72);
+  border-radius:5px;padding:2px 7px}
+.tag-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+
+/* ===== 文章缩略图 ===== */
+.news-card{display:grid;grid-template-columns:1fr 178px;gap:20px;align-items:center}
+.news-thumb{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#0d1219;border:1px solid var(--line)}
+.news-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;filter:saturate(.9)}
+.news-card:hover .news-thumb img{transform:scale(1.05)}
+.news-card .more{margin-top:12px}
 
 @media(max-width:960px){
   .hero-in{grid-template-columns:1fr;gap:34px;padding:56px 22px 48px}
@@ -325,6 +389,9 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .stat:nth-child(3){border-left:none}
   .stat:nth-child(n+3){border-top:1px solid var(--line)}
   .nav-links{gap:16px}
+  .ev-feature{grid-template-columns:1fr}
+  .ev-feature .fx{min-height:190px;aspect-ratio:16/9}
+  .news-card{grid-template-columns:1fr 140px;gap:16px}
 }
 @media(max-width:760px){
   .nav-in{flex-wrap:wrap;gap:8px 10px}
@@ -340,6 +407,11 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .search input{width:100%}
   .section{padding:44px 18px}
   .detail{padding:20px 18px 50px}
+  .news-card{grid-template-columns:1fr;gap:12px}
+  .news-thumb{aspect-ratio:16/9;order:-1}
+  .ev-feature h3{font-size:17.5px}
+  .result-row{flex-wrap:wrap;gap:4px 10px}
+  .result-row .set{width:100%;padding-left:37px}
 }
 </style>
 </head>
@@ -428,7 +500,7 @@ footer{border-top:1px solid var(--line);margin-top:20px}
       <div>
         <span class="kicker">Latest Journal</span>
         <h2>最新观察</h2>
-        <p>每天一篇，全部原创。</p>
+        <p>每天 2—3 篇，全部原创。</p>
       </div>
       <a class="btn btn-ghost btn-sm" href="#/news">全部文章 →</a>
     </div>
@@ -456,9 +528,9 @@ footer{border-top:1px solid var(--line);margin-top:20px}
       <div>
         <span class="kicker">Match Feed</span>
         <h2>赛事速递</h2>
-        <p>按赛事级别筛选、按关键词搜索。点任意一条进入单场详情。</p>
+        <p>按赛事级别筛选、按关键词搜索。每条都带配图、轮次和分盘比分，点任意一条进入单场详情。</p>
       </div>
-      <span class="pill">示例数据 · 接入真实赛果后替换</span>
+      <span class="pill">赛果来自公开渠道 · 只写能核实的比分</span>
     </div>
     <div class="toolbar">
       <button class="chip" data-cat="全部" aria-pressed="true">全部</button>
@@ -467,7 +539,12 @@ footer{border-top:1px solid var(--line);margin-top:20px}
       <button class="chip" data-cat="国内" aria-pressed="false">国内赛事</button>
       <div class="search"><input id="q" type="search" placeholder="搜索选手、城市、赛事…" aria-label="搜索赛事"></div>
     </div>
+    <div id="evFeature"></div>
     <div class="grid" id="eventGrid"></div>
+    <div class="copyright">
+      <b>配图说明</b>
+      <p>赛事卡片的配图是本站自行生成的氛围插图，不是赛场实拍，也不含任何运动员肖像；分盘比分与对阵信息来自公开赛果，仅作事实引用。</p>
+    </div>
   </div>
 </section>
 
@@ -485,7 +562,7 @@ footer{border-top:1px solid var(--line);margin-top:20px}
       <div>
         <span class="kicker">Journal</span>
         <h2>资讯观察</h2>
-        <p>每天一篇原创短评：拿一场比赛或一个技术争议，讲清一个道理。不转载、不改写，事实统一标注来源。</p>
+        <p>每天 2—3 篇原创短评：拿一场比赛或一个技术争议，讲清一个道理。不转载、不改写，事实统一标注来源。</p>
       </div>
       <span class="pill" id="newsCount">共 3 篇</span>
     </div>
@@ -697,8 +774,15 @@ footer{border-top:1px solid var(--line);margin-top:20px}
 
 <footer>
   <div class="foot">
-    <p>乒乓研习社 · 原创乒乓球主题站。内容由 <code>data/</code> 下的 JSON 驱动，赛事卡片为结构示例，接入真实赛果后替换即可。</p>
-    <p>纯 HTML / CSS / 原生 JS · 无框架 · 无后端 · 可离线打开</p>
+    <div class="foot-main">
+      <a class="logo" href="#/"><img class="brand" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MebAbHpbho7lxkxemUlciLYVnmh" alt="乒乓研习社">乒乓研习社</a>
+      <p>业余选手的乒乓球研习室。赛事速递只写能从公开渠道核实的对阵与比分；文章与观点均为原创；配图是本站自行生成的插图或开放许可图片，不含运动员肖像。</p>
+      <p class="foot-tech">纯 HTML / CSS / 原生 JS · 单文件 · 无框架 · 无后端 · 托管成本 0 元</p>
+    </div>
+    <div class="foot-qr">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/I2yKb1sbioFKhpxuoX1cGfbMnLe" alt="扫码访问乒乓研习社">
+      <span>手机扫码打开</span>
+    </div>
   </div>
 </footer>
 
@@ -708,84 +792,301 @@ footer{border-top:1px solid var(--line);margin-top:20px}
 /* ===== 数据：改这里就是更新网站 ===== */
 const EVENTS = [
   {
-    "cat": "世界大赛",
+    "cat": "国内",
     "status": "done",
-    "title": "世界乒乓球团体锦标赛 · 男团决赛",
-    "place": "多哈 · 阿斯拜尔体育馆",
-    "date": "12.18 20:00",
-    "look": "双打先声夺人，第三单打是胜负手；看接发球轮次怎么排。",
-    "score": "中国 3 : 1 德国",
-    "scoreLabel": "已完赛"
-  },
-  {
-    "cat": "世界大赛",
-    "status": "done",
-    "title": "世界乒乓球团体锦标赛 · 女团决赛",
-    "place": "多哈 · 阿斯拜尔体育馆",
-    "date": "12.17 17:00",
-    "look": "前三板压制力决定节奏，注意对手的反手拧拉落点。",
-    "score": "中国 3 : 0 日本",
-    "scoreLabel": "已完赛"
-  },
-  {
-    "cat": "WTT",
-    "status": "live",
-    "title": "WTT 总决赛 · 男单 1/4 决赛",
-    "place": "多哈 · 卢塞尔体育馆",
-    "date": "今天 19:00",
-    "look": "两位都是反手体系，谁先变直线谁先起势。",
-    "score": "2 : 2",
-    "scoreLabel": "第 5 局进行中"
-  },
-  {
-    "cat": "WTT",
-    "status": "next",
-    "title": "WTT 总决赛 · 女单半决赛",
-    "place": "多哈 · 卢塞尔体育馆",
-    "date": "明天 20:00",
-    "look": "看相持段谁能先把球顶到对方反手大角。",
-    "score": "未开赛",
-    "scoreLabel": "待开赛"
-  },
-  {
-    "cat": "WTT",
-    "status": "done",
-    "title": "WTT 球星挑战赛 · 混双决赛",
-    "place": "卢布尔雅那",
-    "date": "12.07 22:00",
-    "look": "男选手侧身抢攻的时机，是混双最值得学的一课。",
-    "score": "3 : 0",
-    "scoreLabel": "直落三局"
+    "round": "男团决赛",
+    "title": "全国锦标赛 · 男团决赛",
+    "place": "福州 · 海峡奥体中心",
+    "date": "12.20 19:00",
+    "look": "第一盘三局全部落在两分之内，谁先顶住 10 平，谁就定下了整场的语气。",
+    "final": "浙江 3 : 0 广东",
+    "scoreLabel": "浙江队史首个男团冠军",
+    "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VnzSbb3Jlox7E6xgWErcao55n7e",
+    "results": [
+      {
+        "no": "1",
+        "who": "于继宁（浙）3-0 周启豪（粤）",
+        "set": "12-10、11-9、13-11"
+      },
+      {
+        "no": "2",
+        "who": "向鹏（浙）3-1 林高远（粤）",
+        "set": "8-11、11-9、11-9、11-3"
+      },
+      {
+        "no": "3",
+        "who": "夏易正（浙）3-1 黄旭男（粤）",
+        "set": "5-11、11-8、11-8、11-6"
+      }
+    ],
+    "note": "广东教练张超赛后说得很坦白：王楚钦、梁靖崑没有参赛，不少强队阵容都不完整，纸面上广东数一数二，进决赛在意料之中，但今天浙江打得更好。这句话也解释了这届男团的成色——主力被集体抽走之后，比的不再是谁有一号位，而是谁的三个人都能交付。",
+    "tags": [
+      "全锦赛",
+      "男团",
+      "浙江"
+    ]
   },
   {
     "cat": "国内",
     "status": "done",
-    "title": "全国锦标赛 · 男单决赛",
-    "place": "成都",
-    "date": "12.14 19:30",
-    "look": "直板横打在近台的连续压制，七局拉满。",
-    "score": "4 : 3",
-    "scoreLabel": "七局大战"
+    "round": "女团决赛",
+    "title": "全国锦标赛 · 女团决赛",
+    "place": "福州 · 海峡奥体中心",
+    "date": "12.20 15:00",
+    "look": "三盘九局一局没丢，江苏不是靠谁爆分赢的，是三盘都没让对手摸到决胜局。",
+    "final": "甘肃 0 : 3 江苏李宁女一队",
+    "scoreLabel": "女团冠军 · 九局未失",
+    "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OUr7bYEguoN4Fsx2ZA7cNlLUn6L",
+    "results": [
+      {
+        "no": "1",
+        "who": "石洵瑶（苏）3-0 刘高阳（甘）",
+        "set": "12-10、11-8、11-7"
+      },
+      {
+        "no": "2",
+        "who": "蒯曼（苏）3-0 车晓曦（甘）",
+        "set": "11-6、11-8、11-2"
+      },
+      {
+        "no": "3",
+        "who": "赵王琪（苏）3-0 迟歌（甘）",
+        "set": "11-9、11-8、11-8"
+      }
+    ],
+    "note": "半决赛两队都是零封晋级（苏队 3-0 河南、甘队 3-0 湖北），所以决赛的一边倒更值得看：甘肃三盘的单局得分几乎都停在 8 分上下，差距不在相持回合，而在前三板谁先启动。",
+    "tags": [
+      "全锦赛",
+      "女团",
+      "江苏"
+    ]
+  },
+  {
+    "cat": "国内",
+    "status": "done",
+    "round": "女单正赛首轮",
+    "title": "全国锦标赛 · 女单首轮",
+    "place": "福州 · 海峡奥体中心",
+    "date": "12.19 20:30",
+    "look": "卫冕冠军碰上国际赛场没有排名的 20 岁小将，五局里被两次拉开分差。",
+    "final": "王一朵 3 : 2 刘炜珊",
+    "scoreLabel": "卫冕冠军首轮出局",
+    "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RCosbXUzQoFpuExTbuZcI2BqnGh",
+    "results": [
+      {
+        "no": "1-5",
+        "who": "王一朵（陕）3-2 刘炜珊（津）",
+        "set": "11-2、8-11、11-9、7-11、11-8"
+      }
+    ],
+    "note": "王一朵首局 11-2 直接压住节奏，被追平两次也没乱，决胜局 8 平后连拿 3 分。刘炜珊前一天在女团 1/8 决赛刚被石洵瑶决胜局绝杀、天津 0-3 出局——两天两场五局全负，问题不在体能。",
+    "tags": [
+      "全锦赛",
+      "女单",
+      "爆冷"
+    ]
+  },
+  {
+    "cat": "国内",
+    "status": "done",
+    "round": "男团半决赛",
+    "title": "全国锦标赛 · 男团半决赛",
+    "place": "福州 · 海峡奥体中心",
+    "date": "12.19 19:00",
+    "look": "北京碰浙江，两边都没有绝对一号位，拼的是阵容厚度，最后是浙江把比分咬住了。",
+    "final": "浙江 晋级决赛",
+    "scoreLabel": "北京止步四强",
+    "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UUtebwuWFoBJFLxkWsPcTUZmnIc",
+    "note": "这场没有留下完整的分盘记录，但结果很关键：19 日定下的决赛对阵是浙江对广东，北京被挡在门外。缺了主力的团体赛，比的是谁能把第三、第四盘守住，而这恰恰是最缺经验的位置。",
+    "tags": [
+      "全锦赛",
+      "男团",
+      "半决赛"
+    ]
+  },
+  {
+    "cat": "国内",
+    "status": "done",
+    "round": "女团半决赛",
+    "title": "全国锦标赛 · 女团半决赛",
+    "place": "福州 · 海峡奥体中心",
+    "date": "12.19 15:00",
+    "look": "两场都是 3-0，看点在第三盘：谁的三单先松，谁就得把主力再拉回来打第四盘。",
+    "final": "河南 0:3 苏队 · 湖北 0:3 甘队",
+    "scoreLabel": "两队零封晋级决赛",
+    "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YP3LbCg0kop9g0xsr36cpFYNnBc",
+    "note": "湖北前一天刚靠范姝涵两盘全胜淘汰广东，一天之后被甘肃零封。团体赛的稳定性比单点爆发更值钱：能连着两天把三盘都打完整，才是强队的标志。",
+    "tags": [
+      "全锦赛",
+      "女团",
+      "半决赛"
+    ]
+  },
+  {
+    "cat": "国内",
+    "status": "done",
+    "round": "女团 1/4 决赛",
+    "title": "全国锦标赛 · 女团八进四（苏沪）",
+    "place": "福州 · 海峡奥体中心",
+    "date": "12.18 19:30",
+    "look": "五盘拉满，两队一号单打各打两场，第四盘蒯曼零封陈熠是整个系列赛的转折。",
+    "final": "上海 2 : 3 苏队",
+    "scoreLabel": "五盘决胜",
+    "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UUtebwuWFoBJFLxkWsPcTUZmnIc",
+    "results": [
+      {
+        "no": "1",
+        "who": "陈熠（沪）3-1 石洵瑶（苏）",
+        "set": "8-11、11-6、11-5、13-11"
+      },
+      {
+        "no": "2",
+        "who": "蒯曼（苏）3-1 孙铭阳（沪）",
+        "set": "11-8、11-7、6-11、11-9"
+      },
+      {
+        "no": "3",
+        "who": "杨屹韵（沪）3-1 赵王琪（苏）",
+        "set": "11-8、11-8、7-11、14-12"
+      },
+      {
+        "no": "4",
+        "who": "蒯曼（苏）3-0 陈熠（沪）",
+        "set": "11-6、11-7、11-6"
+      },
+      {
+        "no": "5",
+        "who": "石洵瑶（苏）3-2 孙铭阳（沪）",
+        "set": "11-9、7-11、11-8、8-11、11-6"
+      }
+    ],
+    "note": "苏队赢在蒯曼的两分，但真正决定晋级的是第五盘——一个平时排在队内第三、第四位的人。头号主力拿两分是本分，剩下的那几分才是两队之间的真实差距。",
+    "tags": [
+      "全锦赛",
+      "女团",
+      "江苏",
+      "上海"
+    ]
+  },
+  {
+    "cat": "国内",
+    "status": "done",
+    "round": "女团 1/4 决赛",
+    "title": "全国锦标赛 · 女团八进四（甘鲁）",
+    "place": "福州 · 海峡奥体中心",
+    "date": "12.18 19:30",
+    "look": "3-0 的比分最容易骗人，后两盘都打满五局，山东是在势均力敌的球里各差了两三分。",
+    "final": "甘肃 3 : 0 山东",
+    "scoreLabel": "两盘五局定胜负",
+    "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VnzSbb3Jlox7E6xgWErcao55n7e",
+    "results": [
+      {
+        "no": "1",
+        "who": "赵尚（甘）3-0 王晓彤（鲁）",
+        "set": ""
+      },
+      {
+        "no": "2",
+        "who": "迟歌（甘）3-2 姜依依（鲁）",
+        "set": ""
+      },
+      {
+        "no": "3",
+        "who": "车晓曦（甘）3-2 徐奕（鲁）",
+        "set": ""
+      }
+    ],
+    "note": "山东不是被打崩的，是在两场五五开的球里各丢掉最后两三分。这类失利最值得业余选手对照：团体赛输掉的往往不是第一分，而是 9 平之后那几分。",
+    "tags": [
+      "全锦赛",
+      "女团",
+      "甘肃",
+      "山东"
+    ]
+  },
+  {
+    "cat": "国内",
+    "status": "done",
+    "round": "女团 1/4 决赛",
+    "title": "全国锦标赛 · 女团八进四（鄂粤）",
+    "place": "福州 · 海峡奥体中心",
+    "date": "12.18 19:30",
+    "look": "范姝涵一个人拿两分，第四盘和纵歌曼打到 11-9，湖北的晋级几乎是靠第二人撑住的。",
+    "final": "湖北 3 : 1 广东",
+    "scoreLabel": "范姝涵独得两分",
+    "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YP3LbCg0kop9g0xsr36cpFYNnBc",
+    "results": [
+      {
+        "no": "1",
+        "who": "范姝涵（鄂）3-0 魏璟茗（粤）",
+        "set": ""
+      },
+      {
+        "no": "4",
+        "who": "范姝涵（鄂）3-2 纵歌曼（粤）",
+        "set": "11-7、6-11、10-12、11-2、11-9"
+      }
+    ],
+    "note": "两盘全胜的人不是一号单打，而是队里最能连着打硬仗的那个。排阵时把这样的人放在第四盘，等于给自己留了一张保险。",
+    "tags": [
+      "全锦赛",
+      "女团",
+      "湖北",
+      "广东"
+    ]
+  },
+  {
+    "cat": "国内",
+    "status": "done",
+    "round": "女团 1/8 决赛",
+    "title": "全国锦标赛 · 女团十六进八（津苏）",
+    "place": "福州 · 海峡奥体中心",
+    "date": "12.18 15:00",
+    "look": "刘炜珊决胜局被石洵瑶绝杀，天津 0-3 出局——这是她两天后单打首轮出局的伏笔。",
+    "final": "天津 0 : 3 苏队",
+    "scoreLabel": "决胜局定胜负",
+    "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RCosbXUzQoFpuExTbuZcI2BqnGh",
+    "note": "一场团体赛里打满五局输掉决胜局，第二天再打单打，身体和判断都会被拖住。职业赛程的残酷就在这里：没有人会因为前一天打了五局而给你让一分。",
+    "tags": [
+      "全锦赛",
+      "女团",
+      "天津",
+      "江苏"
+    ]
   },
   {
     "cat": "国内",
     "status": "next",
-    "title": "全国青年锦标赛 · 团体赛",
-    "place": "南京",
-    "date": "12.26 — 12.30",
-    "look": "看新生代的正手体系，以及发球轮的套路设计。",
-    "score": "报名中",
-    "scoreLabel": "赛程待公布"
+    "round": "单打淘汰赛",
+    "title": "全国锦标赛 · 男女单打淘汰赛",
+    "place": "福州 · 海峡奥体中心",
+    "date": "12.21 — 12.23",
+    "look": "团体项目全部结束后，单打进入密集轮次；主力缺席的情况下，签表里每个人都有机会。",
+    "final": "待开赛",
+    "scoreLabel": "赛程按现场公布",
+    "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VnzSbb3Jlox7E6xgWErcao55n7e",
+    "note": "到这一轮为止，本站只记录已经发生并能在公开渠道核对到的比分；单打后续轮次的对阵与结果会在产生后补进来，不预填、不推测。",
+    "tags": [
+      "全锦赛",
+      "单打"
+    ]
   },
   {
-    "cat": "世界大赛",
+    "cat": "WTT",
     "status": "next",
-    "title": "世界杯（单打）· 小组赛",
-    "place": "澳门",
-    "date": "2027.01.08 起",
-    "look": "新赛制下的小组循环，出线算术比技术更烧脑。",
-    "score": "未开赛",
-    "scoreLabel": "抽签待定"
+    "round": "赛季前瞻",
+    "title": "WTT 系列赛 · 2027 赛季首站",
+    "place": "待公布",
+    "date": "赛历未出",
+    "look": "新赛季的赛历与积分规则每年都会调整，等官方公布后再补具体站次，不做提前猜测。",
+    "final": "待公布",
+    "scoreLabel": "官方赛历未发布",
+    "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OUr7bYEguoN4Fsx2ZA7cNlLUn6L",
+    "note": "留这一条是为了提醒自己：赛事速递只写能核实的东西。没有官方赛历，就写「待公布」，而不是先编一个多哈或者卢布尔雅那。",
+    "tags": [
+      "WTT",
+      "赛历"
+    ]
   }
 ];
 
@@ -913,6 +1214,60 @@ const LESSONS = [
 ];
 
 const NEWS = [
+  {
+    "id": "n20261220c",
+    "date": "2026-12-20",
+    "tag": "赛果复盘",
+    "title": "浙江3-0广东首夺男团冠军：关键分全被他们拿走了",
+    "lead": "三盘比分看着干脆，第一盘却三局都在两分之内。浙江的队史首冠，是靠 10 平之后那几分堆出来的。",
+    "body": [
+      "12月20日晚，福州海峡奥体中心，男团决赛浙江 Xuperman 男一队 3-0 广东男一队，拿到队史第一个全锦赛男团冠军。三盘结果：于继宁 3-0 周启豪，向鹏 3-1 林高远，夏易正 3-1 黄旭男。",
+      "比分看着干脆，过程并不轻松。第一盘三局是 12-10、11-9、13-11，于继宁一局都没赢过三分以上，但每一局最后那两分都是他的。这种球不靠技术压制，靠的是站在 10 平这个位置上，敢不敢变线、敢不敢先上手。",
+      "第二盘更能说明问题。向鹏先丢一局 8-11，接着 11-9、11-9 连追两局，第四局 11-3 收掉。关键分他连续主动上手，先把林高远压到反手位，再突然变直线。业余选手最该抄的就是这个顺序：先上手，再变线，而不是等对方先失误。",
+      "广东这边，周启豪、林高远、黄旭男都有国家队经历。主教练张超赛后说得很直接：王楚钦、梁靖崑没有参赛，不少强队阵容都不完整，单看纸面广东数一数二，进决赛也在意料之中，但今天浙江发挥更出色。",
+      "换个角度，这届男团真正的看点不是谁夺冠，而是主力缺席时谁能顶上。浙江没有超级一号位，三个人都能交付；广东纸面更强，却在三个位置上各差一口气。团体赛的赢法从来不止一种，但一定需要三个人都站得住。"
+    ],
+    "takeaway": "练关键分：开局直接从 9 比 9 打，只允许自己主动上手得分，不许等对方失误。这比打满 11 分有用得多。",
+    "sourceType": "news",
+    "sourceName": "咪咕体育（仅比分与对阵信息）",
+    "sourceUrl": "https://m.weibo.cn/detail/5378278774542395"
+  },
+  {
+    "id": "n20261220d",
+    "date": "2026-12-20",
+    "tag": "赛果复盘",
+    "title": "卫冕冠军首轮出局：靠发球吃饭的打法最怕被研究",
+    "lead": "刘炜珊五局负于 20 岁的王一朵。这不是一天的状态问题——两天里她打了两场五局，全输了。",
+    "body": [
+      "12月19日晚，女单正赛首轮，天津 729 的刘炜珊 2-3 负于陕西队 20 岁的王一朵，五局比分 11-2、8-11、11-9、7-11、11-8（王一朵在前）。上届全锦赛，她是女单冠军。",
+      "前一天的女团 1/8 决赛，她同样打满五局，决胜局被江苏的石洵瑶拿走，天津 0-3 出局。两天两场五局、两次在决胜局掉队，这已经不是手感问题。",
+      "刘炜珊的招牌是下蹲砍式发球，旋转和落点变化多，接不好就直接被第三板打死。可这类发球有个前提：对手不熟悉。一旦被研究，接发球方只要顶过前三板、把球拖进相持，她的主动得分手段就窄了一半。",
+      "王一朵的处理很清楚。首局 11-2 直接把节奏抢走，被追平两次也没乱，决胜局 8 平之后连拿三分。20 岁、国际赛场没有排名，但关键分敢出手——这比排名更能说明她为什么能赢。",
+      "对业余选手来说，这一场的提醒更直接：如果你的分主要来自发球，你的天花板就是对手研究你的速度。发球是入口，不是终点。真正能长期赢球的，是发完球之后那两板怎么接。"
+    ],
+    "takeaway": "每周留一次只练接发球的课：找人专门发你最怕的球，只练接发加第四板。发球能赢一局，接发球才能赢一场。",
+    "sourceType": "news",
+    "sourceName": "手机搜狐（仅比分与对阵信息）",
+    "sourceUrl": "https://m.sohu.com/a/1117295156_122664447/"
+  },
+  {
+    "id": "n20261220b",
+    "date": "2026-12-20",
+    "tag": "排阵观察",
+    "title": "全锦赛女团四强出炉：赢下团体的，往往不是头号主力",
+    "lead": "江苏3-2险胜上海，蒯曼独得两分；甘肃3-0横扫山东。团体赛的胜负手，其实在第三、第四人。",
+    "body": [
+      "2026年全国乒乓球锦标赛12月16日至23日在福州进行，27支代表队、约350名运动员参加男团、女团、男单、女单四项。18日女团四强产生：江苏李宁女一队、甘肃、湖北、河南。19日的半决赛是甘肃对湖北、江苏李宁女一队对河南。",
+      "四分之一决赛最胶着的一场是江苏3比2胜上海。陈熠先以3比1击败石洵瑶，蒯曼随即3比1拿下孙铭阳扳平；上海在第三盘再度领先。第四盘蒯曼以11-6、11-7、11-6零封陈熠，把总比分拉回2比2，决胜盘石洵瑶3比2险胜孙铭阳。",
+      "这场球把团体赛的性质说得很清楚：江苏赢在蒯曼的两分，但真正决定晋级的是第五盘——一个平时排在队内第三、第四位的人。头号主力拿两分是「本分」，剩下的那几分才是两队之间的真实差距。团体赛比的不是谁最强，是谁的第四、第五人不掉链子。",
+      "冷门也是同一个道理。甘肃3比0完胜山东女一队，赵尚零封王晓彤，迟歌3比2胜姜依依，车晓曦3比2胜徐奕——后两盘都打满五局。3比0这个比分很容易骗人：山东不是被打崩的，是在两场势均力敌的球里各差了两三分。差的那两三分，恰恰是排阵和临场的东西。",
+      "湖北3比1胜广东，同样是第二人撑住场面：范姝涵两盘全胜，第四盘与纵歌曼打满五局，11比9拿下。对校队、俱乐部这类业余团体赛来说，可操作的结论很直接——先算分，再排人。把能稳拿两分的人放在一、四盘，剩下的位置别去硬碰对方一号。"
+    ],
+    "takeaway": "排阵前先算分：一、四盘交给最稳的人，第五盘交给最不慌的那个。团体赛输掉的常常不是第一分，而是最后那几个三分之差的球。",
+    "sourceType": "news",
+    "sourceName": "天天乒乓网（仅赛事比分与对阵信息）",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14622.html"
+  },
   {
     "id": "n20261220",
     "date": "2026-12-20",
@@ -1332,13 +1687,40 @@ function show(view){
 }
 
 /* ===== 赛事 ===== */
+const ART_IMGS = [
+  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VnzSbb3Jlox7E6xgWErcao55n7e',
+  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UUtebwuWFoBJFLxkWsPcTUZmnIc',
+  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RCosbXUzQoFpuExTbuZcI2BqnGh',
+  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OUr7bYEguoN4Fsx2ZA7cNlLUn6L',
+  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YP3LbCg0kop9g0xsr36cpFYNnBc'
+];
+
 function eventCard(e, i){
+  const shot = e.img ? `<div class="ev-shot"><img src="${esc(e.img)}" alt="${esc(e.title)} 配图" loading="lazy">
+      <div class="shot-tag"><span class="ev-round">${esc(e.round || e.cat)}</span>${e.status === 'live' ? '<span class="ev-live"><i></i>LIVE</span>' : ''}</div>
+    </div>` : '';
   return `<a class="card" href="#/event/${i}">
-    <div class="ev-top"><span class="tag">${esc(e.cat)}</span><span class="status ${e.status}">${STATUS_TEXT[e.status]}</span></div>
-    <h3>${esc(e.title)}</h3>
-    <p class="meta">${esc(e.place)} · ${esc(e.date)}</p>
-    <p class="look">${esc(e.look)}</p>
-    <div class="score"><b>${esc(e.score)}</b><small>${esc(e.scoreLabel)}</small></div>
+    ${shot}
+    <div class="card-body">
+      <div class="ev-top"><span class="tag">${esc(e.cat)}</span><span class="status ${e.status}">${STATUS_TEXT[e.status]}</span></div>
+      <h3>${esc(e.title)}</h3>
+      <p class="meta">${esc(e.place)} · ${esc(e.date)}</p>
+      <p class="look">${esc(e.look)}</p>
+      <div class="score"><b>${esc(e.final)}</b><small>${esc(e.scoreLabel)}</small></div>
+    </div>
+  </a>`;
+}
+
+function featureCard(e, i){
+  return `<a class="ev-feature" href="#/event/${i}">
+    <div class="fx">${e.img ? `<img src="${esc(e.img)}" alt="${esc(e.title)} 配图">` : ''}</div>
+    <div class="fb">
+      <span class="fk">头条 · ${esc(e.round || e.cat)}</span>
+      <h3>${esc(e.title)}</h3>
+      <p class="meta">${esc(e.place)} · ${esc(e.date)}</p>
+      <p class="look">${esc(e.look)}</p>
+      <div class="score"><b>${esc(e.final)}</b><small>${esc(e.scoreLabel)}</small></div>
+    </div>
   </a>`;
 }
 
@@ -1347,27 +1729,51 @@ function renderEvents(){
   const q = state.q.trim().toLowerCase();
   const list = EVENTS.map((e,i)=>({e,i})).filter(({e}) =>
     (state.cat==='全部' || e.cat===state.cat) &&
-    (!q || (e.title+e.place+e.look+e.cat).toLowerCase().includes(q)));
-  box.innerHTML = list.length
-    ? list.map(({e,i}) => eventCard(e,i)).join('')
-    : '<p class="empty">没有匹配的赛事，换个关键词或切回「全部」。</p>';
+    (!q || (e.title+e.place+e.look+e.cat+(e.round||'')+(e.final||'')).toLowerCase().includes(q)));
+  const feat = list[0];
+  $('#evFeature').innerHTML = feat ? featureCard(feat.e, feat.i) : '';
+  const rest = list.slice(1);
+  box.innerHTML = rest.length ? rest.map(({e,i}) => eventCard(e,i)).join('')
+    : (feat ? '' : '<p class="empty">没有匹配的赛事，换个关键词或切回「全部」。</p>');
+}
+
+function relatedNews(e){
+  if(!e.tags || !e.tags.length) return [];
+  const scored = NEWS.map(n => ({
+    n,
+    hit: e.tags.filter(t => t && t.length > 1 &&
+      (n.title.includes(t) || n.lead.includes(t) || n.tag === t)).length
+  })).filter(x => x.hit > 0).sort((a,b) => b.hit - a.hit);
+  if(!scored.length) return [];
+  const top = scored[0].hit;
+  return scored.filter(x => x.hit === top).slice(0, 2).map(x => x.n);
 }
 
 function renderEventDetail(i){
   const e = EVENTS[i];
   if(!e){ location.hash = '#/events'; return; }
   $('#evCrumb').innerHTML = `<a href="#/">首页</a><i>/</i><a href="#/events">赛事速递</a><i>/</i><span>${esc(e.title)}</span>`;
+  const rows = (e.results || []).map(r => `<div class="result-row">
+      <span class="no">${esc(r.no || '')}</span>
+      <span class="who">${esc(r.who)}</span>
+      <span class="set">${esc(r.set || '')}</span>
+    </div>`).join('');
+  const rel = relatedNews(e);
   $('#evDetail').innerHTML = `
-    <div class="art-meta"><span class="tag">${esc(e.cat)}</span><span class="status ${e.status}" style="margin-left:0">${STATUS_TEXT[e.status]}</span><span>${esc(e.date)}</span></div>
+    <div class="art-meta"><span class="tag">${esc(e.cat)}</span><span class="status ${e.status}" style="margin-left:0">${STATUS_TEXT[e.status]}</span><span>${esc(e.round || '')}</span><span>${esc(e.date)}</span></div>
     <h1>${esc(e.title)}</h1>
+    ${e.img ? `<div class="hero-shot"><img src="${esc(e.img)}" alt="${esc(e.title)} 配图"><span class="cap">本站生成插图 · 非赛场实拍</span></div>` : ''}
     <p class="lead">${esc(e.look)}</p>
     <dl class="kv">
       <dt>地点</dt><dd>${esc(e.place)}</dd>
       <dt>时间</dt><dd>${esc(e.date)}</dd>
-      <dt>比分 / 状态</dt><dd>${esc(e.score)} · ${esc(e.scoreLabel)}</dd>
-      <dt>级别</dt><dd>${esc(e.cat)}</dd>
+      <dt>比分 / 状态</dt><dd>${esc(e.final)} · ${esc(e.scoreLabel)}</dd>
+      <dt>级别</dt><dd>${esc(e.cat)}${e.round ? ' · ' + esc(e.round) : ''}</dd>
     </dl>
-    <div class="takeaway"><b>看这场球</b>别只盯分数，盯两件事：谁先上手、上手之后的第二板落在哪。业余选手能从顶级比赛里直接抄走的，就是这两件事的顺序。</div>
+    ${rows ? `<p class="result-cap">分盘比分</p><div class="result-list">${rows}</div>` : ''}
+    ${e.note ? `<div class="takeaway"><b>怎么看这场</b>${esc(e.note)}</div>` : ''}
+    ${(e.tags && e.tags.length) ? `<div class="tag-row">${e.tags.map(t => `<span class="tag">#${esc(t)}</span>`).join('')}</div>` : ''}
+    ${rel.length ? `<p class="result-cap">相关观察</p><div class="news-list">${rel.map(n => newsCard(n, NEWS.indexOf(n))).join('')}</div>` : ''}
     <div class="pager">
       ${i > 0 ? `<a href="#/event/${i-1}"><small>上一场</small>${esc(EVENTS[i-1].title)}</a>` : '<span style="flex:1"></span>'}
       ${i < EVENTS.length-1 ? `<a class="next" href="#/event/${i+1}"><small>下一场</small>${esc(EVENTS[i+1].title)}</a>` : '<span style="flex:1"></span>'}
@@ -1375,12 +1781,17 @@ function renderEventDetail(i){
 }
 
 /* ===== 资讯 ===== */
-function newsCard(n){
+function newsCard(n, i){
+  const idx = (i === undefined ? NEWS.indexOf(n) : i);
+  const img = ART_IMGS[Math.abs(idx) % ART_IMGS.length];
   return `<a class="news-card" href="#/news/${esc(n.id)}">
-    <div class="row"><span class="tag">${esc(n.tag)}</span><span>${esc(n.date)}</span><span>·</span><span>${n.sourceType === 'opinion' ? '纯原创观点' : '原创评论'}</span></div>
-    <h3>${esc(n.title)}</h3>
-    <p>${esc(n.lead)}</p>
-    <div class="more">读全文 →</div>
+    <div>
+      <div class="row"><span class="tag">${esc(n.tag)}</span><span>${esc(n.date)}</span><span>·</span><span>${n.sourceType === 'opinion' ? '纯原创观点' : '原创评论'}</span></div>
+      <h3>${esc(n.title)}</h3>
+      <p>${esc(n.lead)}</p>
+      <div class="more">读全文 →</div>
+    </div>
+    <div class="news-thumb"><img src="${img}" alt="" loading="lazy"></div>
   </a>`;
 }
 
@@ -1401,10 +1812,12 @@ function renderArticle(id){
     ? '本文为本站原创观点，不含外部报道事实，无需标注来源。'
     : `赛事事实来源：${esc(n.sourceName)}${n.sourceUrl ? ` · <a href="${esc(n.sourceUrl)}" target="_blank" rel="noopener nofollow">查看原文</a>` : ''}<br>本文为本站原创评论，仅引用公开赛果等事实信息，不转载原文内容。`;
   const prev = NEWS[idx-1], next = NEWS[idx+1];
+  const heroImg = ART_IMGS[idx % ART_IMGS.length];
   $('#artDetail').innerHTML = `
     <div class="art-meta"><span class="tag">${esc(n.tag)}</span><span>${esc(n.date)}</span><span>原创 · 乒乓研习社</span></div>
     <h1>${esc(n.title)}</h1>
     <p class="lead">${esc(n.lead)}</p>
+    <div class="hero-shot"><img src="${heroImg}" alt="${esc(n.title)} 配图"><span class="cap">本站生成插图</span></div>
     ${n.body.map(p => `<p>${esc(p)}</p>`).join('')}
     ${n.takeaway ? `<div class="takeaway"><b>给业余选手</b>${esc(n.takeaway)}</div>` : ''}
     <div class="src-line">${srcLine}</div>
@@ -1711,3 +2124,4 @@ route();
 </script>
 </body>
 </html>
+
