@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乒乓研习社 · 看懂比赛，也打得明白</title>
+<meta name="description" content="乒乓球主题站：顶级赛事速递、五项核心技术分步拆解、球友提问与投稿。">
+<meta name="theme-color" content="#080b11">
+<link rel="icon" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MebAbHpbho7lxkxemUlciLYVnmh">
+<meta property="og:title" content="乒乓研习社 · 看懂比赛，也打得明白">
+<meta property="og:description" content="赛事速递 + 五项核心技术分步拆解，手机端直接看。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#080b11;
+  --panel:#111621;
+  --panel-2:#161d2b;
+  --line:rgba(255,255,255,.085);
+  --text:#e9eef7;
+  --muted:#8b97ab;
+  --accent:#d4f75f;
+  --accent-2:#ff7a59;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 500px at 78% -8%,rgba(212,247,95,.10),transparent 62%),
+    radial-gradient(700px 460px at 4% 22%,rgba(90,140,255,.08),transparent 60%);
+}
+a{color:inherit}
+
+/* ===== 导航 ===== */
+.nav{position:sticky;top:0;z-index:60;background:rgba(8,11,17,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em;font-size:15.5px}
+.ball{width:20px;height:20px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 32% 28%,#fff,#dfe4ec 52%,#a6afbd);
+  box-shadow:0 0 0 1px rgba(0,0,0,.35),0 6px 16px rgba(212,247,95,.28)}
+.brand{width:26px;height:26px;border-radius:50%;flex:none;object-fit:cover;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.5)}
+.nav-links{display:flex;gap:24px;margin-left:auto;font-size:13.5px}
+.nav-links a{color:var(--muted);text-decoration:none;transition:.18s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  display:inline-block;background:var(--accent);color:#0b1016 !important;font-weight:700;
+  padding:8px 16px;border-radius:999px;text-decoration:none;font-size:13px;transition:.18s
+}
+.nav-cta:hover{filter:brightness(1.08)}
+
+/* ===== 首屏 ===== */
+.hero{border-bottom:1px solid var(--line);overflow:hidden}
+.hero-in{max-width:1180px;margin:0 auto;padding:84px 24px 68px;display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.2em;color:var(--accent);font-weight:700;text-transform:uppercase}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--accent);opacity:.6}
+h1{font-size:clamp(34px,5vw,60px);line-height:1.06;letter-spacing:-.035em;margin:16px 0 20px;font-weight:900}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--muted);font-size:16px;max-width:44ch;margin:0}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;text-decoration:none;
+  font-size:14px;font-weight:700;border:1px solid transparent;transition:.18s;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--accent);color:#0b1016}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(212,247,95,.25)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.05)}
+
+.hero-art{position:relative;display:grid;place-items:center;aspect-ratio:1/1;max-width:400px;margin-left:auto;width:100%}
+.ring{position:absolute;width:100%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(255,255,255,.13);animation:spin 48s linear infinite}
+.ring:nth-child(2){width:78%;border-color:rgba(212,247,95,.22);animation-direction:reverse;animation-duration:34s}
+.orb{position:relative;width:56%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 30% 26%,#fff 0%,#e9eef5 34%,#c2cbd8 62%,#8a95a4 100%);
+  box-shadow:0 34px 90px rgba(212,247,95,.16),inset -18px -22px 56px rgba(0,0,0,.28);
+  animation:float 6.5s ease-in-out infinite}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 72% 78%,rgba(8,11,17,.32),transparent 62%)}
+.orb-tag{position:absolute;bottom:12%;right:2%;font-size:11px;letter-spacing:.22em;color:var(--muted);font-weight:700}
+@keyframes float{50%{transform:translateY(-16px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== 数据带 ===== */
+.stats{max-width:1180px;margin:0 auto;padding:0 24px}
+.stats-in{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:24px 20px 26px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(20px,2.4vw,27px);font-weight:900;letter-spacing:-.02em}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* ===== 通用区块 ===== */
+.section{max-width:1180px;margin:0 auto;padding:70px 24px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px;flex-wrap:wrap}
+.kicker{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h2{font-size:clamp(23px,2.8vw,32px);letter-spacing:-.025em;margin:9px 0 8px;font-weight:900}
+.sec-head p{color:var(--muted);margin:0;font-size:14px;max-width:56ch}
+.pill{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+
+/* 工具栏 */
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.chip{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;
+  color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit;transition:.18s}
+.chip:hover{color:var(--text);border-color:rgba(255,255,255,.22)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#0b1016;font-weight:700}
+.search{margin-left:auto;position:relative}
+.search input{width:220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:9px 14px;color:var(--text);font-family:inherit;font-size:13px;outline:none;transition:.18s}
+.search input::placeholder{color:#5d6a7d}
+.search input:focus{border-color:rgba(212,247,95,.45);background:#141b26}
+
+/* 赛事卡片 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:14px;padding:18px;transition:.22s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:0;transition:.22s}
+.card:hover{transform:translateY(-3px);border-color:rgba(212,247,95,.32);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.card:hover::before{opacity:1}
+.ev-top{display:flex;align-items:center;gap:8px;margin-bottom:13px}
+.tag{font-size:11px;padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.06);color:#c8d2e0;letter-spacing:.03em}
+.status{margin-left:auto;font-size:11px;padding:3px 9px;border-radius:999px;font-weight:700}
+.status.live{background:rgba(255,122,89,.15);color:#ff9b80}
+.status.done{background:rgba(255,255,255,.06);color:var(--muted);font-weight:500}
+.status.next{background:rgba(212,247,95,.14);color:var(--accent)}
+.card h3{font-size:15.5px;margin:0 0 7px;line-height:1.45;letter-spacing:-.01em}
+.meta{font-size:12px;color:var(--muted);margin:0 0 10px}
+.look{font-size:13px;color:#b9c4d4;margin:0 0 14px}
+.score{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  border-top:1px dashed var(--line);padding-top:12px;font-size:13px;color:#dbe3ee}
+.score b{font-size:15px;color:var(--accent);letter-spacing:.02em;font-weight:900;white-space:nowrap}
+.score small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:14px;padding:40px 0}
+
+/* 资讯与观察 */
+.article{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px}
+.art-meta{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--muted);margin-bottom:13px;flex-wrap:wrap}
+.art-meta .tag{background:rgba(212,247,95,.13);color:var(--accent);font-weight:700}
+.article h3{font-size:clamp(19px,2.5vw,26px);line-height:1.35;margin:0 0 14px;letter-spacing:-.02em;font-weight:900}
+.article .lead{border-left:2px solid var(--accent);padding-left:14px;margin:0 0 18px;font-size:14.5px;color:#cfd8e6;line-height:1.8}
+.article p{font-size:14.5px;color:#c3cddb;margin:0 0 13px;line-height:1.9}
+.takeaway{margin-top:18px;background:rgba(212,247,95,.07);border:1px solid rgba(212,247,95,.24);border-radius:10px;padding:13px 16px;font-size:13.5px;color:#dfe8f3;line-height:1.75}
+.takeaway b{color:var(--accent);margin-right:6px}
+.src-line{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px;font-size:12px;color:#6d7a8e;line-height:1.7}
+.src-line a{color:#93a7c2;text-decoration:none;border-bottom:1px dotted #4a5768}
+.src-line a:hover{color:var(--accent)}
+.news-list{display:grid;gap:8px;margin-top:12px}
+.news-row{display:flex;gap:14px;align-items:baseline;padding:12px 15px;border:1px solid var(--line);border-radius:10px;
+  font-size:13.5px;color:#c3cddb;text-decoration:none;transition:.18s;background:rgba(255,255,255,.02)}
+.news-row:hover{border-color:rgba(212,247,95,.35);color:#fff}
+.news-row time{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.news-row span{flex:1}
+.copyright{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;display:flex;gap:14px;flex-wrap:wrap}
+.copyright b{font-size:11px;letter-spacing:.14em;color:var(--muted);white-space:nowrap;padding-top:2px}
+.copyright p{margin:0;font-size:12.5px;color:#66738a;line-height:1.8;max-width:80ch;flex:1}
+
+/* 器材图鉴 */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g-card{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;transition:.22s;display:flex;flex-direction:column}
+.g-card:hover{transform:translateY(-3px);border-color:rgba(212,247,95,.3);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.g-shot{position:relative;aspect-ratio:4/3;background:#0d1219;overflow:hidden}
+.g-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.g-card:hover .g-shot img{transform:scale(1.035)}
+.g-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.g-body h3{margin:0;font-size:15.5px;letter-spacing:-.01em;line-height:1.4}
+.g-body p{margin:0;font-size:13px;color:#b9c4d4;line-height:1.75}
+.g-credit{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:11px;color:#5f6c80;line-height:1.7}
+.g-credit a{color:#8494ab;text-decoration:none;border-bottom:1px dotted #3d4859}
+.g-credit a:hover{color:var(--accent)}
+
+/* 教学列表 */
+.lessons{display:grid;gap:12px;max-width:980px}
+.lesson{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:.2s}
+.lesson:hover{border-color:rgba(255,255,255,.18)}
+.lesson details{position:relative}
+summary{list-style:none;cursor:pointer;padding:17px 60px 17px 20px;display:flex;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+.idx{flex:none;font-size:11.5px;font-weight:900;color:var(--accent);letter-spacing:.08em;width:24px}
+.l-title{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+.l-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.chev{position:absolute;right:20px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;transition:.25s}
+details[open] .chev{transform:translateY(-50%) rotate(90deg);color:var(--accent)}
+.l-body{padding:4px 22px 22px 60px;border-top:1px solid var(--line);margin:0 0 0 20px}
+ol.steps{list-style:none;padding:16px 0 0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-left:30px;margin-bottom:11px;font-size:14px;color:#cfd8e6}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;
+  background:rgba(212,247,95,.13);color:var(--accent);font-size:11px;font-weight:700;
+  display:grid;place-items:center}
+.note{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.note>div{background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.note h4{margin:0 0 6px;font-size:10.5px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+.note p{margin:0;font-size:13px;color:#c3cddb}
+.fav{position:absolute;top:15px;right:52px;width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);
+  cursor:pointer;font-size:13px;line-height:1;display:grid;place-items:center;transition:.18s;z-index:3;font-family:inherit}
+.fav:hover{color:var(--accent);border-color:rgba(212,247,95,.4)}
+.fav[aria-pressed="true"]{background:rgba(212,247,95,.16);border-color:rgba(212,247,95,.55);color:var(--accent)}
+
+/* 投稿区 */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+.panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px}
+.panel h3{margin:0 0 4px;font-size:15.5px;letter-spacing:-.01em}
+.panel .hint{margin:0 0 18px;font-size:12.5px;color:var(--muted)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:11.5px;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
+.field input,.field select,.field textarea{
+  width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;
+  padding:10px 13px;color:var(--text);font-family:inherit;font-size:13.5px;outline:none;transition:.18s}
+.field textarea{resize:vertical;min-height:96px;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(212,247,95,.45)}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.field select option{background:#141b26}
+.form-foot{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.form-foot .tip{font-size:11.5px;color:#66738a}
+.posts{display:grid;gap:10px;margin-top:18px}
+.post{background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+.post-top{display:flex;align-items:center;gap:9px;margin-bottom:6px;font-size:11.5px;color:var(--muted)}
+.post-type{font-size:10.5px;padding:2px 8px;border-radius:5px;background:rgba(212,247,95,.13);color:var(--accent);font-weight:700}
+.post-name{color:#cfd8e6;font-weight:700}
+.post p{margin:0;font-size:13.5px;color:#c3cddb;white-space:pre-wrap;word-break:break-word}
+.post-empty{font-size:13px;color:#66738a;padding:6px 0}
+.plan{display:grid;gap:10px;margin-top:14px}
+.plan-row{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border-radius:10px;background:rgba(255,255,255,.028);border:1px solid var(--line)}
+.plan-row b{font-size:12.5px;color:var(--text);white-space:nowrap;min-width:76px}
+.plan-row span{font-size:12.5px;color:var(--muted)}
+
+/* 技术栈 */
+.stack{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+.stack-item{border:1px solid var(--line);border-radius:12px;padding:16px;background:rgba(255,255,255,.02)}
+.stack-item b{display:block;font-size:13px;margin-bottom:4px}
+.stack-item span{font-size:12px;color:var(--muted)}
+.stack-item em{display:block;margin-top:9px;font-style:normal;font-size:11px;color:var(--accent);font-weight:700}
+
+footer{border-top:1px solid var(--line);margin-top:30px}
+.foot{max-width:1180px;margin:0 auto;padding:34px 24px 46px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot p{margin:0;font-size:12.5px;color:#66738a;max-width:52ch}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--accent);color:#0b1016;font-size:13px;font-weight:700;padding:10px 20px;border-radius:999px;
+  transition:.26s;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:960px){
+  .hero-in{grid-template-columns:1fr;gap:34px;padding:64px 22px 54px}
+  .hero-art{max-width:300px;margin:0 auto;order:-1}
+  .grid{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+  .stack{grid-template-columns:repeat(2,1fr)}
+  .note{grid-template-columns:1fr}
+  .stats-in{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:none}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .l-body{padding-left:22px;margin-left:0}
+  .nav-links{display:none}
+}
+@media(max-width:640px){
+  .grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .search{margin-left:0;width:100%}
+  .search input{width:100%}
+  .section{padding:52px 20px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="logo"><img class="brand" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MebAbHpbho7lxkxemUlciLYVnmh" alt="乒乓研习社">乒乓研习社</div>
+    <nav class="nav-links">
+      <a href="#events">赛事速递</a>
+      <a href="#news">资讯观察</a>
+      <a href="#lessons">技术教学</a>
+      <a href="#gallery">器材图鉴</a>
+      <a href="#fav">我的收藏</a>
+      <a href="#submit">提问投稿</a>
+    </nav>
+    <a class="nav-cta" href="#lessons">从第一板开始</a>
+  </div>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="eyebrow">PONG LAB · 业余选手的研习室</span>
+      <h1>看懂比赛，<br>也<em>打得明白</em>。</h1>
+      <p class="lede">把顶级赛事的门道拆成能练的动作：赛果速递、五项核心技术分步拆解、球友提问与投稿，全都放在一个页面里。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#events">看今天的赛况 →</a>
+        <a class="btn btn-ghost" href="#lessons">打开技术手册</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="orb"></div>
+      <span class="orb-tag">40+ · CELLULOID</span>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-in">
+    <div class="stat"><b>5</b><span>项核心技术 · 分步拆解</span></div>
+    <div class="stat"><b id="evCount">8</b><span>条赛事速递 · 每日更新</span></div>
+    <div class="stat"><b>0</b><span>元 · 托管与运维成本</span></div>
+    <div class="stat"><b>100%</b><span>手机端可读 · 无 App</span></div>
+  </div>
+</div>
+
+<!-- ===== 赛事 ===== -->
+<section class="section" id="events">
+  <div class="sec-head">
+    <div>
+      <span class="kicker">Match Feed</span>
+      <h2>赛事速递</h2>
+      <p>按赛事级别筛选、按关键词搜索。每条只留三件事：谁打谁、几点、看点在哪。</p>
+    </div>
+    <span class="pill">示例数据 · 接入真实赛果后替换</span>
+  </div>
+
+  <div class="toolbar">
+    <button class="chip" data-cat="全部" aria-pressed="true">全部</button>
+    <button class="chip" data-cat="世界大赛" aria-pressed="false">世界大赛</button>
+    <button class="chip" data-cat="WTT" aria-pressed="false">WTT</button>
+    <button class="chip" data-cat="国内" aria-pressed="false">国内赛事</button>
+    <div class="search"><input id="q" type="search" placeholder="搜索选手、城市、赛事…" aria-label="搜索赛事"></div>
+  </div>
+
+  <div class="grid" id="eventGrid"></div>
+</section>
+
+<!-- ===== 资讯·观察 ===== -->
+<section class="section" id="news">
+  <div class="sec-head">
+    <div>
+      <span class="kicker">Journal</span>
+      <h2>资讯观察</h2>
+      <p>每天一篇原创短评：拿一场比赛讲清一个技术动作或排阵逻辑。不转载、不改写，事实统一标注来源。</p>
+    </div>
+    <span class="pill" id="newsCount">共 1 篇</span>
+  </div>
+
+  <div id="newsList"></div>
+
+  <div class="copyright">
+    <b>版权说明</b>
+    <p>本站文章均为原创撰写，观点与表达属本站所有。文中赛事事实（对阵、比分、赛程）引自公开报道，并在文末标注来源与原文链接；不转载、不摘编第三方图文，不使用赛事官方图片与运动员肖像。转载本站内容请注明作者与原文链接。</p>
+  </div>
+</section>
+
+<!-- ===== 教学 ===== -->
+<section class="section" id="lessons">
+  <div class="sec-head">
+    <div>
+      <span class="kicker">Technique</span>
+      <h2>技术教学</h2>
+      <p>每一项都拆成「做对的动作顺序 + 最常见的错 + 当天能练的量」。点开就是步骤，不用跳页。</p>
+    </div>
+    <span class="pill" id="favCount">收藏 0 项</span>
+  </div>
+
+  <div class="toolbar">
+    <button class="chip" id="favToggle" aria-pressed="false">★ 只看我的收藏</button>
+    <button class="chip" id="expandAll" aria-pressed="false">展开全部步骤</button>
+  </div>
+
+  <div class="lessons" id="lessonList"></div>
+</section>
+
+<!-- ===== 器材图鉴 ===== -->
+<section class="section" id="gallery">
+  <div class="sec-head">
+    <div>
+      <span class="kicker">Gear Notes</span>
+      <h2>器材图鉴</h2>
+      <p>每张图讲清一件器材的一个道理。图片均取自 Wikimedia Commons 的开放许可作品，逐张标注作者与许可协议，点作者名可回到原始页面核对。</p>
+    </div>
+    <span class="pill" id="galleryCount">3 张 · 可商用</span>
+  </div>
+
+  <div class="gallery" id="galleryList"></div>
+
+  <div class="copyright">
+    <b>图片说明</b>
+    <p>本站不使用赛事官方图片、媒体新闻图与运动员肖像；配图仅选用 CC0 / 公有领域 / CC BY / CC BY-SA 授权的开放作品，并按许可要求标注作者、协议名称与来源链接。若你是权利人并认为某张图的使用超出授权范围，请通过提问区告知，核实后立即下架。</p>
+  </div>
+</section>
+
+<!-- ===== 投稿 ===== -->
+<section class="section" id="submit">
+  <div class="sec-head">
+    <div>
+      <span class="kicker">Community</span>
+      <h2>提问与投稿</h2>
+      <p>技术卡住了、看球有想法、练球有心得，都写在这里。审核通过后进入「球友投稿」栏目。</p>
+    </div>
+    <span class="pill">本地演示 · 上线接免费表单服务</span>
+  </div>
+
+  <div class="split">
+    <div class="panel">
+      <h3>写一条</h3>
+      <p class="hint">演示版把内容存在你自己的浏览器里，刷新不丢；正式上线后换成免费表单服务即可收集真实投稿。</p>
+      <form id="postForm">
+        <div class="field">
+          <label for="pType">类型</label>
+          <select id="pType">
+            <option>技术提问</option>
+            <option>观赛观点</option>
+            <option>训练心得</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pName">昵称（可留空）</label>
+          <input id="pName" type="text" maxlength="16" placeholder="球友">
+        </div>
+        <div class="field">
+          <label for="pText">内容</label>
+          <textarea id="pText" maxlength="400" placeholder="例：正手拉下旋总是下网，拍面该压还是该立？" required></textarea>
+        </div>
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit">提交</button>
+          <span class="tip">400 字以内 · 不收集手机号与邮箱</span>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>球友留言</h3>
+      <p class="hint">最新提交排在最前。</p>
+      <div class="posts" id="postList"></div>
+      <div class="plan">
+        <div class="plan-row"><b>零成本方案</b><span>表单 → 免费表单服务 / GitHub Issues，投稿即工单，审核即关闭，不花钱也不写后端。</span></div>
+        <div class="plan-row"><b>审核流程</b><span>收到 → 打标签（提问 / 投稿）→ 回复 → 通过则并入赛事或教学页。</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 技术栈 ===== -->
+<section class="section" style="padding-top:10px">
+  <div class="sec-head">
+    <div>
+      <span class="kicker">Zero Cost Stack</span>
+      <h2>为什么是 0 元</h2>
+      <p>五件东西全部免费档即可支撑一个日常有更新的小型主题站，唯一成本是你的时间。</p>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="stack-item"><b>托管</b><span>GitHub Pages / Cloudflare Pages</span><em>免费 · 自带 HTTPS</em></div>
+    <div class="stack-item"><b>域名</b><span>username.github.io 或 pages.dev</span><em>免费二级域名</em></div>
+    <div class="stack-item"><b>视频</b><span>B 站上传后 iframe 嵌入</span><em>免费 · 省带宽</em></div>
+    <div class="stack-item"><b>投稿箱</b><span>GitHub Issues / 免费表单</span><em>免费 · 自带审核</em></div>
+    <div class="stack-item"><b>数据</b><span>一个 JS 数组 / JSON 文件</span><em>改一行就更新</em></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <p>乒乓研习社 · 原创乒乓球主题站。内容由 <code>data/</code> 下的 JSON 驱动，赛事卡片为结构示例，接入真实赛果后替换即可。</p>
+    <p>纯 HTML / CSS / 原生 JS · 无框架 · 无后端 · 可离线打开</p>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ===== 数据：改这里就是更新网站 ===== */
+const EVENTS = [
+  {
+    "cat": "世界大赛",
+    "status": "done",
+    "title": "世界乒乓球团体锦标赛 · 男团决赛",
+    "place": "多哈 · 阿斯拜尔体育馆",
+    "date": "12.18 20:00",
+    "look": "双打先声夺人，第三单打是胜负手；看接发球轮次怎么排。",
+    "score": "中国 3 : 1 德国",
+    "scoreLabel": "已完赛"
+  },
+  {
+    "cat": "世界大赛",
+    "status": "done",
+    "title": "世界乒乓球团体锦标赛 · 女团决赛",
+    "place": "多哈 · 阿斯拜尔体育馆",
+    "date": "12.17 17:00",
+    "look": "前三板压制力决定节奏，注意对手的反手拧拉落点。",
+    "score": "中国 3 : 0 日本",
+    "scoreLabel": "已完赛"
+  },
+  {
+    "cat": "WTT",
+    "status": "live",
+    "title": "WTT 总决赛 · 男单 1/4 决赛",
+    "place": "多哈 · 卢塞尔体育馆",
+    "date": "今天 19:00",
+    "look": "两位都是反手体系，谁先变直线谁先起势。",
+    "score": "2 : 2",
+    "scoreLabel": "第 5 局进行中"
+  },
+  {
+    "cat": "WTT",
+    "status": "next",
+    "title": "WTT 总决赛 · 女单半决赛",
+    "place": "多哈 · 卢塞尔体育馆",
+    "date": "明天 20:00",
+    "look": "看相持段谁能先把球顶到对方反手大角。",
+    "score": "未开赛",
+    "scoreLabel": "待开赛"
+  },
+  {
+    "cat": "WTT",
+    "status": "done",
+    "title": "WTT 球星挑战赛 · 混双决赛",
+    "place": "卢布尔雅那",
+    "date": "12.07 22:00",
+    "look": "男选手侧身抢攻的时机，是混双最值得学的一课。",
+    "score": "3 : 0",
+    "scoreLabel": "直落三局"
+  },
+  {
+    "cat": "国内",
+    "status": "done",
+    "title": "全国锦标赛 · 男单决赛",
+    "place": "成都",
+    "date": "12.14 19:30",
+    "look": "直板横打在近台的连续压制，七局拉满。",
+    "score": "4 : 3",
+    "scoreLabel": "七局大战"
+  },
+  {
+    "cat": "国内",
+    "status": "next",
+    "title": "全国青年锦标赛 · 团体赛",
+    "place": "南京",
+    "date": "12.26 — 12.30",
+    "look": "看新生代的正手体系，以及发球轮的套路设计。",
+    "score": "报名中",
+    "scoreLabel": "赛程待公布"
+  },
+  {
+    "cat": "世界大赛",
+    "status": "next",
+    "title": "世界杯（单打）· 小组赛",
+    "place": "澳门",
+    "date": "2027.01.08 起",
+    "look": "新赛制下的小组循环，出线算术比技术更烧脑。",
+    "score": "未开赛",
+    "scoreLabel": "抽签待定"
+  }
+];
+
+const LESSONS = [
+  {
+    "id": "l1",
+    "title": "正手攻球",
+    "sub": "入门第一板 · 建议先练 2 周",
+    "tag": "基础",
+    "steps": [
+      "站位：两脚略宽于肩，左脚稍前，重心压在前脚掌，膝盖微屈，腰略含。",
+      "引拍：以肘为轴，前臂向右后方收，拍面前倾约 70–80°，不要甩大臂。",
+      "迎球：在球的上升后期击球，击球点在身体右前方约一臂距离。",
+      "触球：以撞击为主，腰带前臂快速内收，触球瞬间加速。",
+      "还原：击完立刻回中，拍子停在左前方，重心回到两脚之间。"
+    ],
+    "wrong": "抬肘、甩大臂、击球点太靠后（贴着身体打）、拍面立着平推。",
+    "drill": "对墙连续 200 板不断 → 多球定点 3 组 × 50 个，要求落点集中在对方反手大角。"
+  },
+  {
+    "id": "l2",
+    "title": "正手拉下旋",
+    "sub": "从「能拉上台」到「能拉住」",
+    "tag": "核心",
+    "steps": [
+      "判断旋转：看对方触球瞬间的摩擦方向；下旋球落台后前冲弱、下沉明显。",
+      "引拍放低：拍面低于球，前臂下沉到台面以下，重心压到右脚。",
+      "蹬转发力：右脚蹬地 → 转腰 → 带手，向上摩擦，弧线走「月牙」。",
+      "触球比例：撞击三分、摩擦七分，触球中下部偏侧，收前臂加速。",
+      "随挥还原：拍挥到左眉附近即停，马上回中，别停在原地看球。"
+    ],
+    "wrong": "拍面太开直接下网、只用手臂不转腰、击球点太晚太低、一上来就发死力。",
+    "drill": "多球定点拉下旋 5 组 × 20 个：前 3 组只求上台，后 2 组要求落点进对方底线 30cm 区。"
+  },
+  {
+    "id": "l3",
+    "title": "反手推挡与快撕",
+    "sub": "近台防守转进攻的开关",
+    "tag": "核心",
+    "steps": [
+      "站位贴台，身体正对来球，拍置于胸前，肘部自然下垂。",
+      "引拍要小：前臂内收，拍头略朝左，拍面前倾。",
+      "击球上升期，以肘为支点前臂外展，触球中上部。",
+      "升级快撕：拍面更前倾，摩擦为主，手腕外展加速，弧线压低过网。",
+      "击完不退台，拍保持在身前，准备连续第二板。"
+    ],
+    "wrong": "抬肘、手臂后拉过大导致来不及、拍面后仰把球顶出界。",
+    "drill": "反手近台连续挡 100 板不断；再练「一挡一撕」交替 3 组 × 30 个。"
+  },
+  {
+    "id": "l4",
+    "title": "下旋发球",
+    "sub": "把对手按在台内，第三板才有机会",
+    "tag": "发球",
+    "steps": [
+      "抛球 16cm 以上，重心下沉，拍置于球的右后方。",
+      "拍面后仰约 30°，触球底部，前臂带手腕向下切。",
+      "第一落点靠近己方端线，使球过网后落在对方网前。",
+      "用同样的动作发不转：触球时改为撞击底部，保持动作一致。",
+      "发完立刻还原站位，准备第三板抢攻。"
+    ],
+    "wrong": "抛球不稳、只用手腕不用前臂、弧线过高被直接抢攻。",
+    "drill": "每天 100 个短下旋：过网高度控制在 15cm 内，落点在对方半区前 30cm。"
+  },
+  {
+    "id": "l5",
+    "title": "接发球判断与步法",
+    "sub": "业余选手涨分最快的一环",
+    "tag": "实战",
+    "steps": [
+      "盯抛球与拍面：拍面后仰多为下旋，前倾多为上旋或不转。",
+      "短下旋：上手摆短，或直接劈长到对方底线两角。",
+      "不转 / 上旋：推、拨、拧、挑，别犹豫着搓过去。",
+      "判断出台就抢攻，宁可失误也别把机会球交回去。",
+      "接完立刻回到准备姿势，重心略偏反手位，准备第四板。"
+    ],
+    "wrong": "站位太正、反应慢半拍、所有球都用搓，把主动权全送出去。",
+    "drill": "找球友只发球，20 分钟纯接发；每 10 个球记录一次判断错误的类型。"
+  }
+];
+
+const NEWS = [
+  {
+    "id": "n20261220",
+    "date": "2026-12-20",
+    "tag": "排阵观察",
+    "title": "全锦赛男团半决赛北京碰浙江：团体赛的胜负手，为什么总落在第三单打",
+    "lead": "纸面实力接近的两支队伍，最后决定胜负的往往不是一号主力那两分，而是最容易被忽略的第五盘。",
+    "body": [
+      "据公开赛程，2026年全国乒乓球锦标赛男团半决赛由北京队对阵浙江队。到了半决赛这个阶段，双方一号主力的水平差距通常已经很小，真正拉开比分的是排阵：谁的三单更稳，谁的双打组合更熟。",
+      "团体赛普遍采用斯韦思林杯制——五盘三胜，第三盘是双打。这套赛制的精妙之处在于，一号主力理论上要打两盘单打，赢下来只是「完成任务」；比赛真正的分水岭，是双打那一盘加上三单那一盘。两盘里拿下一盘，主动权就到手了。",
+      "所以教练组挑三单，标准往往不是「谁最强」，而是「谁最不会送」。三单面对的常常是对方的二号甚至一号，硬碰硬很难占便宜，能做的就是接发球不轻易冒高、反手相持不掉速、被追分时不慌。这类选手平时不显眼，但在五盘三胜里，他的稳定性就是队伍的保险。",
+      "反过来说，把年轻的冲击型选手直接放到三单，风险很明确：打得顺能一波带走，打不顺容易连丢两局，把整场的节奏交出去。这不是能力问题，是位置问题——三单要的是「下限」，不是「上限」。",
+      "对业余球友和校队、俱乐部的团体赛，这套逻辑可以直接照搬：先算分，再排人。哪两分是必拿的，哪一分是去抢的，剩下那一分交给最稳的人守。很多人排阵时习惯把最强的放在一单，其实更常见的做法是——把二号放到能避开对方一号的位置，用「抢一分」换掉「硬碰一分」。"
+    ],
+    "takeaway": "打团体赛先算分：两分必拿、一分去抢、一分守住。守住那一分的人，通常不是队里最强的，而是最不容易崩的。",
+    "sourceName": "天天乒乓网（仅赛事对阵信息）",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14623.html"
+  }
+];
+
+const GALLERY = [
+  {
+    "name": "一支球拍的三层结构",
+    "note": "底板、海绵、胶皮三层压在一起，手感是三层共同决定的。成品拍为了容错把三层调得很「温和」，所以它稳定、但借不上力：先用它把手感练稳，再谈换板。",
+    "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NUPsbCtMgojK4dxd9zFcU1YJnWb",
+    "alt": "红色胶皮的乒乓球拍，白色背景",
+    "author": "PJ, User:Piko",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Tabletennis.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "name": "长胶：为什么回球会「飘」",
+    "note": "照片里这层颗粒又细又长，受力时会倒。来球的旋转在触板瞬间被颗粒卸掉大半，回球常常变成不转或反向旋转——对手按常规判断就会拉飞或下网。",
+    "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UdaXbYdCZoolMlxPXCncjY5pnpH",
+    "alt": "红色长胶胶皮的颗粒特写",
+    "author": "Awsomaw",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Long_pips_table_tennis_rubber_on_racket.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "name": "水泥球台：摩擦力先没了",
+    "note": "社区里的水泥台面几乎没有摩擦，胶皮的黏性发挥不出来，同样的动作打出的旋转比标准场地弱一个量级。在这种台上练球，先改动作，别先怪胶皮。",
+    "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PBa2bngKRojGu2xsd2McxSGvnpf",
+    "alt": "草地上的水泥乒乓球台",
+    "author": "HTO",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Ping_pong_table_01.JPG",
+    "source": "Wikimedia Commons"
+  }
+];
+
+/* ===== 状态 ===== */
+const FAV_KEY='ponglab_favs_v1', POST_KEY='ponglab_posts_v1';
+let favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'));
+let posts = JSON.parse(localStorage.getItem(POST_KEY) || '[]');
+const state = {cat:'全部', q:'', favOnly:false};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove('on'),1900);
+}
+
+/* ===== 赛事渲染 ===== */
+const STATUS_TEXT = {live:'进行中', done:'已结束', next:'即将开始'};
+
+function renderEvents(){
+  const box = $('#eventGrid');
+  const q = state.q.trim().toLowerCase();
+  const list = EVENTS.filter(e =>
+    (state.cat==='全部' || e.cat===state.cat) &&
+    (!q || (e.title+e.place+e.look+e.cat).toLowerCase().includes(q))
+  );
+  $('#evCount').textContent = EVENTS.length;
+  if(!list.length){
+    box.innerHTML = '<p class="empty">没有匹配的赛事，换个关键词或切回「全部」。</p>';
+    return;
+  }
+  box.innerHTML = list.map(e => `
+    <article class="card">
+      <div class="ev-top">
+        <span class="tag">${esc(e.cat)}</span>
+        <span class="status ${e.status}">${STATUS_TEXT[e.status]}</span>
+      </div>
+      <h3>${esc(e.title)}</h3>
+      <p class="meta">${esc(e.place)} · ${esc(e.date)}</p>
+      <p class="look">${esc(e.look)}</p>
+      <div class="score">
+        <b>${esc(e.score)}</b>
+        <small>${esc(e.scoreLabel)}</small>
+      </div>
+    </article>`).join('');
+}
+
+/* ===== 教学渲染 ===== */
+function renderLessons(){
+  const box = $('#lessonList');
+  const list = state.favOnly ? LESSONS.filter(l => favs.has(l.id)) : LESSONS;
+  $('#favCount').textContent = '收藏 ' + favs.size + ' 项';
+
+  if(!list.length){
+    box.innerHTML = '<p class="empty">还没有收藏。点每项右侧的 ☆ 就能存到这里。</p>';
+    return;
+  }
+  box.innerHTML = list.map((l, i) => `
+    <article class="lesson" data-id="${l.id}">
+      <button class="fav" data-fav="${l.id}" aria-pressed="${favs.has(l.id)}" aria-label="收藏 ${esc(l.title)}">${favs.has(l.id) ? '★' : '☆'}</button>
+      <details>
+        <summary>
+          <span class="idx">${String(LESSONS.indexOf(l)+1).padStart(2,'0')}</span>
+          <span>
+            <span class="l-title">${esc(l.title)}</span>
+            <span class="l-sub">${esc(l.sub)}</span>
+          </span>
+          <span class="chev">›</span>
+        </summary>
+        <div class="l-body">
+          <ol class="steps">${l.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+          <div class="note">
+            <div><h4>常见错误</h4><p>${esc(l.wrong)}</p></div>
+            <div><h4>今天这样练</h4><p>${esc(l.drill)}</p></div>
+          </div>
+        </div>
+      </details>
+    </article>`).join('');
+}
+
+/* ===== 留言渲染 ===== */
+function renderPosts(){
+  const box = $('#postList');
+  if(!posts.length){
+    box.innerHTML = '<p class="post-empty">还没有留言。写下第一条问题，我会按技术点归类回答。</p>';
+    return;
+  }
+  box.innerHTML = posts.slice(0, 6).map(p => `
+    <div class="post">
+      <div class="post-top">
+        <span class="post-type">${esc(p.type)}</span>
+        <span class="post-name">${esc(p.name)}</span>
+        <span style="margin-left:auto">${esc(p.time)}</span>
+      </div>
+      <p>${esc(p.text)}</p>
+    </div>`).join('');
+}
+
+/* ===== 资讯渲染（原创文章） ===== */
+function renderNews(){
+  const box = $('#newsList');
+  if(!NEWS.length){
+    box.innerHTML = '<p class="empty">还没有文章。跑一次 python tools/fetch_leads.py 拿线索，再照着写一篇。</p>';
+    return;
+  }
+  $('#newsCount').textContent = '共 ' + NEWS.length + ' 篇';
+  const top = NEWS[0];
+  const rest = NEWS.slice(1);
+
+  const head = `
+    <article class="article">
+      <div class="art-meta">
+        <span class="tag">${esc(top.tag || '观察')}</span>
+        <span>${esc(top.date)}</span>
+        <span>原创 · 乒乓研习社</span>
+      </div>
+      <h3>${esc(top.title)}</h3>
+      <p class="lead">${esc(top.lead)}</p>
+      ${(top.body || []).map(p => `<p>${esc(p)}</p>`).join('')}
+      ${top.takeaway ? `<div class="takeaway"><b>给业余选手</b>${esc(top.takeaway)}</div>` : ''}
+      <div class="src-line">
+        赛事事实来源：${esc(top.sourceName || '公开报道')}${top.sourceUrl ? ` · <a href="${esc(top.sourceUrl)}" target="_blank" rel="noopener nofollow">查看原文</a>` : ''}<br>
+        本文为本站原创评论，仅引用公开赛果等事实信息，不转载原文内容。
+      </div>
+    </article>`;
+
+  const rows = rest.length ? `<div class="news-list">${rest.map(n => `
+    <a class="news-row" href="javascript:void(0)" data-id="${esc(n.id)}">
+      <time>${esc(n.date)}</time><span>${esc(n.title)}</span>
+    </a>`).join('')}</div>` : '';
+
+  box.innerHTML = head + rows;
+}
+
+/* ===== 器材图鉴渲染 ===== */
+function renderGallery(){
+  const box = $('#galleryList');
+  if(!box) return;
+  if(!GALLERY.length){
+    box.innerHTML = '<p class="empty">图鉴正在整理，先看技术教学。</p>';
+    return;
+  }
+  $('#galleryCount').textContent = GALLERY.length + ' 张 · 开放许可';
+  box.innerHTML = GALLERY.map(g => `
+    <figure class="g-card">
+      <div class="g-shot"><img src="${esc(g.img)}" alt="${esc(g.alt)}" loading="lazy"></div>
+      <figcaption class="g-body">
+        <h3>${esc(g.name)}</h3>
+        <p>${esc(g.note)}</p>
+        <div class="g-credit">
+          图 · <a href="${esc(g.pageUrl)}" target="_blank" rel="noopener nofollow">${esc(g.author)}</a>
+          / <a href="${esc(g.licenseUrl)}" target="_blank" rel="noopener nofollow">${esc(g.license)}</a>
+          / ${esc(g.source)}
+        </div>
+      </figcaption>
+    </figure>`).join('');
+}
+
+/* ===== 事件绑定 ===== */
+document.querySelectorAll('.chip[data-cat]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.cat = btn.dataset.cat;
+    document.querySelectorAll('.chip[data-cat]').forEach(b =>
+      b.setAttribute('aria-pressed', String(b === btn)));
+    renderEvents();
+  });
+});
+
+$('#q').addEventListener('input', e => { state.q = e.target.value; renderEvents(); });
+
+$('#favToggle').addEventListener('click', e => {
+  state.favOnly = !state.favOnly;
+  e.currentTarget.setAttribute('aria-pressed', String(state.favOnly));
+  renderLessons();
+});
+
+$('#expandAll').addEventListener('click', e => {
+  const open = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', String(open));
+  e.currentTarget.textContent = open ? '收起全部步骤' : '展开全部步骤';
+  document.querySelectorAll('.lesson details').forEach(d => d.open = open);
+});
+
+$('#lessonList').addEventListener('click', e => {
+  const btn = e.target.closest('[data-fav]');
+  if(!btn) return;
+  e.preventDefault();
+  const id = btn.dataset.fav;
+  if(favs.has(id)) favs.delete(id); else favs.add(id);
+  localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
+  renderLessons();
+  toast(favs.has(id) ? '已加入收藏' : '已取消收藏');
+});
+
+$('#postForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = $('#pText').value.trim();
+  if(!text){ toast('先写点内容再提交'); return; }
+  const now = new Date();
+  const time = `${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  posts.unshift({
+    type: $('#pType').value,
+    name: $('#pName').value.trim() || '匿名球友',
+    text,
+    time
+  });
+  posts = posts.slice(0, 30);
+  localStorage.setItem(POST_KEY, JSON.stringify(posts));
+  renderPosts();
+  e.target.reset();
+  toast('已提交，演示版已存在本地');
+});
+
+/* 「我的收藏」导航：跳到教学区并打开收藏筛选 */
+document.querySelector('a[href="#fav"]').addEventListener('click', e => {
+  e.preventDefault();
+  state.favOnly = true;
+  $('#favToggle').setAttribute('aria-pressed','true');
+  renderLessons();
+  document.querySelector('#lessons').scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+renderEvents();
+renderNews();
+renderLessons();
+renderGallery();
+renderPosts();
+</script>
+</body>
+</html>
