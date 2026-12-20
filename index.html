@@ -2552,7 +2552,16 @@ function drawLab(now){
   const iw = Math.min(w*0.32, 240), ih = iw*0.62, ix = w - iw - 14, iy = 14;
   ctx.save();
   ctx.fillStyle='rgba(8,12,18,.72)'; ctx.strokeStyle='rgba(255,255,255,.10)'; ctx.lineWidth=1;
-  ctx.beginPath(); ctx.roundRect(ix,iy,iw,ih,10); ctx.fill(); ctx.stroke();
+  ctx.beginPath();
+  /* 圆角矩形（不用 roundRect，兼容老浏览器） */
+  const rr = 10;
+  ctx.moveTo(ix+rr, iy);
+  ctx.arcTo(ix+iw, iy, ix+iw, iy+ih, rr);
+  ctx.arcTo(ix+iw, iy+ih, ix, iy+ih, rr);
+  ctx.arcTo(ix, iy+ih, ix, iy, rr);
+  ctx.arcTo(ix, iy, ix+iw, iy, rr);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
   const pad = 14, tw = iw-pad*2, th = ih-pad*2;
   ctx.strokeStyle='rgba(255,255,255,.16)';
   ctx.strokeRect(ix+pad, iy+pad+th*0.16, tw, th*0.66);
