@@ -268,6 +268,8 @@ h2{font-size:clamp(23px,2.8vw,32px);letter-spacing:-.025em;margin:9px 0 8px;font
 .field select option{background:#141b26}
 .form-foot{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
 .form-foot .tip{font-size:11.5px;color:#66738a}
+.send-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.send-row .btn{flex:1 1 auto;justify-content:center;text-align:center}
 .posts{display:grid;gap:10px;margin-top:18px}
 .post{background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:11px;padding:13px 15px}
 .post-top{display:flex;align-items:center;gap:9px;margin-bottom:6px;font-size:11.5px;color:var(--muted)}
@@ -629,12 +631,12 @@ footer{border-top:1px solid var(--line);margin-top:20px}
         <h2>提问与投稿</h2>
         <p>技术卡住了、看球有想法、练球有心得，都写在这里。审核通过后进入「球友投稿」栏目。</p>
       </div>
-      <span class="pill">本地演示 · 上线接免费表单服务</span>
+      <span class="pill">投递入口已接通 · 0 元 0 后端</span>
     </div>
     <div class="split">
       <div class="panel">
         <h3>写一条</h3>
-        <p class="hint">演示版把内容存在你自己的浏览器里，刷新不丢；正式上线后换成免费表单服务即可收集真实投稿。</p>
+        <p class="hint">先在这里写好，再选一种方式发出去：点「复制投稿内容」粘给我，或点「在 GitHub 上提交」直接开一张工单。两种都不用邮箱、不用注册本站账号。</p>
         <form id="postForm">
           <div class="field">
             <label for="pType">类型</label>
@@ -654,18 +656,23 @@ footer{border-top:1px solid var(--line);margin-top:20px}
             <textarea id="pText" maxlength="400" placeholder="例：正手拉下旋总是下网，拍面该压还是该立？" required></textarea>
           </div>
           <div class="form-foot">
-            <button class="btn btn-primary" type="submit">提交</button>
+            <button class="btn btn-primary" type="submit">存为草稿</button>
             <span class="tip">400 字以内 · 不收集手机号与邮箱</span>
           </div>
         </form>
+        <div class="send-row">
+          <button class="btn btn-primary" type="button" id="copyPost">复制投稿内容</button>
+          <a class="btn" id="issuePost" href="https://github.com/Joker-Huang31/pingpang-learn/issues/new" target="_blank" rel="noopener">在 GitHub 上提交 →</a>
+        </div>
+        <p class="hint" style="margin-top:12px">「复制投稿内容」是主路径：复制后粘到微信 / QQ 发给站长就行，不需要任何账号。「在 GitHub 上提交」会打开一张预填好的工单，需要 GitHub 账号；内容公开可见，不想公开就用复制。</p>
       </div>
       <div class="panel">
-        <h3>球友留言</h3>
-        <p class="hint">最新提交排在最前。</p>
+        <h3>我本机的草稿</h3>
+        <p class="hint">只存在你这台设备的浏览器里，别人看不到，换设备就没了——所以草稿只是底稿，真正发出去靠上面两个按钮。</p>
         <div class="posts" id="postList"></div>
         <div class="plan">
-          <div class="plan-row"><b>零成本方案</b><span>表单 → 免费表单服务 / GitHub Issues，投稿即工单，审核即关闭，不花钱也不写后端。</span></div>
-          <div class="plan-row"><b>审核流程</b><span>收到 → 打标签（提问 / 投稿 / 器材）→ 回复 → 通过则并入对应栏目。</span></div>
+          <div class="plan-row"><b>怎么投</b><span>写好 → 复制投稿内容 → 粘给站长；或用 GitHub 工单（需账号、公开可见）。</span></div>
+          <div class="plan-row"><b>审核流程</b><span>收到 → 打标签（提问 / 观赛 / 训练 / 器材）→ 回复 → 通过则并入对应栏目。</span></div>
         </div>
       </div>
     </div>
@@ -1644,8 +1651,46 @@ $('#postForm').addEventListener('submit', e => {
   posts = posts.slice(0, 30);
   localStorage.setItem(POST_KEY, JSON.stringify(posts));
   renderPosts();
-  e.target.reset();
-  toast('已提交，演示版已存在本地');
+  toast('已存为本地草稿，记得点上面两个按钮发出去');
+});
+
+/* ===== 投稿出口 ===== */
+const ISSUE_BASE = 'https://github.com/Joker-Huang31/pingpang-learn/issues/new';
+function postPayload(){
+  const type = $('#pType').value;
+  const name = $('#pName').value.trim() || '匿名球友';
+  const text = $('#pText').value.trim();
+  const firstLine = (text.split('\n')[0] || '').slice(0, 24) || '球友投稿';
+  return {
+    type, name, text,
+    title: `[${type}] ${firstLine}`,
+    body: `**类型**：${type}\n**昵称**：${name}\n\n${text}\n\n---\n来自「乒乓研习社」提问与投稿页`
+  };
+}
+function syncIssue(){
+  const p = postPayload();
+  $('#issuePost').href = `${ISSUE_BASE}?title=${encodeURIComponent(p.title)}&body=${encodeURIComponent(p.body)}`;
+}
+['#pText','#pName'].forEach(sel => $(sel).addEventListener('input', syncIssue));
+$('#pType').addEventListener('change', syncIssue);
+syncIssue();
+
+$('#copyPost').addEventListener('click', async () => {
+  const p = postPayload();
+  if(!p.text){ toast('先写点内容再复制'); return; }
+  const s = `【${p.type}】${p.name}\n${p.text}`;
+  try{
+    await navigator.clipboard.writeText(s);
+    toast('已复制，粘到微信发给站长即可');
+  }catch(err){
+    const ta = document.createElement('textarea');
+    ta.value = s; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try{ ok = document.execCommand('copy'); }catch(_){}
+    ta.remove();
+    toast(ok ? '已复制，粘到微信发给站长即可' : '浏览器不让复制，请手动选中文字');
+  }
 });
 
 /* ===== 初始化 ===== */
