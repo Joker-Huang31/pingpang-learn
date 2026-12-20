@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>乒乓研习社 · 看懂比赛，也打得明白</title>
-<meta name="description" content="业余选手的乒乓球研习室：赛事速递、原创技术观察、八项核心技术分步拆解、按开球网分段配的器材指南。">
+<meta name="description" content="业余选手的乒乓球研习室：赛事速递、原创技术观察、八项核心技术分步拆解、按开球网分段配的器材指南，还有可交互的旋转与发球实验室。">
 <meta property="og:title" content="乒乓研习社 · 看懂比赛，也打得明白">
 <meta property="og:description" content="赛事速递 · 原创观察 · 技术拆解 · 器材图鉴">
 <meta property="og:type" content="website">
@@ -416,6 +416,132 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .result-row{flex-wrap:wrap;gap:4px 10px}
   .result-row .set{width:100%;padding-left:37px}
 }
+
+/* ===== 视觉精修层（覆盖上面的基础样式） ===== */
+:root{
+  --panel-3:#1b2434;
+  --edge:rgba(255,255,255,.10);
+  --edge-soft:rgba(255,255,255,.055);
+  --r-lg:18px;
+  --r-md:14px;
+}
+body{letter-spacing:.004em;font-feature-settings:"ss01","cv01"}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(circle at 50% -10%,#000 0%,transparent 68%);
+  mask-image:radial-gradient(circle at 50% -10%,#000 0%,transparent 68%);
+}
+::selection{background:rgba(212,247,95,.26);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:#232c3b transparent}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:#232c3b;border-radius:99px;border:2px solid var(--bg)}
+*::-webkit-scrollbar-thumb:hover{background:#31405a}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid rgba(212,247,95,.7);outline-offset:3px;border-radius:8px}
+
+.nav{box-shadow:0 1px 0 rgba(255,255,255,.03),0 16px 34px rgba(0,0,0,.35)}
+.brand{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 18px rgba(0,0,0,.55)}
+.nav-cta{box-shadow:0 8px 22px rgba(212,247,95,.16)}
+.nav-cta:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(180deg,#e2ff7d,#c7ee4c);box-shadow:0 10px 26px -12px rgba(212,247,95,.75)}
+.btn-primary:active{transform:translateY(0) scale(.99)}
+
+/* 卡片统一质感：细边 + 内高光 + 悬停描边 */
+.card,.news-card,.entry,.lesson,.ev-feature,.g-item,.seg-card{
+  border-color:var(--edge-soft);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 18px 40px -32px rgba(0,0,0,.95);
+  transition:transform .22s cubic-bezier(.2,.7,.2,1),border-color .22s,box-shadow .22s;
+}
+.card:hover,.news-card:hover,.entry:hover,.lesson:hover,.ev-feature:hover,.g-item:hover{
+  border-color:rgba(212,247,95,.30) ;transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 26px 50px -28px rgba(0,0,0,1),0 0 0 1px rgba(212,247,95,.07);
+}
+.entry-grid{grid-template-columns:repeat(auto-fit,minmax(232px,1fr))}
+
+/* ===== 首屏：会转的球 ===== */
+.hero-art{perspective:900px}
+.ring{border-style:solid;border-color:rgba(255,255,255,.06)}
+.ring:nth-child(2){border-style:dashed}
+.ball{
+  position:relative;width:46%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 34% 26%,#ffffff 0%,#f8fafd 24%,#e8eef5 52%,#c8d2de 76%,#95a2b3 100%);
+  box-shadow:
+    0 42px 84px -24px rgba(0,0,0,.8),
+    0 0 120px rgba(212,247,95,.10),
+    inset -18px -22px 50px rgba(20,32,48,.26),
+    inset 12px 14px 34px rgba(255,255,255,.7);
+  transform-style:preserve-3d;
+  animation:float 7s ease-in-out infinite;
+}
+.ball .seamsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ball .seamg{transform-origin:50% 50%;animation:seamSpin 6.8s ease-in-out infinite}
+.ball::after{
+  content:'';position:absolute;left:50%;bottom:-15%;width:64%;height:11%;transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.5),rgba(0,0,0,0) 70%);
+  filter:blur(7px);border-radius:50%;
+}
+.ball .gloss{
+  position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.95),rgba(255,255,255,0) 42%);
+  mix-blend-mode:screen;pointer-events:none;
+}
+@keyframes seamSpin{
+  0%{transform:scaleX(1) rotate(-2deg)}
+  50%{transform:scaleX(.14) rotate(4deg)}
+  100%{transform:scaleX(1) rotate(-2deg)}
+}
+.badge{
+  position:absolute;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(27,36,52,.96),rgba(15,20,30,.96));
+  border:1px solid var(--edge);color:var(--accent);
+  box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.badge.b1{top:2%;left:0;animation:float 6.4s ease-in-out infinite}
+.badge.b2{top:38%;right:-6%;animation:float 7.6s ease-in-out infinite .8s}
+.badge.b3{bottom:2%;left:10%;animation:float 8.4s ease-in-out infinite 1.5s}
+.orb-tag{bottom:6%;right:0}
+
+@media(prefers-reduced-motion:reduce){
+  .ball,.seam,.ring,.badge,.orb{animation:none !important}
+  .view.on{animation:none}
+}
+
+/* ===== 旋转实验室 ===== */
+.lab-wrap{display:grid;grid-template-columns:1.4fr .86fr;gap:18px;align-items:start}
+@media(max-width:920px){.lab-wrap{grid-template-columns:1fr}}
+.lab-stage{
+  position:relative;border:1px solid var(--edge-soft);border-radius:var(--r-lg);overflow:hidden;
+  background:radial-gradient(130% 100% at 50% -20%,#17212f 0%,#0a0f16 72%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 24px 60px -40px #000;
+}
+#labCanvas{display:block;width:100%;aspect-ratio:16/10}
+.lab-bar{margin-top:14px;display:grid;gap:12px}
+.lab-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap}
+.lab-row .lab-tag{min-width:44px}
+.lab-sliders{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.lab-sliders{grid-template-columns:1fr}}
+.slider{display:grid;gap:6px;border:1px solid var(--edge-soft);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02)}
+.slider label{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.slider label b{color:var(--accent);font-weight:700}
+.slider input[type=range]{width:100%;accent-color:#d4f75f;height:16px}
+.lab-panel{
+  border:1px solid var(--edge-soft);border-radius:var(--r-lg);padding:20px;
+  background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 22px 50px -40px #000;
+}
+.lab-tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.lab-panel h3{margin:8px 0 6px;font-size:19px;letter-spacing:-.02em}
+.lab-note{color:var(--muted);font-size:13.5px;line-height:1.8;margin:0}
+.lab-list{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.lab-list li{position:relative;padding-left:16px;font-size:13px;color:#c7d3e3;line-height:1.7}
+.lab-list li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 3px rgba(212,247,95,.14)}
+.lab-recv{border-top:1px dashed var(--line);padding-top:12px;font-size:13.5px;line-height:1.78;color:#dfe7f1}
+.lab-recv b{display:block;font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
+.lab-foot{margin-top:14px;font-size:12px;color:#5f6c80;line-height:1.75}
 </style>
 </head>
 <body>
@@ -427,6 +553,7 @@ footer{border-top:1px solid var(--line);margin-top:20px}
       <a href="#/events" data-nav="events">赛事速递</a>
       <a href="#/news" data-nav="news">资讯观察</a>
       <a href="#/lessons" data-nav="lessons">技术教学</a>
+      <a href="#/lab" data-nav="lab">旋转实验室</a>
       <a href="#/gear" data-nav="gear">器材指南</a>
       <a href="#/favs" data-nav="favs">我的收藏</a>
       <a href="#/submit" data-nav="submit">提问投稿</a>
@@ -444,7 +571,7 @@ footer{border-top:1px solid var(--line);margin-top:20px}
       <div>
         <span class="eyebrow">PONG LAB · 业余选手的研习室</span>
         <h1>看懂比赛，<br>也<em>打得明白</em>。</h1>
-        <p class="lede">把顶级赛事的门道拆成能练的动作：赛果速递、原创技术观察、八项核心技术分步拆解，还有按开球网分段配的器材清单。</p>
+        <p class="lede">把顶级赛事的门道拆成能练的动作：赛果速递、原创技术观察、八项核心技术分步拆解、按开球网分段配的器材清单，还有一个能自己拨动的旋转实验室。</p>
         <div class="cta">
           <a class="btn btn-primary" href="#/events">看今天的赛况 →</a>
           <a class="btn btn-ghost" href="#/lessons">打开技术手册</a>
@@ -453,8 +580,38 @@ footer{border-top:1px solid var(--line);margin-top:20px}
       <div class="hero-art">
         <div class="ring"></div>
         <div class="ring"></div>
-        <div class="orb"></div>
-        <span class="orb-tag">40+ · CELLULOID</span>
+        <div class="ball">
+          <svg class="seamsvg" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <clipPath id="ballClip"><circle cx="100" cy="100" r="99"/></clipPath>
+            </defs>
+            <g clip-path="url(#ballClip)">
+              <g class="seamg">
+                <ellipse cx="100" cy="100" rx="104" ry="34" transform="rotate(-16 100 100)"
+                         fill="none" stroke="rgba(14,22,34,.34)" stroke-width="2.6"/>
+                <ellipse cx="100" cy="100" rx="104" ry="64" transform="rotate(12 100 100)"
+                         fill="none" stroke="rgba(14,22,34,.15)" stroke-width="1.8"/>
+              </g>
+            </g>
+          </svg>
+          <span class="gloss"></span>
+        </div>
+        <span class="badge b1" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="14" cy="9" r="5.6"/><path d="M10.2 13.4 5 21"/><path d="M14 3.4v11.2"/>
+          </svg>
+        </span>
+        <span class="badge b2" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M3 9h18"/><path d="M6 9v11"/><path d="M18 9v11"/><circle cx="12" cy="4.6" r="1.7"/>
+          </svg>
+        </span>
+        <span class="badge b3" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M4 14c3-6 13-6 16 0"/><path d="M4 14c3 5 13 5 16 0"/><path d="M6.5 9.5 17 18.5"/>
+          </svg>
+        </span>
+        <span class="orb-tag">40+ · 每秒约 100 转</span>
       </div>
     </div>
   </div>
@@ -473,7 +630,7 @@ footer{border-top:1px solid var(--line);margin-top:20px}
       <div>
         <span class="kicker">Start Here</span>
         <h2>从哪儿进</h2>
-        <p>三条主线，点进去都是独立的页面，不是一屏塞满。</p>
+        <p>四条主线，点进去都是独立的页面，不是一屏塞满。</p>
       </div>
     </div>
     <div class="entry-grid">
@@ -494,6 +651,12 @@ footer{border-top:1px solid var(--line);margin-top:20px}
         <b>器材指南</b>
         <p>底板、胶皮、球鞋分三类，按开球网分段给组合。先说清「这个分段该不该换」，再谈买什么。</p>
         <span class="n" id="entryGear">18 件器材 · 4 个分段</span>
+      </a>
+      <a class="entry" href="#/lab">
+        <span class="k">SPIN LAB</span>
+        <b>旋转实验室</b>
+        <p>上旋、下旋、侧旋、逆旋各是什么弧线，落台后往哪儿拐。选一种旋转和发球，看动起来的球。</p>
+        <span class="n">5 种旋转 × 5 种发球</span>
       </a>
     </div>
   </div>
@@ -755,6 +918,60 @@ footer{border-top:1px solid var(--line);margin-top:20px}
           <div class="plan-row"><b>审核流程</b><span>收到 → 打标签（提问 / 观赛 / 训练 / 器材）→ 回复 → 通过则并入对应栏目。</span></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 旋转实验室 ===== -->
+<section class="view" data-view="lab">
+  <div class="crumb"><a href="#/">首页</a><i>/</i><span>旋转实验室</span></div>
+  <div class="section">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Spin Lab</span>
+        <h2>旋转实验室</h2>
+        <p>选一种旋转、一种发球，看球怎么飞、落台后往哪儿拐，再照着右侧的接法去练。改参数会立刻重画。</p>
+      </div>
+      <span class="pill">示意模型 · 不是实测数据</span>
+    </div>
+
+    <div class="lab-wrap">
+      <div>
+        <div class="lab-stage"><canvas id="labCanvas" aria-label="球的飞行与落台轨迹示意"></canvas></div>
+        <div class="lab-bar">
+          <div class="lab-row">
+            <span class="lab-tag">旋转</span>
+            <div class="chiprow" id="spinRow"></div>
+          </div>
+          <div class="lab-row">
+            <span class="lab-tag">发球</span>
+            <div class="chiprow" id="serveRow"></div>
+          </div>
+          <div class="lab-sliders">
+            <div class="slider">
+              <label>转速 <b id="spinVal">70</b></label>
+              <input type="range" id="spinRange" min="0" max="100" value="70" aria-label="转速">
+            </div>
+            <div class="slider">
+              <label>出球速度 <b id="speedVal">60</b></label>
+              <input type="range" id="speedRange" min="20" max="100" value="60" aria-label="出球速度">
+            </div>
+          </div>
+          <div class="lab-row">
+            <button class="btn btn-ghost btn-sm" id="labReplay">重放这一球</button>
+            <a class="btn btn-ghost btn-sm" href="#/lessons">去看接发球技术</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lab-panel">
+        <span class="lab-tag" id="labKicker">上旋 · 急长球</span>
+        <h3 id="labTitle">上旋急长球</h3>
+        <p class="lab-note" id="labFlight"></p>
+        <ul class="lab-list" id="labPoints"></ul>
+        <div class="lab-recv"><b>怎么接</b><span id="labRecv"></span></div>
+        <p class="lab-foot">模型只表达方向与相对关系：真实旋转还取决于胶皮黏性、海绵硬度、触球点与台面摩擦，图中数值不代表实测。</p>
+      </aside>
     </div>
   </div>
 </section>
@@ -1709,6 +1926,7 @@ const gearCatDesc = {
 
 /* ===== 视图切换 ===== */
 function show(view){
+  if(view !== 'lab') stopLab();
   $$('.view').forEach(v => v.classList.toggle('on', v.dataset.view === view));
   $$('.nav-links a').forEach(a => a.classList.toggle('on', a.dataset.nav === view ||
     (view === 'event' && a.dataset.nav === 'events') ||
@@ -2054,6 +2272,7 @@ function route(){
     renderGearHome(); show('gear'); return;
   }
   if(a === 'favs'){ renderFavs(); show('favs'); return; }
+  if(a === 'lab'){ startLab(); show('lab'); return; }
   if(a === 'submit'){ renderPosts(); show('submit'); return; }
   show('notfound');
 }
@@ -2143,6 +2362,278 @@ $('#copyPost').addEventListener('click', async () => {
     toast(ok ? '已复制，粘到微信发给站长即可' : '浏览器不让复制，请手动选中文字');
   }
 });
+
+/* ===== 旋转实验室 ===== */
+const LAB_SPIN = {
+  top:{name:'上旋', lead:'弧线压着网走，落台后往前窜',
+    flight:'上旋球飞行时受气流往下压，弧线比看起来更低、更急；落台瞬间旋转还在，球会「咬」住台面向后蹬，所以第二跳反而更快、更远。',
+    points:['过网高度低，看着像要下网','落台后加速，不是变慢','越退台越被动，球会顶到身上'],
+    recv:'拍面前倾压住球的中上部，借力快带或直接反拉。站位别退，退半步就会被顶住；接的时候先想「压住」，别想「挑起来」。',
+    lateral:0, arc:.84, post:1.5},
+  back:{name:'下旋', lead:'飘、慢、往下掉',
+    flight:'下旋球的底部朝前转，空气把球往上托一点，所以看起来飘；落台时球被台面「拽住」，速度掉得快，短球甚至会往回缩。',
+    points:['飞行发飘，比想象中慢','落台后明显减速，第二跳变短','下网多半不是力气不够，是拍面太立'],
+    recv:'拍面稍仰，主动往前下方摩擦把球「兜」起来，触球点等球下降到腰腹高度。别平推——平推就是直接吃转下网。',
+    lateral:0, arc:1.26, post:.6},
+  side:{name:'侧旋', lead:'落台后横着拐出去',
+    flight:'侧旋的转轴是竖着的，球在空中会轻微侧偏，但真正难受的是落台那一下：球被台面一蹭，方向猛地向一侧拐，接发球最容易打到拍边。',
+    points:['空中看不出来，落台才拐','拐的方向跟挥拍方向相反的一侧','拍边、漏球多半是被拐到了'],
+    recv:'先按拐的方向让位半步，用拍面「包」住球的中部,把球往斜前方送。接的时候别用拍头去追球，用身体先到位。',
+    lateral:1, arc:.96, post:.95},
+  rev:{name:'逆旋', lead:'拐的方向和动作反着来',
+    flight:'逆旋转用球拍另一面发出，挥拍动作看着往右，球落台却往左拐。判断之所以容易错，是因为眼睛盯的是手，不是球的转轴。',
+    points:['动作方向和拐向相反，最容易被骗','同一套动作能发出两种旋转','搓和拉都会「吃」到反方向'],
+    recv:'先看落点，再看拐向，宁慢勿抢。判断不清就搓一板短的、把球放低，比硬拉安全得多。',
+    lateral:-1, arc:.98, post:.95},
+  none:{name:'不转', lead:'规规矩矩，但最容易打飞',
+    flight:'不转球没有旋转「拽」着，飞行最规整、弹跳最高，落台后速度衰减也最慢。它不难接，难的是你把它当成了下旋。',
+    points:['弹跳比下旋高，二跳更往前','按强下旋去搓，球会直接冒高','对手常配一个同样的动作发下旋'],
+    recv:'可以发力：拍面基本垂直，往前送，别加太多摩擦。凡是判断不清的球，先按不转处理，失误最少。',
+    lateral:0, arc:1.02, post:1.0}
+};
+const LAB_SERVE = {
+  fast:{name:'急长球', firstX:.40, secondX:.72, arcK:1.0,
+    note:'第一跳靠近自己的端线，第二跳直奔你的端线，目的是把你顶在台外。'},
+  short:{name:'短球', firstX:.33, secondX:.55, arcK:1.18,
+    note:'第一跳靠近球网，第二跳不出台，目的是把你骗上前，再一板长球打身后。'},
+  chop:{name:'下蹲砍式', firstX:.37, secondX:.6, arcK:1.3,
+    note:'触球点压到接近台面，靠砍切制造强侧下旋，出球飘、二跳不出台。'},
+  hook:{name:'勾手', firstX:.39, secondX:.66, arcK:1.06,
+    note:'手腕内收勾出，侧旋成分大，落点常压在你的反手大角。'},
+  rev:{name:'逆旋转发球', firstX:.40, secondX:.68, arcK:1.1,
+    note:'用反手面发，动作方向和出球旋转相反，判断最容易出错。'}
+};
+const LAB = {spin:'top', serve:'fast', spinPower:70, speed:60, t0:0, raf:0, visible:false, bound:false, trail:[]};
+
+function labChips(){
+  const sp = $('#spinRow'), sv = $('#serveRow');
+  if(!sp || sp.dataset.ready) return;
+  sp.innerHTML = Object.keys(LAB_SPIN).map(k =>
+    `<button class="chip" data-spin="${k}" aria-pressed="${k===LAB.spin}">${LAB_SPIN[k].name}</button>`).join('');
+  sv.innerHTML = Object.keys(LAB_SERVE).map(k =>
+    `<button class="chip" data-serve="${k}" aria-pressed="${k===LAB.serve}">${LAB_SERVE[k].name}</button>`).join('');
+  sp.dataset.ready = '1';
+}
+function labText(){
+  const s = LAB_SPIN[LAB.spin], v = LAB_SERVE[LAB.serve];
+  $('#labKicker').textContent = s.name + ' · ' + v.name;
+  $('#labTitle').textContent = s.name + v.name;
+  $('#labFlight').textContent = s.flight + ' ' + v.note;
+  $('#labPoints').innerHTML = s.points.map(p => `<li>${esc(p)}</li>`).join('');
+  $('#labRecv').textContent = s.recv;
+}
+function labGeom(){
+  const cv = $('#labCanvas'); if(!cv) return null;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = cv.clientWidth || 720, h = cv.clientHeight || 450;
+  if(cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)){
+    cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+  }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx, w, h};
+}
+function labPoints(){
+  const s = LAB_SPIN[LAB.spin], v = LAB_SERVE[LAB.serve];
+  const p = LAB.spinPower/100;
+  const g = labGeom(); if(!g) return null;
+  const {w,h} = g;
+  const tableY = h*0.80, netX = w*0.5;
+  const netH = Math.max(36, Math.min(h*0.11, 58)), netTop = tableY - netH;
+  const start = {x: w*0.09, y: tableY - h*0.17};
+  const b1 = {x: w*v.firstX, y: tableY};
+  const b2 = {x: w*v.secondX, y: tableY};
+  const end = {x: w*Math.min(.98, v.secondX + (LAB.serve==='short'? .05 : .22)),
+               y: tableY - h*(LAB.serve==='short'? .012 : .025)};
+  return {
+    w,h,tableY,netX,netH,netTop,start,b1,b2,end,
+    /* 第一跳：出手点 → 本站台面，先抬后落 */
+    c1a:{x: start.x + (b1.x-start.x)*0.30, y: start.y - h*0.09*s.arc*v.arcK},
+    c1b:{x: b1.x - (b1.x-start.x)*0.30,   y: tableY - h*0.20*s.arc*v.arcK},
+    /* 第二跳：台面 → 对岸台面，两个控制点对称压在球网上方 */
+    c2a:{x: netX - w*0.07, y: netTop - h*0.14},
+    c2b:{x: netX + w*0.07, y: netTop - h*0.14},
+    /* 第三跳：对岸台面 → 出台 */
+    c3a:{x: b2.x + (end.x-b2.x)*0.30, y: tableY - h*0.14*s.post},
+    c3b:{x: b2.x + (end.x-b2.x)*0.70, y: tableY - h*0.05*s.post}
+  };
+}
+
+function drawLab(now){
+  const g = labGeom(); if(!g) return;
+  const {ctx,w,h} = g;
+  const geo = labPoints(); if(!geo) return;
+  const s = LAB_SPIN[LAB.spin];
+  const D = 3400 * (1.3 - LAB.speed/180);
+  const el = (now - LAB.t0);
+  const p = Math.min(1, el / D);
+
+  ctx.clearRect(0,0,w,h);
+
+  /* 地面与球台 */
+  const floorY = geo.tableY + h*0.14;
+  const grd = ctx.createLinearGradient(0, geo.tableY, 0, floorY+40);
+  grd.addColorStop(0,'rgba(30,44,62,.5)'); grd.addColorStop(1,'rgba(10,15,22,0)');
+  ctx.fillStyle = grd; ctx.fillRect(0, geo.tableY, w, floorY-geo.tableY+40);
+  /* 台面：一条顶面 + 一条前立面，做出厚度 */
+  ctx.fillStyle = 'rgba(58,78,102,.55)';
+  ctx.fillRect(w*0.04, geo.tableY, w*0.92, 5);
+  ctx.fillStyle = 'rgba(24,34,48,.9)';
+  ctx.fillRect(w*0.04, geo.tableY+5, w*0.92, 6);
+  ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(w*0.04, geo.tableY); ctx.lineTo(w*0.96, geo.tableY); ctx.stroke();
+  /* 台腿 */
+  ctx.save(); ctx.strokeStyle='rgba(255,255,255,.10)'; ctx.lineWidth=3;
+  [0.18,0.82].forEach(k=>{ ctx.beginPath(); ctx.moveTo(w*k, geo.tableY+11); ctx.lineTo(w*k+ (k<0.5?-10:10), floorY); ctx.stroke(); });
+  ctx.restore();
+  /* 球网 */
+  const netTop = geo.netTop;
+  ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(geo.netX, geo.tableY); ctx.lineTo(geo.netX, netTop); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 1;
+  for(let y=netTop+6; y<geo.tableY; y+=7){
+    ctx.beginPath(); ctx.moveTo(geo.netX-6, y); ctx.lineTo(geo.netX+6, y); ctx.stroke();
+  }
+
+  /* 轨迹：三段三次贝塞尔 */
+  const cub = (a,b,c,d,t)=>{
+    const v = 1-t, v2 = v*v, t2 = t*t;
+    return {x: v2*v*a.x + 3*v2*t*b.x + 3*v*t2*c.x + t2*t*d.x,
+            y: v2*v*a.y + 3*v2*t*b.y + 3*v*t2*c.y + t2*t*d.y};
+  };
+  const pos = (u)=>{
+    if(u < .44){ return cub(geo.start, geo.c1a, geo.c1b, geo.b1, u/.44); }
+    if(u < .82){ return cub(geo.b1, geo.c2a, geo.c2b, geo.b2, (u-.44)/.38); }
+    return cub(geo.b2, geo.c3a, geo.c3b, geo.end, (u-.82)/.18);
+  };
+  /* 完整轨迹（淡底）：先画出这一板会走的整条线 */
+  ctx.strokeStyle = 'rgba(212,247,95,.17)'; ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  for(let i=0;i<=96;i++){ const q = pos(i/96); i? ctx.lineTo(q.x,q.y) : ctx.moveTo(q.x,q.y); }
+  ctx.stroke();
+  LAB.trail.push(pos(p)); if(LAB.trail.length > 80) LAB.trail.shift();
+  ctx.lineWidth = 2;
+  for(let i=1;i<LAB.trail.length;i++){
+    const a = i/LAB.trail.length;
+    ctx.strokeStyle = `rgba(212,247,95,${(a*0.55).toFixed(3)})`;
+    ctx.beginPath(); ctx.moveTo(LAB.trail[i-1].x, LAB.trail[i-1].y);
+    ctx.lineTo(LAB.trail[i].x, LAB.trail[i].y); ctx.stroke();
+  }
+
+  /* 落点标记 */
+  const marks = [[geo.b1,'第一跳'], [geo.b2,'第二跳']];
+  marks.forEach(([m,label],i)=>{
+    ctx.fillStyle = i===0 ? 'rgba(212,247,95,.75)' : 'rgba(255,122,89,.85)';
+    ctx.beginPath(); ctx.arc(m.x, m.y, 3.2, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = 'rgba(190,203,220,.72)'; ctx.font = '11px system-ui,sans-serif';
+    ctx.fillText(label, m.x+7, m.y - 8);
+  });
+
+  /* 球 */
+  const b = pos(p);
+  const rg = ctx.createRadialGradient(b.x-3,b.y-3,1,b.x,b.y,9);
+  rg.addColorStop(0,'#ffffff'); rg.addColorStop(.65,'#eef3f9'); rg.addColorStop(1,'#aab6c6');
+  ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(b.x,b.y,7.5,0,Math.PI*2); ctx.fill();
+  /* 自转指示：一段小弧 + 箭头 */
+  const dir = LAB.spin==='back' ? -1 : 1;
+  const a0 = -0.7, a1 = a0 + dir*2.2;
+  ctx.strokeStyle='rgba(212,247,95,.8)'; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.arc(b.x, b.y, 12, a0, a1, dir < 0); ctx.stroke();
+  const ax = b.x + 12*Math.cos(a1), ay = b.y + 12*Math.sin(a1);
+  const tang = a1 + dir*Math.PI/2;
+  ctx.beginPath();
+  ctx.moveTo(ax, ay);
+  ctx.lineTo(ax - 5*Math.cos(tang - 0.5), ay - 5*Math.sin(tang - 0.5));
+  ctx.moveTo(ax, ay);
+  ctx.lineTo(ax - 5*Math.cos(tang + 0.5), ay - 5*Math.sin(tang + 0.5));
+  ctx.strokeStyle='rgba(212,247,95,.9)'; ctx.stroke();
+
+  /* 俯视小窗：侧向偏移 */
+  const iw = Math.min(w*0.32, 240), ih = iw*0.62, ix = w - iw - 14, iy = 14;
+  ctx.save();
+  ctx.fillStyle='rgba(8,12,18,.72)'; ctx.strokeStyle='rgba(255,255,255,.10)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.roundRect(ix,iy,iw,ih,10); ctx.fill(); ctx.stroke();
+  const pad = 14, tw = iw-pad*2, th = ih-pad*2;
+  ctx.strokeStyle='rgba(255,255,255,.16)';
+  ctx.strokeRect(ix+pad, iy+pad+th*0.16, tw, th*0.66);
+  ctx.setLineDash([3,4]); ctx.strokeStyle='rgba(255,255,255,.18)';
+  ctx.beginPath(); ctx.moveTo(ix+pad+tw/2, iy+pad+th*0.16); ctx.lineTo(ix+pad+tw/2, iy+pad+th*0.82); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='rgba(190,203,220,.6)'; ctx.font='10px system-ui,sans-serif';
+  ctx.fillText('俯视 · 落台后的拐向', ix+pad, iy+pad-2);
+
+  const k = s.lateral * (LAB.spinPower/100);
+  const lat = (u)=>{
+    if(u < .44) return 0.04*(LAB.spin==='side'||LAB.spin==='rev' ? 0 : 0);
+    const t = Math.min(1, (u-.44)/.56);
+    return k * tw*0.28 * t*t;
+  };
+  ctx.strokeStyle='rgba(212,247,95,.85)'; ctx.lineWidth=1.6; ctx.beginPath();
+  for(let i=0;i<=60;i++){
+    const u = i/60, q = pos(u);
+    const X = ix+pad + tw*(q.x/w), Y = iy+pad+th*0.49 + lat(u);
+    i? ctx.lineTo(X,Y) : ctx.moveTo(X,Y);
+  }
+  ctx.stroke();
+  const q = pos(p), X = ix+pad + tw*(q.x/w), Y = iy+pad+th*0.49 + lat(p);
+  ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(X,Y,3,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+
+  /* 关键读数 */
+  ctx.fillStyle='rgba(233,238,247,.9)'; ctx.font='600 12px system-ui,sans-serif';
+  ctx.fillText(`${s.name} · ${LAB_SERVE[LAB.serve].name} · 转速 ${LAB.spinPower}%`, 16, h-16);
+  ctx.fillStyle='rgba(139,151,171,.85)'; ctx.font='11px system-ui,sans-serif';
+  ctx.fillText('实线=飞行轨迹　俯视格=落台后横向偏移', 16, h-34);
+}
+
+function labLoop(now){
+  if(!LAB.visible) return;
+  drawLab(now || performance.now());
+  LAB.raf = requestAnimationFrame(labLoop);
+}
+function startLab(){
+  labChips(); labText();
+  if(!LAB.bound) bindLab();
+  LAB.visible = true; LAB.t0 = performance.now(); LAB.trail = [];
+  cancelAnimationFrame(LAB.raf);
+  LAB.raf = requestAnimationFrame(labLoop);
+  drawLab(performance.now());
+}
+function stopLab(){
+  LAB.visible = false;
+  cancelAnimationFrame(LAB.raf);
+}
+function bindLab(){
+  LAB.bound = true;
+  const sp = $('#spinRow'), sv = $('#serveRow');
+  if(sp) sp.addEventListener('click', e => {
+    const b = e.target.closest('[data-spin]'); if(!b) return;
+    LAB.spin = b.dataset.spin;
+    $$('#spinRow .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    labText(); LAB.t0 = performance.now(); LAB.trail = [];
+  });
+  if(sv) sv.addEventListener('click', e => {
+    const b = e.target.closest('[data-serve]'); if(!b) return;
+    LAB.serve = b.dataset.serve;
+    $$('#serveRow .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    labText(); LAB.t0 = performance.now(); LAB.trail = [];
+  });
+  const sr = $('#spinRange'), vr = $('#speedRange');
+  if(sr) sr.addEventListener('input', e => {
+    LAB.spinPower = +e.target.value; $('#spinVal').textContent = LAB.spinPower;
+    LAB.t0 = performance.now(); LAB.trail = [];
+  });
+  if(vr) vr.addEventListener('input', e => {
+    LAB.speed = +e.target.value; $('#speedVal').textContent = LAB.speed;
+    LAB.t0 = performance.now(); LAB.trail = [];
+  });
+  const rp = $('#labReplay');
+  if(rp) rp.addEventListener('click', () => { LAB.t0 = performance.now(); LAB.trail = []; });
+  let rt = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt); rt = setTimeout(() => { if(LAB.visible){ LAB.trail = []; drawLab(performance.now()); } }, 160);
+  });
+}
 
 /* ===== 初始化 ===== */
 $('#sLessons').textContent = LESSONS.length;
