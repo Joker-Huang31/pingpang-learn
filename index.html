@@ -688,7 +688,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <span class="k">VIDEO LAB</span>
         <b>视频教程</b>
         <p>把看不见的旋转画出来：三维动画逐帧渲染，同一机位对照上旋、下旋、侧旋的落台差异。</p>
-        <span class="n">第 1 集 · 42 秒</span>
+        <span class="n">第 1 集 · 2 分 04 秒</span>
       </a>
     </div>
   </div>
@@ -1030,7 +1030,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
                  poster="https://joker-huang31.github.io/pingpang-learn/media/ep1-cover.jpg"></video>
           <div class="vid-meta">
             <h3 id="vidTitle">第 1 集 · 上旋、下旋与侧旋到底差在哪</h3>
-            <p id="vidDesc">三种旋转的球缝、受力方向与落台后的二跳差别，用同一台摄像机对照着看。</p>
+            <p id="vidDesc">六个部分：旋转从哪来、上旋、下旋、侧旋、三种同框、怎么接。同一台摄像机，只改旋转。</p>
+            <div class="vid-chap">
+              <button data-t="7">00:07 旋转从哪来</button>
+              <button data-t="27">00:27 上旋</button>
+              <button data-t="47">00:47 下旋</button>
+              <button data-t="67">01:07 侧旋</button>
+              <button data-t="84">01:24 三种同框</button>
+              <button data-t="98">01:38 怎么接</button>
+            </div>
           </div>
         </div>
       </div>
@@ -2317,14 +2325,30 @@ function renderPosts(){
 }
 
 /* ===== 路由 ===== */
+.vid-chap{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vid-chap button{font:500 13px/1 var(--font);letter-spacing:.02em;color:var(--ink-2);background:rgba(255,255,255,.04);
+  border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;transition:.16s}
+.vid-chap button:hover{color:var(--ink);border-color:rgba(212,247,95,.45);background:rgba(212,247,95,.08)}
 /* ===== 视频教程 ===== */
 const BASE_GH = 'https://joker-huang31.github.io/pingpang-learn/media/';
 const VIDEOS = [
-  {id:'ep1', no:'第 1 集', title:'上旋、下旋与侧旋到底差在哪', dur:'0:42',
-   desc:'三种旋转的球缝、受力方向与落台后的二跳差别，用同一台摄像机对照着看。',
+  {id:'ep1', no:'第 1 集', title:'上旋、下旋与侧旋到底差在哪', dur:'2:04',
+   desc:'六个部分：旋转从哪来、上旋、下旋、侧旋、三种同框、怎么接。同一台摄像机，只改旋转。',
    file:'ep1.mp4', cover:'ep1-cover.jpg'}
 ];
 let vidReady = false;
+
+(function(){
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.vid-chap button');
+    if(!b) return;
+    var v = document.getElementById('vidPlayer');
+    if(!v) return;
+    v.currentTime = Number(b.dataset.t) || 0;
+    v.play();
+    v.scrollIntoView({block:'center', behavior:'smooth'});
+  });
+})();
 
 function startVideo(){
   if(vidReady) return;
