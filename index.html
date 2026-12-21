@@ -542,6 +542,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .lab-recv{border-top:1px dashed var(--line);padding-top:12px;font-size:13.5px;line-height:1.78;color:#dfe7f1}
 .lab-recv b{display:block;font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
 .lab-foot{margin-top:14px;font-size:12px;color:#5f6c80;line-height:1.75}
+
+/* ---- 视频教程 ---- */
+.vid-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media (max-width:900px){.vid-wrap{grid-template-columns:1fr}}
+.vid-player{position:relative;border-radius:16px;overflow:hidden;background:#05080d;
+  border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.vid-player video{display:block;width:100%;aspect-ratio:16/9;background:#05080d}
+.vid-meta{padding:14px 16px 16px;border-top:1px solid var(--line)}
+.vid-meta h3{margin:0 0 6px;font-size:17px;color:#f2f6fb}
+.vid-meta p{margin:0;font-size:13.5px;line-height:1.75;color:#9fadc0}
+.vid-list{display:flex;flex-direction:column;gap:10px}
+.vid-item{display:grid;grid-template-columns:96px 1fr;gap:11px;padding:10px;border-radius:13px;
+  border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  cursor:pointer;text-align:left;color:inherit;font:inherit;transition:.18s}
+.vid-item:hover{border-color:rgba(212,247,95,.4);transform:translateY(-1px)}
+.vid-item[aria-current="true"]{border-color:rgba(212,247,95,.75);box-shadow:inset 0 0 0 1px rgba(212,247,95,.25)}
+.vid-item .thumb{aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#101722;position:relative}
+.vid-item .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vid-item .thumb span{position:absolute;right:5px;bottom:4px;font-size:10.5px;padding:1px 5px;border-radius:5px;
+  background:rgba(4,8,13,.72);color:#dfe7f1}
+.vid-item b{display:block;font-size:13.5px;line-height:1.5;color:#eef3f9;font-weight:600}
+.vid-item i{display:block;margin-top:3px;font-size:11.5px;color:#7e8ca0;font-style:normal}
+.vid-src{margin-top:14px;font-size:12px;line-height:1.8;color:#6e7c90;
+  border-top:1px dashed var(--line);padding-top:11px}
+.vid-src b{color:#9fadc0}
 </style>
 </head>
 <body>
@@ -554,6 +579,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <a href="#/news" data-nav="news">资讯观察</a>
       <a href="#/lessons" data-nav="lessons">技术教学</a>
       <a href="#/lab" data-nav="lab">旋转实验室</a>
+      <a href="#/video" data-nav="video">视频教程</a>
       <a href="#/gear" data-nav="gear">器材指南</a>
       <a href="#/favs" data-nav="favs">我的收藏</a>
       <a href="#/submit" data-nav="submit">提问投稿</a>
@@ -571,7 +597,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div>
         <span class="eyebrow">PONG LAB · 业余选手的研习室</span>
         <h1>看懂比赛，<br>也<em>打得明白</em>。</h1>
-        <p class="lede">把顶级赛事的门道拆成能练的动作：赛果速递、原创技术观察、八项核心技术分步拆解、按开球网分段配的器材清单，还有一个能自己拨动的旋转实验室。</p>
+        <p class="lede">把顶级赛事的门道拆成能练的动作：赛果速递、原创技术观察、八项核心技术分步拆解、按开球网分段配的器材清单，一个能自己拨动的旋转实验室，还有一套用三维动画讲旋转的视频教程。</p>
         <div class="cta">
           <a class="btn btn-primary" href="#/events">看今天的赛况 →</a>
           <a class="btn btn-ghost" href="#/lessons">打开技术手册</a>
@@ -630,7 +656,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div>
         <span class="kicker">Start Here</span>
         <h2>从哪儿进</h2>
-        <p>四条主线，点进去都是独立的页面，不是一屏塞满。</p>
+        <p>五条主线，点进去都是独立的页面，不是一屏塞满。</p>
       </div>
     </div>
     <div class="entry-grid">
@@ -971,6 +997,41 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <ul class="lab-list" id="labPoints"></ul>
         <div class="lab-recv"><b>怎么接</b><span id="labRecv"></span></div>
         <p class="lab-foot">模型只表达方向与相对关系：真实旋转还取决于胶皮黏性、海绵硬度、触球点与台面摩擦，图中数值不代表实测。</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== 视频教程 ===== -->
+<section class="view" data-view="video">
+  <div class="crumb"><a href="#/">首页</a><i>/</i><span>视频教程</span></div>
+  <div class="section">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Video Lab</span>
+        <h2>视频教程</h2>
+        <p>把看不见的旋转画出来。每一帧都由本站代码实时渲染，没有赛事画面、没有影视素材、没有第三方音乐，可以放心转载。</p>
+      </div>
+      <span class="pill">本站原创 · 三维动画</span>
+    </div>
+
+    <div class="vid-wrap">
+      <div>
+        <div class="vid-player">
+          <video id="vidPlayer" controls playsinline preload="metadata"
+                 src="https://joker-huang31.github.io/pingpang-learn/media/ep1.mp4"
+                 poster="https://joker-huang31.github.io/pingpang-learn/media/ep1-cover.jpg"></video>
+          <div class="vid-meta">
+            <h3 id="vidTitle">第 1 集 · 上旋、下旋与侧旋到底差在哪</h3>
+            <p id="vidDesc">三种旋转的球缝、受力方向与落台后的二跳差别，用同一台摄像机对照着看。</p>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="vid-list" id="vidList"></div>
+        <p class="vid-src"><b>关于版权</b><br>画面：本站 Python 脚本逐帧计算生成，无任何第三方素材。文字与解说：本站原创。全片无背景音乐。转载请注明「乒乓研习社 PONG LAB」并附原文链接。</p>
       </aside>
     </div>
   </div>
@@ -2250,6 +2311,36 @@ function renderPosts(){
 }
 
 /* ===== 路由 ===== */
+/* ===== 视频教程 ===== */
+const BASE_GH = 'https://joker-huang31.github.io/pingpang-learn/media/';
+const VIDEOS = [
+  {id:'ep1', no:'第 1 集', title:'上旋、下旋与侧旋到底差在哪', dur:'0:42',
+   desc:'三种旋转的球缝、受力方向与落台后的二跳差别，用同一台摄像机对照着看。',
+   file:'ep1.mp4', cover:'ep1-cover.jpg'}
+];
+let vidReady = false;
+
+function startVideo(){
+  if(vidReady) return;
+  vidReady = true;
+  const box = $('#vidList');
+  box.innerHTML = VIDEOS.map((v,i) =>
+    `<button class="vid-item" data-vid="${v.id}" aria-current="${i===0}">
+       <span class="thumb"><img src="${BASE_GH + v.cover}" alt=""><span>${v.dur}</span></span>
+       <span><b>${v.no} · ${v.title}</b><i>三维动画 · 本站原创</i></span>
+     </button>`).join('');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-vid]'); if(!b) return;
+    const v = VIDEOS.find(x => x.id === b.dataset.vid); if(!v) return;
+    $$('#vidList .vid-item').forEach(n => n.setAttribute('aria-current', String(n === b)));
+    const pl = $('#vidPlayer');
+    pl.src = BASE_GH + v.file; pl.poster = BASE_GH + v.cover; pl.load();
+    $('#vidTitle').textContent = `${v.no} · ${v.title}`;
+    $('#vidDesc').textContent = v.desc;
+    pl.play().catch(()=>{});
+  });
+}
+
 function route(){
   const raw = (location.hash || '#/').replace(/^#\/?/, '');
   const parts = raw.split('/').filter(Boolean).map(decodeURIComponent);
@@ -2273,6 +2364,7 @@ function route(){
   }
   if(a === 'favs'){ renderFavs(); show('favs'); return; }
   if(a === 'lab'){ startLab(); show('lab'); return; }
+  if(a === 'video'){ startVideo(); show('video'); return; }
   if(a === 'submit'){ renderPosts(); show('submit'); return; }
   show('notfound');
 }
