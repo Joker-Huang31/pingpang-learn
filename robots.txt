@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://joker-huang31.github.io/pingpang-learn/sitemap.xml
