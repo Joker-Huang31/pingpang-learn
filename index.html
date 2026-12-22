@@ -235,7 +235,9 @@ h2{font-size:clamp(23px,2.8vw,32px);letter-spacing:-.025em;margin:9px 0 8px;font
 
 /* 器材 */
 .seg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.seg{border:1px solid var(--line);border-radius:16px;padding:20px;background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+.seg{display:block;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:20px;background:linear-gradient(180deg,var(--panel-2),var(--panel));transition:border-color .18s ease}
+.seg:hover{border-color:rgba(212,247,95,.42)}
+.seg .seg-link{display:flex;justify-content:flex-end;margin:10px 0 0;font-size:12px;color:var(--accent)}
 .seg .range{font-size:11.5px;letter-spacing:.1em;color:var(--accent);font-weight:700}
 .seg h3{margin:6px 0 4px;font-size:16.5px;letter-spacing:-.01em}
 .seg .head{font-size:12.5px;color:#9aa7ba;margin:0 0 12px}
@@ -553,6 +555,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .lab-recv{border-top:1px dashed var(--line);padding-top:12px;font-size:13.5px;line-height:1.78;color:#dfe7f1}
 .lab-recv b{display:block;font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
 .lab-foot{margin-top:14px;font-size:12px;color:#5f6c80;line-height:1.75}
+.les-fit{margin:0 0 18px;font-size:12.5px;color:#9aa7ba;line-height:1.9}
+.les-fit b{color:var(--accent);font-weight:700;margin-right:4px}
 .series{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
 .s-card{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.02);min-width:200px}
 .s-card .s-k{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:3px}
@@ -607,6 +611,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 </head>
 <body>
+<noscript>
+  <div style="max-width:760px;margin:0 auto;padding:28px 20px;font:16px/1.8 system-ui,sans-serif;color:#e9eef7;background:#080b11">
+    <b>乒乓研习社</b>
+    <p style="color:#9aa7ba">这个站的内容用脚本渲染。脚本没跑起来时，可以直接打开下面这些静态页，内容是一样的。</p>
+    <ul>
+      <li><a href="https://joker-huang31.github.io/pingpang-learn/about.html" style="color:#d4f75f">关于本站与方法论</a></li>
+      <li><a href="https://joker-huang31.github.io/pingpang-learn/sitemap.xml" style="color:#d4f75f">全部页面清单（站点地图）</a></li>
+      <li><a href="https://joker-huang31.github.io/pingpang-learn/p/l-l1.html" style="color:#d4f75f">技术：正手攻球</a> · <a href="https://joker-huang31.github.io/pingpang-learn/p/n-n20261221a.html" style="color:#d4f75f">最新观察</a></li>
+    </ul>
+  </div>
+</noscript>
 
 <header class="nav">
   <div class="nav-in">
@@ -621,7 +636,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <a href="#/favs" data-nav="favs">我的收藏</a>
       <a href="#/submit" data-nav="submit">提问投稿</a>
     </nav>
-    <a class="nav-cta" href="#/gear">我该买什么</a>
+    <a class="nav-cta" href="#/gear">该不该换拍</a>
   </div>
 </header>
 
@@ -674,7 +689,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
             <path d="M4 14c3-6 13-6 16 0"/><path d="M4 14c3 5 13 5 16 0"/><path d="M6.5 9.5 17 18.5"/>
           </svg>
         </span>
-        <span class="orb-tag">40+ · 每秒约 100 转</span>
+        <span class="orb-tag" aria-hidden="true">40+ 球 · 男选手平均 ≈ 67 转/秒</span>
       </div>
     </div>
   </div>
@@ -684,7 +699,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div class="stat"><b id="sLessons">8</b><span>项核心技术 · 分步拆解</span></div>
       <div class="stat"><b id="sEvents">11</b><span>条赛事记录 · 持续补档</span></div>
       <div class="stat"><b id="sGear">17</b><span>件器材 · 按分段推荐</span></div>
-      <div class="stat"><b>0</b><span>元 · 托管与运维成本</span></div>
+      <div class="stat"><b>0</b><span>元 · 服务器与域名费用</span></div>
     </div>
   </div>
 
@@ -693,7 +708,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div>
         <span class="kicker">Start Here</span>
         <h2>从哪儿进</h2>
-        <p>五条主线，点进去都是独立的页面，不是一屏塞满。</p>
+        <p>五条主线。文章、技术、赛事、器材都另有独立的静态页，能单独打开、单独分享。</p>
       </div>
     </div>
     <div class="entry-grid">
@@ -724,7 +739,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <a class="entry" href="#/video">
         <span class="k">VIDEO LAB</span>
         <b>视频教程</b>
-        <p>把看不见的旋转画出来：三维动画逐帧渲染，同一机位对照上旋、下旋、侧旋的落台差异。</p>
+        <p>把看不见的旋转画出来：三维动画逐帧计算后导出成片，同一机位对照上旋、下旋、侧旋的落台差异。</p>
         <span class="n">第 1 集 · 2 分 04 秒</span>
       </a>
     </div>
@@ -735,7 +750,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div>
         <span class="kicker">Latest Journal</span>
         <h2>最新观察</h2>
-        <p>更新于 2026-12-21 · 每周 2—3 篇，全部原创。</p>
+        <p>随赛事更新 · 最近更新 2026-12-21。有比赛当天写复盘，没比赛写技术与器材，全部原创。</p>
       </div>
       <a class="btn btn-ghost btn-sm" href="#/news">全部文章 →</a>
     </div>
@@ -797,7 +812,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div>
         <span class="kicker">Journal</span>
         <h2>资讯观察</h2>
-        <p>每周 2—3 篇原创短评：拿一场比赛或一个技术争议，讲清一个道理。不转载、不改写，事实统一标注来源。</p>
+        <p>有比赛就写复盘，没比赛就写技术争议：拿一场球或一个说法，讲清一个道理。不转载、不改写，事实统一标注来源。</p>
       </div>
       <span class="pill" id="newsCount">共 3 篇</span>
     </div>
@@ -865,7 +880,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <span class="kicker">Gear Guide</span>
         <h2>按分段配器材</h2>
         <p>先说结论：绝大多数人不需要换器材，需要的是把动作改对。下面按开球网分段给出组合，每一档都写明「钱该花在哪」。</p>
-        <p class="hint">口径：这些组合来自公开参数与作者自用经验，作者本人的水平、打法与主板写在 <a href="about.html">关于</a> 页。同一分段里打法不同，选择会不一样，照抄有风险。</p>
+        <p class="hint">口径：这些组合来自公开参数与作者自用经验，作者本人的水平、打法与主板写在 <a href="https://joker-huang31.github.io/pingpang-learn/about.html">关于</a> 页。同一分段里打法不同，选择会不一样，照抄有风险。</p>
       </div>
       <span class="pill" id="gearCount">4 个分段 · 17 件</span>
     </div>
@@ -1007,7 +1022,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
     <div class="lab-wrap">
       <div>
-        <div class="lab-stage"><canvas id="labCanvas" aria-label="球的飞行与落台轨迹示意"></canvas></div>
+        <div class="lab-stage"><canvas id="labCanvas" role="img" aria-label="球的飞行与落台轨迹示意：实线是飞行轨迹，右上角小窗是落台后的横向偏移"></canvas></div>
         <div class="lab-bar">
           <div class="lab-row">
             <span class="lab-tag">旋转</span>
@@ -1019,16 +1034,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           </div>
           <div class="lab-sliders">
             <div class="slider">
-              <label>转速 <b id="spinVal">70</b></label>
-              <input type="range" id="spinRange" min="0" max="100" value="70" aria-label="转速">
+              <label>转速 <b id="spinVal">105 转/秒</b></label>
+              <input type="range" id="spinRange" min="0" max="150" step="5" value="105" aria-label="转速，单位转每秒">
             </div>
             <div class="slider">
-              <label>出球速度 <b id="speedVal">60</b></label>
-              <input type="range" id="speedRange" min="20" max="100" value="60" aria-label="出球速度">
+              <label>出球速度 <b id="speedVal">12 m/s</b></label>
+              <input type="range" id="speedRange" min="3" max="20" step="0.5" value="12" aria-label="出球速度，单位米每秒">
             </div>
           </div>
           <div class="face-wrap">
-            <canvas id="faceCanvas" width="380" height="240" aria-label="从持拍手看出去的触球瞬间：拍面角度与球的中部位"></canvas>
+            <canvas id="faceCanvas" role="img" width="380" height="240" aria-label="从持拍手看出去的触球瞬间：拍面角度与球的中部位"></canvas>
             <div class="face-side">
               <div class="slider">
                 <label>拍面角度 <b id="faceVal">-24</b>°<span class="face-hint">负=前倾压球，正=仰开兜球</span></label>
@@ -1059,7 +1074,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <p class="lab-note" id="labFlight"></p>
         <ul class="lab-list" id="labPoints"></ul>
         <div class="lab-recv"><b>怎么接</b><span id="labRecv"></span></div>
-        <p class="lab-foot">模型只表达方向与相对关系：真实旋转还取决于胶皮黏性、海绵硬度、触球点与台面摩擦，图中数值不代表实测。</p>
+        <p class="lab-foot">模型只表达方向与相对关系：真实旋转还取决于胶皮黏性、海绵硬度、触球点与台面摩擦，图中数值不代表实测。参考量级：巴黎奥运 AI 追踪统计，男选手平均转速约 67 转/秒、单球峰值约 147 转/秒（第三方公开数据）；40+ ABS 球比旧 40mm 赛璐珞球旋转弱约两成，所以这里把 150 转/秒留作滑块上限。</p>
       </aside>
     </div>
   </div>
@@ -1074,7 +1089,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div>
         <span class="kicker">Video Lab</span>
         <h2>视频教程</h2>
-        <p>把看不见的旋转画出来。每一帧都由本站代码实时渲染，没有赛事画面、没有影视素材、没有第三方音乐，可以放心转载。</p>
+        <p>把看不见的旋转画出来。每一帧都由本站脚本逐帧计算、再导出成片，没有赛事画面、没有影视素材、没有第三方音乐，可以放心转载。</p>
       </div>
       <span class="pill">本站原创 · 三维动画</span>
     </div>
@@ -1083,6 +1098,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div>
         <div class="vid-player">
           <video id="vidPlayer" controls playsinline preload="metadata"
+                 aria-label="第 1 集：上旋、下旋与侧旋的落台差异，2 分 04 秒，画面内嵌中文字幕"
                  src="https://joker-huang31.github.io/pingpang-learn/media/ep1.mp4"
                  poster="https://joker-huang31.github.io/pingpang-learn/media/ep1-cover.jpg"></video>
           <div class="vid-meta">
@@ -1118,7 +1134,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <p>链接可能打错了，或者内容已经调整。</p>
       </div>
     </div>
-    <div class="cta"><a class="btn btn-primary" href="#/">回首页</a><a class="btn btn-ghost" href="#/gear">看器材指南</a></div>
+    <div class="cta"><a class="btn btn-primary" href="#/">回首页</a><a class="btn btn-ghost" href="#/lessons">从技术看起</a></div>
   </div>
 </section>
 
@@ -1129,8 +1145,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="foot-main">
       <a class="logo" href="#/"><img class="brand" src="https://joker-huang31.github.io/pingpang-learn/assets/img/logo.png" alt="乒乓研习社">乒乓研习社</a>
       <p>业余选手的乒乓球研习室。赛事实录只写能从公开渠道核实的对阵与比分；文章与观点均为原创；配图来自 Wikimedia Commons 的开放许可照片或本站自绘插图，均标注作者与许可；赛场照片仅作示意，非文中赛事现场。</p>
-      <p class="foot-tech">纯 HTML / CSS / 原生 JS · 单文件 · 无框架 · 无后端 · 托管成本 0 元</p>
-      <p class="foot-tech"><a href="about.html">关于本站与方法论</a>　·　<a href="about.html">作者水平与推荐口径</a>　·　<a href="sitemap.xml">站点地图</a>　·　内容 CC BY-NC-SA 4.0 / 代码 MIT</p>
+      <p class="foot-tech">纯 HTML / CSS / 原生 JS · 无框架 · 无后端 · 无服务器托管（现金支出 0 元，时间成本另计）</p>
+      <p class="foot-tech"><a href="https://joker-huang31.github.io/pingpang-learn/about.html">关于本站与方法论</a>　·　<a href="https://joker-huang31.github.io/pingpang-learn/about.html">作者水平与推荐口径</a>　·　<a href="https://joker-huang31.github.io/pingpang-learn/sitemap.xml">站点地图</a>　·　内容 CC BY-NC-SA 4.0 / 代码 MIT</p>
+      <p class="foot-tech">github.io 在国内经常打不开：<a href="https://ycn0u33xujn1.doubao.link/app/app_17mbmw4jq92" target="_blank" rel="noopener">国内直连镜像（同一份内容）</a></p>
     </div>
     <div class="foot-qr">
       <img src="https://joker-huang31.github.io/pingpang-learn/assets/img/qr-site.png" alt="扫码访问乒乓研习社">
@@ -1520,7 +1537,12 @@ const LESSONS = [
       "还原：击完立刻回中，拍子停在左前方，重心回到两脚之间。"
     ],
     "wrong": "抬肘、甩大臂、击球点太靠后（贴着身体打）、拍面立着平推。",
-    "drill": "对墙连续 200 板不断 → 多球定点 3 组 × 50 个，要求落点集中在对方反手大角。"
+    "drill": "对墙连续 200 板不断 → 多球定点 3 组 × 50 个，要求落点集中在对方反手大角。",
+    "fit": {
+      "seg": "1200 以下、动作还没定型的起步段",
+      "grip": "横板、直板都适用，直板注意拇指压拍别翘腕",
+      "pre": "会基本握拍，能连续挡 20 板不失误"
+    }
   },
   {
     "id": "l2",
@@ -1535,7 +1557,12 @@ const LESSONS = [
       "随挥还原：拍挥到左眉附近即停，马上回中，别停在原地看球。"
     ],
     "wrong": "拍面太开直接下网、只用手臂不转腰、击球点太晚太低、一上来就发死力。",
-    "drill": "多球定点拉下旋 5 组 × 20 个：前 3 组只求上台，后 2 组要求落点进对方底线 30cm 区。"
+    "drill": "多球定点拉下旋 5 组 × 20 个：前 3 组只求上台，后 2 组要求落点进对方底线 30cm 区。",
+    "fit": {
+      "seg": "1200–1600、正手能攻但拉不转",
+      "grip": "横板双面反胶为主；直板可参考站位与触球点",
+      "pre": "正手攻球连续 30 板不失误"
+    }
   },
   {
     "id": "l3",
@@ -1550,7 +1577,12 @@ const LESSONS = [
       "击完不退台，拍保持在身前，准备连续第二板。"
     ],
     "wrong": "抬肘、手臂后拉过大导致来不及、拍面后仰把球顶出界。",
-    "drill": "反手近台连续挡 100 板不断；再练「一挡一撕」交替 3 组 × 30 个。"
+    "drill": "反手近台连续挡 100 板不断；再练「一挡一撕」交替 3 组 × 30 个。",
+    "fit": {
+      "seg": "1400 上下、反手只能挡不能主动发力",
+      "grip": "直板推挡是原味打法；横板改快撕要微调握拍",
+      "pre": "近台连续挡 20 板，落点能控在两条线上"
+    }
   },
   {
     "id": "l4",
@@ -1565,7 +1597,12 @@ const LESSONS = [
       "发完立刻还原站位，准备第三板抢攻。"
     ],
     "wrong": "抛球不稳、只用手腕不用前臂、弧线过高被直接抢攻。",
-    "drill": "每天 100 个短下旋：过网高度控制在 15cm 内，落点在对方半区前 30cm。"
+    "drill": "每天 100 个短下旋：过网高度控制在 15cm 内，落点在对方半区前 30cm。",
+    "fit": {
+      "seg": "1200 以上、发球还停在平击",
+      "grip": "横直都适用，直板手腕更活、旋转更容易做出来",
+      "pre": "十个发球里八个能落在台内且不出台"
+    }
   },
   {
     "id": "l5",
@@ -1580,7 +1617,12 @@ const LESSONS = [
       "接完立刻回到准备姿势，重心略偏反手位，准备第四板。"
     ],
     "wrong": "站位太正、反应慢半拍、所有球都用搓，把主动权全送出去。",
-    "drill": "找球友只发球，20 分钟纯接发；每 10 个球记录一次判断错误的类型。"
+    "drill": "找球友只发球，20 分钟纯接发；每 10 个球记录一次判断错误的类型。",
+    "fit": {
+      "seg": "1400 以上、常吃发球或接发冒高",
+      "grip": "两种握法通用，站位略有差别",
+      "pre": "会搓、会挡，能用并步移动两步以上"
+    }
   },
   {
     "id": "l6",
@@ -1595,7 +1637,12 @@ const LESSONS = [
       "搓完立刻还原：很多人搓完站在台内不动，下一板直接被顶住。"
     ],
     "wrong": "拍面太立变成推球（球不转、易被直接拉）、只用手腕切导致旋转不稳定、搓得太长太高把主动权送出去。",
-    "drill": "对搓 100 板不断（要求每板过网高度低于 10cm）；再练劈长 3 组 × 20 个，落点进对方底线 30cm 区。"
+    "drill": "对搓 100 板不断（要求每板过网高度低于 10cm）；再练劈长 3 组 × 20 个，落点进对方底线 30cm 区。",
+    "fit": {
+      "seg": "1200–1600、搓球只是被动过渡",
+      "grip": "通用；直板搓球手腕幅度更小、更容易劈长",
+      "pre": "能稳定搓 10 板不冒高"
+    }
   },
   {
     "id": "l7",
@@ -1610,7 +1657,12 @@ const LESSONS = [
       "每局只打这一套，直到对手开始适应，再换第二套。"
     ],
     "wrong": "每球发不同的球（自己都记不住旋转）、发完站着看、第三板发死力导致失误率过高。",
-    "drill": "单套发球 50 个一组：要求 40 个以上落在目标区，且第三板上台率超过 70% 才算过关。"
+    "drill": "单套发球 50 个一组：要求 40 个以上落在目标区，且第三板上台率超过 70% 才算过关。",
+    "fit": {
+      "seg": "1600 以上、发球有威胁但第三板跟不上",
+      "grip": "横板两面攻为主；直板走侧身抢攻是另一套思路",
+      "pre": "发球能控制落点，正手能拉下旋"
+    }
   },
   {
     "id": "l8",
@@ -1625,7 +1677,12 @@ const LESSONS = [
       "练步法时手里别拿拍，先空手把路线走顺，再带拍。"
     ],
     "wrong": "站着不动等球、迈步时重心上下起伏、先伸手后动脚、到位后身体还在飘就出手。",
-    "drill": "两点并步（反手位↔正手位）30 秒一组 × 6 组，要求每组触地次数稳定；再练交叉步扑正手 3 组 × 15 次。"
+    "drill": "两点并步（反手位↔正手位）30 秒一组 × 6 组，要求每组触地次数稳定；再练交叉步扑正手 3 组 × 15 次。",
+    "fit": {
+      "seg": "全分段通用，脚不到位是共通毛病",
+      "grip": "两种握法通用",
+      "pre": "能连续对拉 10 板而站位不乱"
+    }
   }
 ];
 
@@ -1714,7 +1771,7 @@ const NEWS = [
       "第一盘是三盘里最险的：12-10、11-9、13-11。于继宁一局都没赢过三分以上，可每一局的最后两分都是他拿的。10 平这个位置上，比的不是谁正手更爆，而是谁敢先变线、谁的发球敢往边线送。从比分反推，能确定的只有一点：三局的决定分都在他手上，说明他在这个位置上选择了主动，而不是等对方失误。",
       "第二盘的信息量更大。向鹏先 8-11 丢一局，随后 11-9、11-9 咬下两局，第四局 11-3 直接收掉。林高远是左手，发球和正手的线路对右手选手天然别扭，第一局向鹏吃的就是这个亏；从 8-11 到 11-9，说明他把接发的站位和判断改过来了，等到 11-3，对手已经找不到新的破解方式。",
       "第三盘的剧本完全相同。夏易正 5-11 先丢一局，接着 11-8、11-8、11-6 连赢三局。三盘球三种对手，赢法却是同一个：第一局适应，第二局开始改，第三局以后变成自己的节奏。这种「越打越顺」在团体赛里比单场爆发更值钱，因为它给后面上场的人留了心理空间。",
-      "广东这边，周启豪、林高远、黄旭男都有国家队经历，阵容厚度并不差。主教练张超赛后说得很直白：王楚钦、梁靖崑没有参赛，不少强队阵容都不完整，单看纸面广东数一数二，进决赛也在意料之中，但今天浙江发挥更出色。这段话其实点出了这届比赛的真问题——阵容不齐的时候，谁的整体更完整，谁就赢。",
+      "广东这边，周启豪、林高远、黄旭男都有国家队经历，阵容厚度并不差。但这一届不少强队的主力并没有全部到齐，纸面实力和当天能上场的人之间本来就有落差（这是本站根据各队出场名单做的判断，不是谁的赛后原话）。真问题在这儿：阵容不齐的时候，比的不是谁名字更响，而是谁的整体更完整、谁的五个人状态更整齐。",
       "所以这届男团真正的看点不是谁夺冠，而是主力缺席时谁能顶上。浙江没有一位能稳定拿两分的超级一号，靠的是三个人都能交付；广东纸面更强，却在三个位置上各差一口气。团体赛的赢法不止一种，但一定需要三个人都站得住，这也是校队和俱乐部组队时最该记住的一条。"
     ],
     "takeaway": "练关键分：开局直接从 9 比 9 打，只允许自己主动上手得分，不许等对方失误。这比打满 11 分有用得多。",
@@ -2215,7 +2272,7 @@ function eventCard(e, i){
   const shot = e.img ? `<div class="ev-shot"><img src="${esc(e.img)}" alt="${esc(e.title)} 配图" loading="lazy">
       <div class="shot-tag"><span class="ev-round">${esc(e.round || e.cat)}</span>${e.status === 'live' ? '<span class="ev-live"><i></i>LIVE</span>' : ''}</div>
     </div>` : '';
-  return `<a class="card" href="#/event/${i}">
+  return `<a class="card" href="https://joker-huang31.github.io/pingpang-learn/p/e-${i+1}.html" data-route="#/event/${i}">
     ${shot}
     <div class="card-body">
       <div class="ev-top"><span class="tag">${esc(e.cat)}</span><span class="status ${e.status}">${STATUS_TEXT[e.status]}</span></div>
@@ -2228,7 +2285,7 @@ function eventCard(e, i){
 }
 
 function featureCard(e, i){
-  return `<a class="ev-feature" href="#/event/${i}">
+  return `<a class="ev-feature" href="https://joker-huang31.github.io/pingpang-learn/p/e-${i+1}.html" data-route="#/event/${i}">
     <div class="fx">${e.img ? `<img src="${esc(e.img)}" alt="${esc(e.title)} 配图">` : ''}</div>
     <div class="fb">
       <span class="fk">头条 · ${esc(e.round || e.cat)}</span>
@@ -2316,7 +2373,7 @@ function renderEventDetail(i){
 function newsCard(n, i){
   const idx = (i === undefined ? NEWS.indexOf(n) : i);
   const img = n.img || ART_IMGS[Math.abs(idx) % ART_IMGS.length];
-  return `<a class="news-card" href="#/news/${esc(n.id)}">
+  return `<a class="news-card" href="https://joker-huang31.github.io/pingpang-learn/p/n-${esc(n.id)}.html" data-route="#/news/${esc(n.id)}">
     <div>
       <div class="row"><span class="tag">${esc(n.tag)}</span><span>${esc(n.date)}</span><span>·</span><span>${n.sourceType === 'opinion' ? '纯原创观点' : '原创评论'}</span></div>
       <h3>${esc(n.title)}</h3>
@@ -2371,7 +2428,7 @@ function renderLessons(){
   $('#favCount').textContent = '收藏 ' + favs.size + ' 项';
   $('#lessonList').innerHTML = list.length ? list.map(({l}) => `
     <article class="lesson">
-      <a class="lk" href="#/lessons/${esc(l.id)}">
+      <a class="lk" href="https://joker-huang31.github.io/pingpang-learn/p/l-${esc(l.id)}.html" data-route="#/lessons/${esc(l.id)}">
         <span class="idx">${String(LESSONS.indexOf(l)+1).padStart(2,'0')}</span>
         <span>
           <span class="l-title">${esc(l.title)}</span>
@@ -2385,7 +2442,7 @@ function renderLessons(){
 
 function lessonCard(l, i){
   return `<article class="lesson">
-    <a class="lk" href="#/lessons/${esc(l.id)}">
+    <a class="lk" href="https://joker-huang31.github.io/pingpang-learn/p/l-${esc(l.id)}.html" data-route="#/lessons/${esc(l.id)}">
       <span class="idx">${String(i+1).padStart(2,'0')}</span>
       <span><span class="l-title">${esc(l.title)}</span><span class="l-sub">${esc(l.sub)} · ${esc(l.tag)}</span></span>
     </a>
@@ -2410,6 +2467,7 @@ function renderLessonDetail(id){
     <div class="art-meta"><span class="tag">${esc(l.tag)}</span><span>第 ${String(i+1).padStart(2,'0')} 项</span><span>${esc(l.sub)}</span></div>
     <h1>${esc(l.title)}</h1>
     <p class="lead">${esc(l.sub)}</p>
+    ${l.fit ? `<p class="les-fit"><b>适合</b>${esc(l.fit.seg)}　<b>打法前提</b>${esc(l.fit.grip)}　<b>前置</b>${esc(l.fit.pre)}</p>` : ''}
     <ol class="steps">${l.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
     <div class="note">
       <div><h4>最常见错误</h4><p>${esc(l.wrong)}</p></div>
@@ -2425,14 +2483,15 @@ function renderLessonDetail(id){
 function renderGearHome(){
   $('#gearCount').textContent = GEAR.segments.length + ' 个分段 · ' + GEAR.items.length + ' 件';
   $('#segGrid').innerHTML = GEAR.segments.map(s => `
-    <div class="seg">
+    <a class="seg" href="https://joker-huang31.github.io/pingpang-learn/p/g-${esc(s.id)}.html" data-route="#/gear">
       <span class="range">${esc(s.range)} · ${esc(s.name)}</span>
       <h3>${esc(s.head)}</h3>
       <p class="head">推荐组合</p>
       <p class="setup">${esc(s.setup)}</p>
       <p class="why">${esc(s.why)}</p>
       <p class="money">钱花在哪：${esc(s.money)}</p>
-    </div>`).join('');
+      <p class="seg-link">这一段的技术前提与完整清单 →</p>
+    </a>`).join('');
 
   $('#catGrid').innerHTML = Object.keys(gearCatDesc).map(cat => {
     const n = GEAR.items.filter(g => g.cat === cat).length;
@@ -2727,7 +2786,7 @@ const LAB_SERVE = {
   rev:{name:'逆旋转发球', firstX:.40, secondX:.68, arcK:1.1,
     note:'用反手面发，动作方向和出球旋转相反，判断最容易出错。'}
 };
-const LAB = {spin:'top', serve:'fast', spinPower:70, speed:60, t0:0, raf:0, visible:false, bound:false, trail:[], quiz:{on:false, truth:null, score:0, total:0}};
+const LAB = {spin:'top', serve:'fast', spinPower:105, speed:12, t0:0, raf:0, visible:false, bound:false, trail:[], quiz:{on:false, truth:null, score:0, total:0}};
 /* 拍面角度：负 = 前倾压住球的中上部，正 = 仰开去兜球的底部 */
 const FACE = {
   top:{win:[-34,-14], def:-24, low:'压得太死：拍面几乎平行台面，球会一头扎进网里。上旋是借力往前带，不是拿拍子盖住球。',
@@ -2780,7 +2839,7 @@ function labGeom(){
 }
 function labPoints(){
   const s = LAB_SPIN[LAB.spin], v = LAB_SERVE[LAB.serve];
-  const p = LAB.spinPower/100;
+  const p = LAB.spinPower/150;
   const g = labGeom(); if(!g) return null;
   const {w,h} = g;
   const tableY = h*0.80, netX = w*0.5;
@@ -2809,7 +2868,7 @@ function drawLab(now){
   const {ctx,w,h} = g;
   const geo = labPoints(); if(!geo) return;
   const s = LAB_SPIN[LAB.spin];
-  const D = 3400 * (1.3 - LAB.speed/180);
+  const D = 3400 * (1.3 - Math.min(1, LAB.speed/20));
   const el = (now - LAB.t0);
   const p = Math.min(1, el / D);
 
@@ -2916,9 +2975,9 @@ function drawLab(now){
   ctx.fillStyle='rgba(190,203,220,.6)'; ctx.font='10px system-ui,sans-serif';
   ctx.fillText('俯视 · 落台后的拐向', ix+pad, iy+pad-2);
 
-  const k = s.lateral * (LAB.spinPower/100);
+  const k = s.lateral * (LAB.spinPower/150);
   const lat = (u)=>{
-    if(u < .44) return 0.04*(LAB.spin==='side'||LAB.spin==='rev' ? 0 : 0);
+    if(u < .44) return 0;
     const t = Math.min(1, (u-.44)/.56);
     return k * tw*0.28 * t*t;
   };
@@ -2935,8 +2994,8 @@ function drawLab(now){
 
   /* 关键读数 */
   ctx.fillStyle='rgba(233,238,247,.9)'; ctx.font='600 12px system-ui,sans-serif';
-  ctx.fillText(LAB.quiz.on ? `？ · ${LAB_SERVE[LAB.serve].name} · 转速 ${LAB.spinPower}%`
-                           : `${s.name} · ${LAB_SERVE[LAB.serve].name} · 转速 ${LAB.spinPower}%`, 16, h-16);
+  ctx.fillText(LAB.quiz.on ? `？ · ${LAB_SERVE[LAB.serve].name} · 转速 ${LAB.spinPower} 转/秒`
+                           : `${s.name} · ${LAB_SERVE[LAB.serve].name} · 转速 ${LAB.spinPower} 转/秒`, 16, h-16);
   ctx.fillStyle='rgba(139,151,171,.85)'; ctx.font='11px system-ui,sans-serif';
   ctx.fillText('实线=飞行轨迹　俯视格=落台后横向偏移', 16, h-34);
 }
@@ -3109,11 +3168,11 @@ function bindLab(){
   });
   const sr = $('#spinRange'), vr = $('#speedRange');
   if(sr) sr.addEventListener('input', e => {
-    LAB.spinPower = +e.target.value; $('#spinVal').textContent = LAB.spinPower;
+    LAB.spinPower = +e.target.value; $('#spinVal').textContent = LAB.spinPower + ' 转/秒';
     LAB.t0 = performance.now(); LAB.trail = [];
   });
   if(vr) vr.addEventListener('input', e => {
-    LAB.speed = +e.target.value; $('#speedVal').textContent = LAB.speed;
+    LAB.speed = +e.target.value; $('#speedVal').textContent = LAB.speed.toFixed(1) + ' m/s';
     LAB.t0 = performance.now(); LAB.trail = [];
   });
   const fr = $('#faceRange');
@@ -3152,6 +3211,13 @@ if(evSub) evSub.textContent = upcoming.length
   : '最近三场的比分与分盘；赛事实录里按赛事分站归档。';
 
 renderNews();
+/* 卡片默认指向独立静态页；站内点击时留在交互版。按住修饰键（新标签打开）时走真实链接。 */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-route]');
+  if(!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  e.preventDefault();
+  location.hash = a.dataset.route;
+});
 window.addEventListener('hashchange', route);
 route();
 </script>
