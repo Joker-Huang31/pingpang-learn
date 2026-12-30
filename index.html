@@ -10,17 +10,32 @@
 <meta property="og:site_name" content="乒乓研习社 PONG LAB">
 <meta property="og:url" content="https://joker-huang31.github.io/pingpang-learn/">
 <meta property="og:image" content="https://joker-huang31.github.io/pingpang-learn/assets/img/logo.png">
+<meta property="og:image:alt" content="乒乓研习社标志 · 本站自绘">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://joker-huang31.github.io/pingpang-learn/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"乒乓研习社 PONG LAB",
-"url":"https://joker-huang31.github.io/pingpang-learn/","inLanguage":"zh-CN",
-"description":"业余选手的乒乓球研习室：赛事实录、技术拆解、旋转实验室与器材指南。"}
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"乒乓研习社 PONG LAB","url":"https://joker-huang31.github.io/pingpang-learn/","inLanguage":"zh-CN",
+ "description":"业余选手的乒乓球研习室：赛事实录、技术拆解、旋转实验室与器材指南。"},
+{"@type":"VideoObject","name":"上旋、下旋与侧旋到底差在哪",
+ "description":"六个部分：旋转从哪来、上旋、下旋、侧旋、三种同框、怎么接。同一台摄像机，只改旋转。",
+ "thumbnailUrl":["https://joker-huang31.github.io/pingpang-learn/media/ep1-cover.jpg"],"contentUrl":"https://joker-huang31.github.io/pingpang-learn/media/ep1.mp4",
+ "caption":"https://joker-huang31.github.io/pingpang-learn/media/ep1.zh.vtt","uploadDate":"2026-12-22","duration":"PT2M4S",
+ "inLanguage":"zh-CN","url":"https://joker-huang31.github.io/pingpang-learn/index.html#/video"},
+{"@type":"VideoObject","name":"下旋球为什么会往回跳 · 搓球的三件事",
+ "description":"同一板搓球，为什么有的二跳往回缩、有的直接出台。台面那一下到底发生了什么，再到拍面、触球点、发力方向三件事。",
+ "thumbnailUrl":["https://joker-huang31.github.io/pingpang-learn/media/ep2-cover.jpg"],"contentUrl":"https://joker-huang31.github.io/pingpang-learn/media/ep2.mp4",
+ "caption":"https://joker-huang31.github.io/pingpang-learn/media/ep2.zh.vtt","uploadDate":"2026-12-22","duration":"PT1M25S",
+ "inLanguage":"zh-CN","url":"https://joker-huang31.github.io/pingpang-learn/index.html#/video"},
+{"@type":"VideoObject","name":"搓球总冒高，问题多半在肘",
+ "description":"一搓就冒高，别急着怪手腕：肘一架高，拍面、触球点、发力方向会一起变。用同一出手点与出球速度跑两条真算轨迹，再给出沉肘、拍面、前臂送三处修正与两条当天能练的练习。",
+ "thumbnailUrl":["https://joker-huang31.github.io/pingpang-learn/media/ep3-cover.jpg"],"contentUrl":"https://joker-huang31.github.io/pingpang-learn/media/ep3.mp4",
+ "caption":"https://joker-huang31.github.io/pingpang-learn/media/ep3.zh.vtt","uploadDate":"2026-12-23","duration":"PT1M36S",
+ "inLanguage":"zh-CN","url":"https://joker-huang31.github.io/pingpang-learn/p/v-ep3.html"}
+]}
 </script>
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/logo.png">
-<link rel="preconnect" href="https://miaoda.feishu.cn">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <style>
 :root{
   --bg:#080b11;
@@ -36,7 +51,7 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;background:var(--bg);color:var(--text);
-  font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
   line-height:1.65;-webkit-font-smoothing:antialiased;
 }
 body::before{
@@ -342,6 +357,8 @@ footer{border-top:1px solid var(--line);margin-top:20px}
 .card:hover .ev-shot img{transform:scale(1.045)}
 .ev-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,17,0) 45%,rgba(8,11,17,.85) 100%)}
 .shot-tag{position:absolute;left:13px;right:13px;bottom:11px;z-index:2;display:flex;align-items:center;gap:7px}
+.shot-cap{position:absolute;left:13px;right:13px;bottom:37px;z-index:2;font-size:10px;line-height:1.45;color:#cbd6e6;
+  text-shadow:0 1px 3px rgba(8,11,17,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev-round{font-size:10.5px;letter-spacing:.1em;color:#d3dded;background:rgba(255,255,255,.12);
   backdrop-filter:blur(8px);border-radius:6px;padding:3px 8px;font-weight:700}
 .ev-live{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:#fff;
@@ -608,6 +625,58 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   border-top:1px dashed var(--line);padding-top:11px}
 .vid-src b{color:#9fadc0}
 @media(max-width:900px){.badge{display:none}}
+/* ===== L2 检索 / L2-3 处方 / L3-1 比分图 / L2-4 器材矩阵 ===== */
+.sec-search{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.sec-search input{flex:1;min-width:240px;padding:11px 14px;border-radius:11px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);font:inherit;font-size:14px}
+.sec-search input:focus{outline:none;border-color:rgba(212,247,95,.6)}
+.sr-groups{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sr-group{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--muted);cursor:pointer}
+.sr-group.on{border-color:rgba(212,247,95,.6);color:var(--accent);background:rgba(212,247,95,.08)}
+.sr-item{display:block;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);
+  text-decoration:none;margin-bottom:9px}
+.sr-item:hover{border-color:rgba(212,247,95,.45);background:rgba(212,247,95,.04)}
+.sr-item .sr-top{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.sr-item .sr-top b{color:var(--accent);font-weight:600}
+.sr-item h3{margin:0 0 4px;font-size:15px;color:var(--text)}
+.sr-item p{margin:0;font-size:13px;color:#aeb9c9;line-height:1.7}
+.sr-tags{margin-top:6px;font-size:11.5px;color:#7e8ca0}
+mark{background:rgba(212,247,95,.28);color:#f4f9e4;border-radius:3px;padding:0 2px}
+.plan-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
+.plan-field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.plan-field select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);font:inherit;font-size:14px}
+.plan-week{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 18px;margin-bottom:12px}
+.plan-week h3{margin:0 0 8px;font-size:15.5px;color:var(--accent)}
+.plan-row{border-top:1px dashed var(--line);padding:10px 0;font-size:13.5px;color:#dbe3ee;line-height:1.8}
+.plan-row b{color:#f2f6fb}
+.plan-row .src-tag{display:inline-block;font-size:11px;color:#7e8ca0;border:1px solid var(--line);
+  border-radius:6px;padding:0 6px;margin-left:6px}
+.plan-note{border:1px solid rgba(255,122,89,.35);border-radius:12px;padding:12px 15px;
+  background:rgba(255,122,89,.07);color:#f3c5b8;font-size:13px;line-height:1.8;margin:16px 0}
+.score-card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 18px;margin-bottom:14px}
+.score-card .sc-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
+.score-card h3{margin:0;font-size:15.5px}
+.score-card .sc-meta{font-size:12px;color:var(--muted)}
+.score-row{display:grid;grid-template-columns:minmax(130px,1.3fr) minmax(0,2fr) 58px;gap:10px;align-items:center;
+  padding:7px 0;border-top:1px dashed var(--line);font-size:13px}
+.score-row .sc-who{color:#dbe3ee}
+.score-row .sc-bars{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.score-row .sc-pill{font-size:11.5px;font-variant-numeric:tabular-nums;border-radius:6px;padding:2px 7px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);color:#d8e1ee;white-space:nowrap}
+.score-row .sc-pill.a{border-color:rgba(212,247,95,.5);color:var(--accent)}
+.score-row .sc-pill.b{border-color:rgba(255,122,89,.45);color:#ffab91}
+.score-row .sc-set{text-align:right;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.score-empty{font-size:12.5px;color:var(--muted);padding:8px 0;border-top:1px dashed var(--line)}
+.matrix-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:16px 0}
+.matrix{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+.matrix th,.matrix td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.matrix th{font-size:12px;color:var(--muted);background:rgba(255,255,255,.025);white-space:nowrap}
+.matrix td.name{min-width:130px}
+.matrix td.name b{display:block;color:var(--text)}
+.matrix td.name small{display:block;color:var(--muted);font-size:11.5px}
+.matrix tr:hover td{background:rgba(212,247,95,.03)}
+@media(max-width:640px){.score-row{grid-template-columns:1fr 54px}.score-row .sc-bars{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
 <body>
@@ -627,9 +696,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="nav-in">
     <a class="logo" href="#/"><img class="brand" src="assets/img/logo.png" alt="乒乓研习社">乒乓研习社</a>
     <nav class="nav-links">
+      <a href="#/search" data-nav="search">全站搜索</a>
+      <a href="#/scores" data-nav="scores">比分图</a>
       <a href="#/events" data-nav="events">赛事实录</a>
       <a href="#/news" data-nav="news">资讯观察</a>
       <a href="#/lessons" data-nav="lessons">技术教学</a>
+      <a href="#/plan" data-nav="plan">训练处方</a>
       <a href="#/lab" data-nav="lab">旋转实验室</a>
       <a href="#/video" data-nav="video">视频教程</a>
       <a href="#/gear" data-nav="gear">器材指南</a>
@@ -748,9 +820,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="section tight">
     <div class="sec-head">
       <div>
+        <span class="kicker">Tools</span>
+        <h2>自己检索，自己练</h2>
+        <p>站内搜索、只读比分图、按分段与失分技术派生的训练处方、器材决策对照表，全部由 data/*.json 在构建期或本地生成，断网也能用。</p>
+      </div>
+    </div>
+    <div class="entry-grid">
+      <a class="entry" href="#/search"><span class="k">SEARCH</span><b>全站搜索</b>
+        <p>一次搜文章、赛事、技术、器材，按主题直达独立页；不依赖外部搜索服务。</p>
+        <span class="n" id="entrySearch">50 条索引</span></a>
+      <a class="entry" href="#/scores"><span class="k">SCORE VIZ</span><b>比分可视化</b>
+        <p>逐局分差条只画 events.json 里已有的比分，标注轮次、地点、日期，不推算、不补全。</p>
+        <span class="n" id="entryScores">19 组真源比分</span></a>
+      <a class="entry" href="#/plan"><span class="k">TRAINING PLAN</span><b>训练处方器</b>
+        <p>按分段、握拍与失分技术派生 4 周清单，每条都能追溯到 lessons.json 原文。</p>
+        <span class="n" id="entryPlan">4 × 8 = 32 种组合</span></a>
+    </div>
+  </div>
+
+  <div class="section tight">
+    <div class="sec-head">
+      <div>
         <span class="kicker">Latest Journal</span>
         <h2>最新观察</h2>
-        <p>随赛事更新 · 最近更新 2026-12-21。有比赛当天写复盘，没比赛写技术与器材，全部原创。</p>
+        <p>随赛事更新 · 最近更新 2026-12-30。有比赛当天写复盘，没比赛写技术与器材，全部原创。</p>
       </div>
       <a class="btn btn-ghost btn-sm" href="#/news">全部文章 →</a>
     </div>
@@ -767,6 +860,69 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <a class="btn btn-ghost btn-sm" href="#/events">全部赛况 →</a>
     </div>
     <div class="grid" id="homeEvents"></div>
+  </div>
+</section>
+
+<!-- ===== L2-1 全站搜索 ===== -->
+<section class="view" data-view="search">
+  <div class="crumb"><a href="#/">首页</a><i>/</i><span>全站搜索</span></div>
+  <div class="section">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Site Search</span>
+        <h2>全站搜索</h2>
+        <p>构建期从 data/*.json 派生 50 条精简索引（12 文章 + 13 赛事 + 8 技术 + 17 器材），断网打开也能搜；结果直达独立静态页。</p>
+      </div>
+      <span class="pill" id="srCount">50 条索引 · 0 后端请求</span>
+    </div>
+    <div class="sec-search"><input id="siteQ" type="search" placeholder="搜下旋、发球、步法、1200–1600、器材…" aria-label="全站搜索"></div>
+    <div class="sr-groups" id="srGroups"></div>
+    <div id="srResults"></div>
+  </div>
+</section>
+
+<!-- ===== L3-1 比分可视化 ===== -->
+<section class="view" data-view="scores">
+  <div class="crumb"><a href="#/">首页</a><i>/</i><span>比分可视化</span></div>
+  <div class="section">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Score Viz</span>
+        <h2>赛事实录 · 比分可视化</h2>
+        <p>只画 events.json 里已有的逐局比分，每局按「左边得分 : 右边得分」渲染分差条，标注轮次、地点与日期。</p>
+      </div>
+      <span class="pill" id="scoreCount">13 条赛事 · 19 组比分 · 0 推算</span>
+    </div>
+    <div id="scoreList"></div>
+    <div class="copyright"><b>口径说明</b>
+      <p>图中每一个数字都能在 data/events.json 的 results 里原样找到；逐局比分未公布的条目只写「未公布（不推算、不补全）」，待打赛事只写「待公布 / 赛历未出」。本页不提供实时比分服务。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== L2-3 训练处方器 ===== -->
+<section class="view" data-view="plan">
+  <div class="crumb"><a href="#/">首页</a><i>/</i><span>训练处方</span></div>
+  <div class="section">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Training Plan</span>
+        <h2>练到什么算过 · 训练处方器</h2>
+        <p>选当前分段、握拍与主要失分技术（≤3 项），从 data/lessons.json 的 steps / wrong / drill 派生 4 周清单；每一条都标出原文来源，可逐句核对。</p>
+      </div>
+      <span class="pill" id="planCount">4 分段 × 8 技术 = 32 种组合</span>
+    </div>
+    <div class="plan-form">
+      <div class="plan-field"><label for="planSeg">当前分段</label><select id="planSeg"></select></div>
+      <div class="plan-field"><label for="planGrip">握拍</label><select id="planGrip">
+        <option value="横板">横板</option><option value="直板">直板</option><option value="通用">两种握法通用</option>
+      </select></div>
+    </div>
+    <div class="plan-field"><label>主要失分技术（最多选 3 项）</label><div id="planTechs" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+    <div class="plan-note"><b>保守默认口径：</b>本清单只是把 lessons.json 里已有的分步、常见错法与达标判据按顺序排进 4 周，不替代线下教练，不承诺积分提升，也不生成原文没有的固定组数或量化指标。有伤病或动作争议，请当面请教练看。</div>
+    <button class="btn btn-primary" id="planGo">生成 4 周清单</button>
+    <button class="btn btn-ghost" id="planReset">恢复默认</button>
+    <div id="planOut"></div>
   </div>
 </section>
 
@@ -885,6 +1041,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <span class="pill" id="gearCount">4 个分段 · 17 件</span>
     </div>
     <div class="seg-grid" id="segGrid"></div>
+  </div>
+
+  <div class="section tight">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Decision Matrix</span>
+        <h2>器材决策对照表</h2>
+        <p>17 件器材按分段、类别、价格、参数和来源并排对照，数字与 data/gear.json 一致，不写「必买」，也不拿积分背书。</p>
+      </div>
+      <span class="pill" id="gearMatrixCount">17 / 17 件有分段与来源</span>
+    </div>
+    <div class="matrix-wrap"><table class="matrix" id="gearMatrix"><thead><tr>
+      <th>器材</th><th>类别</th><th>适合分段</th><th>价格</th><th>参数</th><th>一句话</th><th>来源</th>
+    </tr></thead><tbody></tbody></table></div>
   </div>
 
   <div class="section tight">
@@ -1017,12 +1187,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <h2>旋转实验室</h2>
         <p>选一种旋转、一种发球，看球怎么飞、落台后往哪儿拐，再照着右侧的接法去练。改参数会立刻重画。</p>
       </div>
-      <span class="pill">示意模型 · 不是实测数据</span>
+      <span class="pill">与第 02 集同一物理模型，参数可复算</span>
     </div>
 
     <div class="lab-wrap">
       <div>
-        <div class="lab-stage"><canvas id="labCanvas" role="img" aria-label="球的飞行与落台轨迹示意：实线是飞行轨迹，右上角小窗是落台后的横向偏移"></canvas></div>
+        <div class="lab-stage"><canvas id="labCanvas" role="img" aria-label="真积分计算的飞行与落台轨迹：实线是侧视轨迹，右上角小窗是俯视横向偏移"></canvas></div>
         <div class="lab-bar">
           <div class="lab-row">
             <span class="lab-tag">旋转</span>
@@ -1034,12 +1204,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           </div>
           <div class="lab-sliders">
             <div class="slider">
-              <label>转速 <b id="spinVal">105 转/秒</b></label>
-              <input type="range" id="spinRange" min="0" max="150" step="5" value="105" aria-label="转速，单位转每秒">
+              <label>转速 <b id="spinVal">8000 rpm</b></label>
+              <input type="range" id="spinRange" min="0" max="9000" step="100" value="8000" aria-label="转速，单位转每分 rpm">
             </div>
             <div class="slider">
-              <label>出球速度 <b id="speedVal">12 m/s</b></label>
-              <input type="range" id="speedRange" min="3" max="20" step="0.5" value="12" aria-label="出球速度，单位米每秒">
+              <label>出球速度 <b id="speedVal">13.0 m/s</b></label>
+              <input type="range" id="speedRange" min="5" max="30" step="0.5" value="13" aria-label="出球速度，单位米每秒">
             </div>
           </div>
           <div class="face-wrap">
@@ -1051,6 +1221,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
               </div>
               <p class="face-fb" id="faceFb"></p>
             </div>
+          </div>
+          <div class="lab-row" id="physReadout" style="flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted)">
+            <span class="pill">过网高度 <b id="physNet" style="color:var(--accent)">--</b> m</span>
+            <span class="pill">落台点距网 <b id="physLand" style="color:var(--accent)">--</b> m</span>
+            <span class="pill">二跳前冲 <b id="physPost" style="color:var(--accent)">--</b> m/s</span>
+            <span>dt=1/240 s · 与第 02 集同一物理模型</span>
           </div>
           <div class="lab-row">
             <button class="btn btn-ghost btn-sm" id="labReplay">重放这一球</button>
@@ -1074,7 +1250,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <p class="lab-note" id="labFlight"></p>
         <ul class="lab-list" id="labPoints"></ul>
         <div class="lab-recv"><b>怎么接</b><span id="labRecv"></span></div>
-        <p class="lab-foot">模型只表达方向与相对关系：真实旋转还取决于胶皮黏性、海绵硬度、触球点与台面摩擦，图中数值不代表实测。参考量级：巴黎奥运 AI 追踪统计，男选手平均转速约 67 转/秒、单球峰值约 147 转/秒（第三方公开数据）；40+ ABS 球比旧 40mm 赛璐珞球旋转弱约两成，所以这里把 150 转/秒留作滑块上限。</p>
+        <p class="lab-foot">与第 02 集同一物理模型，参数可复算：固定步长 dt=1/240 s 的重力、空气阻力、马格努斯力与台面冲量步进积分，输出过网高度、落台点距网距离、二跳前冲速度，0 外部依赖。模型不含胶皮黏性、海绵硬度与触球点差异，以下量级说明仅解释滑块上限设定依据：真实旋转还取决于胶皮黏性、海绵硬度、触球点与台面摩擦，图中数值不代表实测。参考量级：巴黎奥运 AI 追踪统计，男选手平均转速约 67 转/秒、单球峰值约 147 转/秒（第三方公开数据）；40+ ABS 球比旧 40mm 赛璐珞球旋转弱约两成，所以这里把 150 转/秒留作滑块上限。</p>
       </aside>
     </div>
   </div>
@@ -1098,12 +1274,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div>
         <div class="vid-player">
           <video id="vidPlayer" controls playsinline preload="metadata"
-                 aria-label="第 1 集：上旋、下旋与侧旋的落台差异，2 分 04 秒，画面内嵌中文字幕"
+                 aria-label="第 1 集：上旋、下旋与侧旋的落台差异，2 分 04 秒，画面内嵌中文字幕，可开关字幕轨道"
                  src="media/ep1.mp4"
-                 poster="media/ep1-cover.jpg"></video>
+                 poster="media/ep1-cover.jpg">
+            <track id="vidTrack" kind="subtitles" srclang="zh" label="中文字幕" src="media/ep1.zh.vtt">
+          </video>
           <div class="vid-meta">
             <h3 id="vidTitle">第 1 集 · 上旋、下旋与侧旋到底差在哪</h3>
             <p id="vidDesc">六个部分：旋转从哪来、上旋、下旋、侧旋、三种同框、怎么接。同一台摄像机，只改旋转。</p>
+            <div id="vidPhys" style="margin:10px 0;font-size:12px;color:var(--muted);line-height:1.8"></div>
+            <button class="btn btn-primary btn-sm" id="vidTryPhys">用本集参数试算</button>
             <div class="vid-chap">
               <button data-t="7">00:07 旋转从哪来</button>
               <button data-t="27">00:27 上旋</button>
@@ -1118,7 +1298,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
       <aside>
         <div class="vid-list" id="vidList"></div>
-        <p class="vid-src"><b>关于版权</b><br>画面：本站 Python 脚本逐帧计算生成，无任何第三方素材。文字与解说：本站原创。全片无背景音乐。转载请注明「乒乓研习社 PONG LAB」并附原文链接。</p>
+        <p class="vid-src"><b>关于版权</b><br>画面：本站 Python 脚本逐帧计算生成，无第三方素材。文字与配乐：本站原创，无第三方音乐；无配音解说，可开关中文字幕轨道。转载请注明「乒乓研习社 PONG LAB」并附原文链接。</p>
       </aside>
     </div>
   </div>
@@ -1163,6 +1343,103 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 const EVENTS = [
   {
     "cat": "国内",
+    "status": "done",
+    "round": "男团决赛",
+    "title": "乒超联赛 · 男团决赛（魏桥 vs 上海）",
+    "place": "广州",
+    "date": "12.27 晚",
+    "look": "15 局 8 胜制，五盘都要打满三局并入总局分；魏桥从 0 比 4 落后一路追到 8 比 5。",
+    "final": "山东魏桥·向尚运动 8 : 5 上海地产集团",
+    "scoreLabel": "局分制 · 先满 8 局者胜",
+    "img": "assets/img/ev-trophy.jpg",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
+    "results": [
+      {
+        "no": "1",
+        "who": "周启豪/李和宸（魏桥）0-3 周恺/袁励岑（上海）",
+        "set": ""
+      },
+      {
+        "no": "2",
+        "who": "梁靖崑（魏桥）2-1 林诗栋（上海）",
+        "set": "11-6、11-7、11-8"
+      },
+      {
+        "no": "3",
+        "who": "王楚钦（魏桥）2-1 周冠宏（上海）",
+        "set": ""
+      },
+      {
+        "no": "4",
+        "who": "王楚钦/梁靖崑（魏桥）3-0 林诗栋/赵钊彦（上海）",
+        "set": "11-9、11-6、11-8"
+      },
+      {
+        "no": "5",
+        "who": "周启豪（魏桥）1-0 袁励岑（上海）",
+        "set": "11-9"
+      }
+    ],
+    "note": "首盘与第三盘的单局比分未公布，就不补数字。关键在第四盘双打直落三局（11-9、11-6、11-8），把局分从 4 比 5 翻成 7 比 5；第五盘周启豪 11-9 拿下第八局收尾。",
+    "tags": [
+      "乒超",
+      "男团",
+      "魏桥"
+    ],
+    "series": "2026 乒超联赛总决赛",
+    "sourceUrl": "https://www.news.cn/sports/20261228/bc6498b021c847a4978c46bbee4a6b88/c.html",
+    "sourceArchive": "",
+    "verification": "verified",
+    "sourceName": "新华网（决赛局分与赛制）"
+  },
+  {
+    "cat": "国内",
+    "status": "done",
+    "round": "女团决赛",
+    "title": "乒超联赛 · 女团决赛（鲁能 vs 上海中心）",
+    "place": "广州",
+    "date": "12.27 晚",
+    "look": "鲁能一度 5 比 1 领先，被上海中心追到 5 比 7，第五盘才用一局锁住冠军。",
+    "final": "山东鲁能 8 : 5 上海中心",
+    "scoreLabel": "局分制 · 先满 8 局者胜",
+    "img": "assets/img/ev-trophy.jpg",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
+    "results": [
+      {
+        "no": "1",
+        "who": "胡一/李仁思佳（鲁能）3-0 孙铭阳/王远（上海）",
+        "set": ""
+      },
+      {
+        "no": "3",
+        "who": "陈熠（上海）2-1 陈幸同（鲁能）",
+        "set": ""
+      },
+      {
+        "no": "4",
+        "who": "陈熠/石洵瑶（上海）2-1 陈幸同/蒯曼（鲁能）",
+        "set": ""
+      },
+      {
+        "no": "5",
+        "who": "王晓彤（鲁能）1-0 杨屹韵（上海）",
+        "set": "11-6"
+      }
+    ],
+    "note": "首盘、第三盘与第四盘的单局比分未公布，只写已公开的部分：陈熠 2 比 1 胜陈幸同那盘里，陈幸同一局 4 比 9 落后仍以 14 比 12 拿下；最后王晓彤 11 比 6 拿下第八局。",
+    "tags": [
+      "乒超",
+      "女团",
+      "鲁能"
+    ],
+    "series": "2026 乒超联赛总决赛",
+    "sourceUrl": "https://www.news.cn/sports/20261228/bc6498b021c847a4978c46bbee4a6b88/c.html",
+    "sourceArchive": "",
+    "verification": "verified",
+    "sourceName": "新华网（决赛局分与赛制）"
+  },
+  {
+    "cat": "国内",
     "series": "全锦赛 · 福州站 2026",
     "status": "done",
     "round": "男单 1/16 决赛",
@@ -1173,6 +1450,7 @@ const EVENTS = [
     "final": "林高远 3 : 2 闵鸣",
     "scoreLabel": "晋级十六强 · 下一轮对张润东",
     "img": "assets/img/ev-arena.jpg",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
     "results": [
       {
         "no": "1-5",
@@ -1185,7 +1463,11 @@ const EVENTS = [
       "全锦赛",
       "男单",
       "林高远"
-    ]
+    ],
+    "sourceUrl": "https://www.sport.org.cn/shouye/jjty/2026/1222/720123.html",
+    "sourceArchive": "",
+    "verification": "partial",
+    "sourceName": "中华全国体育总会（决胜局 11 比 1、2 比 1 领先）；完整五局比分未见公开来源"
   },
   {
     "cat": "国内",
@@ -1199,6 +1481,7 @@ const EVENTS = [
     "final": "薛飞 3 : 2 周雨",
     "scoreLabel": "晋级十六强",
     "img": "assets/img/ev-hit.jpg",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
     "results": [
       {
         "no": "1-5",
@@ -1211,7 +1494,10 @@ const EVENTS = [
       "全锦赛",
       "男单",
       "薛飞"
-    ]
+    ],
+    "sourceUrl": "",
+    "sourceArchive": "",
+    "verification": "unverified"
   },
   {
     "cat": "国内",
@@ -1224,6 +1510,7 @@ const EVENTS = [
     "final": "浙江 3 : 0 广东",
     "scoreLabel": "浙江队史首个男团冠军",
     "img": "assets/img/ev-arena.jpg",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
     "results": [
       {
         "no": "1",
@@ -1241,13 +1528,17 @@ const EVENTS = [
         "set": "5-11、11-8、11-8、11-6"
       }
     ],
-    "note": "广东教练张超赛后说得很坦白：王楚钦、梁靖崑没有参赛，不少强队阵容都不完整，纸面上广东数一数二，进决赛在意料之中，但今天浙江打得更好。这句话也解释了这届男团的成色——主力被集体抽走之后，比的不再是谁有一号位，而是谁的三个人都能交付。",
+    "note": "本节只引用公开赛果，不转述未经归档的赛后原话。。这句话也解释了这届男团的成色——主力被集体抽走之后，比的不再是谁有一号位，而是谁的三个人都能交付。",
     "tags": [
       "全锦赛",
       "男团",
       "浙江"
     ],
-    "series": "全锦赛 · 福州站 2026"
+    "series": "全锦赛 · 福州站 2026",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14625.html",
+    "sourceArchive": "",
+    "verification": "verified",
+    "sourceName": "天天乒乓网（男团决赛 3-0 与三盘赛果）"
   },
   {
     "cat": "国内",
@@ -1260,6 +1551,7 @@ const EVENTS = [
     "final": "甘肃 0 : 3 江苏李宁女一队",
     "scoreLabel": "女团冠军 · 九局未失",
     "img": "assets/img/ev-trophy.jpg",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
     "results": [
       {
         "no": "1",
@@ -1277,13 +1569,17 @@ const EVENTS = [
         "set": "11-9、11-8、11-8"
       }
     ],
-    "note": "半决赛两队都是零封晋级（苏队 3-0 河南、甘队 3-0 湖北），所以决赛的一边倒更值得看：甘肃三盘的单局得分几乎都停在 8 分上下，差距不在相持回合，而在前三板谁先启动。",
+    "note": "半决赛对阵为苏队对河南、甘队对湖北（半决赛比分未取得可公开复核的外部来源），所以决赛的一边倒更值得看：甘肃三盘的单局得分几乎都停在 8 分上下，差距不在相持回合，而在前三板谁先启动。",
     "tags": [
       "全锦赛",
       "女团",
       "江苏"
     ],
-    "series": "全锦赛 · 福州站 2026"
+    "series": "全锦赛 · 福州站 2026",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14625.html",
+    "sourceArchive": "",
+    "verification": "partial",
+    "sourceName": "天天乒乓网（女团决赛 3-0；女团半决赛比分未在来源中）"
   },
   {
     "cat": "国内",
@@ -1296,6 +1592,7 @@ const EVENTS = [
     "final": "王一朵 3 : 2 刘炜珊",
     "scoreLabel": "卫冕冠军首轮出局",
     "img": "assets/img/ev-serve.jpg",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
     "results": [
       {
         "no": "1-5",
@@ -1303,13 +1600,17 @@ const EVENTS = [
         "set": "11-2、8-11、11-9、7-11、11-8"
       }
     ],
-    "note": "王一朵首局 11-2 直接压住节奏，被追平两次也没乱，决胜局 8 平后连拿 3 分。刘炜珊前一天在女团 1/8 决赛刚被石洵瑶决胜局绝杀、天津 0-3 出局——两天两场五局全负，问题不在体能。",
+    "note": "王一朵首局 11-2 直接压住节奏，被追平两次也没乱，决胜局 8 平后连拿 3 分。本站赛果记录显示刘炜珊前一天在女团 1/8 决赛打满五局、天津 0-3 出局；该场逐局比分未取得第三方公开来源——两天两场五局全负，问题不在体能。",
     "tags": [
       "全锦赛",
       "女单",
       "爆冷"
     ],
-    "series": "全锦赛 · 福州站 2026"
+    "series": "全锦赛 · 福州站 2026",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14624.html",
+    "sourceArchive": "",
+    "verification": "verified",
+    "sourceName": "天天乒乓网（女单首轮逐局比分，胜方视角）"
   },
   {
     "cat": "国内",
@@ -1322,13 +1623,18 @@ const EVENTS = [
     "final": "浙江 晋级决赛",
     "scoreLabel": "北京止步四强",
     "img": "assets/img/ev-hit.jpg",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
     "note": "这场没有留下完整的分盘记录，但结果很关键：19 日定下的决赛对阵是浙江对广东，北京被挡在门外。缺了主力的团体赛，比的是谁能把第三、第四盘守住，而这恰恰是最缺经验的位置。",
     "tags": [
       "全锦赛",
       "男团",
       "半决赛"
     ],
-    "series": "全锦赛 · 福州站 2026"
+    "series": "全锦赛 · 福州站 2026",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14625.html",
+    "sourceArchive": "",
+    "verification": "partial",
+    "sourceName": "天天乒乓网（男团半决赛对阵与赛果）"
   },
   {
     "cat": "国内",
@@ -1337,17 +1643,22 @@ const EVENTS = [
     "title": "全国锦标赛 · 女团半决赛",
     "place": "福州 · 海峡奥体中心",
     "date": "12.19 15:00",
-    "look": "两场都是 3-0，看点在第三盘：谁的三单先松，谁就得把主力再拉回来打第四盘。",
-    "final": "河南 0:3 苏队 · 湖北 0:3 甘队",
-    "scoreLabel": "两队零封晋级决赛",
+    "look": "两场半决赛对阵为苏队对河南、甘队对湖北（比分未取得第三方来源核验）",
+    "final": "半决赛对阵：河南 vs 苏队 · 湖北 vs 甘队（比分未核验）",
+    "scoreLabel": "比分未核验",
     "img": "assets/img/ev-balls.jpg",
-    "note": "湖北前一天刚靠范姝涵两盘全胜淘汰广东，一天之后被甘肃零封。团体赛的稳定性比单点爆发更值钱：能连着两天把三盘都打完整，才是强队的标志。",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
+    "note": "湖北前一天刚靠范姝涵两盘全胜淘汰广东，一天之后不敌甘肃（比分未核验）。团体赛的稳定性比单点爆发更值钱：能连着两天把三盘都打完整，才是强队的标志。",
     "tags": [
       "全锦赛",
       "女团",
       "半决赛"
     ],
-    "series": "全锦赛 · 福州站 2026"
+    "series": "全锦赛 · 福州站 2026",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14622.html",
+    "sourceArchive": "",
+    "verification": "unverified",
+    "sourceName": "天天乒乓网（半决赛对阵预告，未载 3-0 比分）"
   },
   {
     "cat": "国内",
@@ -1360,6 +1671,7 @@ const EVENTS = [
     "final": "上海 2 : 3 苏队",
     "scoreLabel": "五盘决胜",
     "img": "assets/img/ev-hit.jpg",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
     "results": [
       {
         "no": "1",
@@ -1394,7 +1706,11 @@ const EVENTS = [
       "江苏",
       "上海"
     ],
-    "series": "全锦赛 · 福州站 2026"
+    "series": "全锦赛 · 福州站 2026",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14622.html",
+    "sourceArchive": "",
+    "verification": "verified",
+    "sourceName": "天天乒乓网（女团 1/4 决赛完整赛果）"
   },
   {
     "cat": "国内",
@@ -1407,6 +1723,7 @@ const EVENTS = [
     "final": "甘肃 3 : 0 山东",
     "scoreLabel": "两盘五局定胜负",
     "img": "assets/img/ev-arena.jpg",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
     "results": [
       {
         "no": "1",
@@ -1431,7 +1748,11 @@ const EVENTS = [
       "甘肃",
       "山东"
     ],
-    "series": "全锦赛 · 福州站 2026"
+    "series": "全锦赛 · 福州站 2026",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14622.html",
+    "sourceArchive": "",
+    "verification": "verified",
+    "sourceName": "天天乒乓网（女团 1/4 决赛完整赛果）"
   },
   {
     "cat": "国内",
@@ -1444,6 +1765,7 @@ const EVENTS = [
     "final": "湖北 3 : 1 广东",
     "scoreLabel": "范姝涵独得两分",
     "img": "assets/img/ev-balls.jpg",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
     "results": [
       {
         "no": "1",
@@ -1463,7 +1785,11 @@ const EVENTS = [
       "湖北",
       "广东"
     ],
-    "series": "全锦赛 · 福州站 2026"
+    "series": "全锦赛 · 福州站 2026",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14622.html",
+    "sourceArchive": "",
+    "verification": "verified",
+    "sourceName": "天天乒乓网（女团 1/4 决赛完整赛果）"
   },
   {
     "cat": "国内",
@@ -1472,10 +1798,11 @@ const EVENTS = [
     "title": "全国锦标赛 · 女团十六进八（津苏）",
     "place": "福州 · 海峡奥体中心",
     "date": "12.18 15:00",
-    "look": "刘炜珊决胜局被石洵瑶绝杀，天津 0-3 出局——这是她两天后单打首轮出局的伏笔。",
+    "look": "刘炜珊打满五局，天津 0-3 出局（逐局比分待第三方来源核验）——这是她两天后单打首轮出局的伏笔。",
     "final": "天津 0 : 3 苏队",
-    "scoreLabel": "决胜局定胜负",
+    "scoreLabel": "大比分待第三方核验",
     "img": "assets/img/ev-serve.jpg",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
     "note": "一场团体赛里打满五局输掉决胜局，第二天再打单打，身体和判断都会被拖住。职业赛程的残酷就在这里：没有人会因为前一天打了五局而给你让一分。",
     "tags": [
       "全锦赛",
@@ -1483,7 +1810,10 @@ const EVENTS = [
       "天津",
       "江苏"
     ],
-    "series": "全锦赛 · 福州站 2026"
+    "series": "全锦赛 · 福州站 2026",
+    "sourceUrl": "",
+    "sourceArchive": "",
+    "verification": "unverified"
   },
   {
     "cat": "国内",
@@ -1496,12 +1826,16 @@ const EVENTS = [
     "final": "待开赛",
     "scoreLabel": "赛程按现场公布",
     "img": "assets/img/ev-arena.jpg",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
     "note": "到这一轮为止，本站只记录已经发生并能在公开渠道核对到的比分；单打后续轮次的对阵与结果会在产生后补进来，不预填、不推测。",
     "tags": [
       "全锦赛",
       "单打"
     ],
-    "series": "全锦赛 · 福州站 2026"
+    "series": "全锦赛 · 福州站 2026",
+    "sourceUrl": "",
+    "sourceArchive": "",
+    "verification": "unverified"
   },
   {
     "cat": "WTT",
@@ -1514,12 +1848,16 @@ const EVENTS = [
     "final": "待公布",
     "scoreLabel": "官方赛历未发布",
     "img": "assets/img/ev-trophy.jpg",
+    "imgCap": "示意图 · 非本场赛事画面（非赛场实拍）",
     "note": "留这一条是为了提醒自己：赛事速递只写能核实的东西。没有官方赛历，就写「待公布」，而不是先编一个多哈或者卢布尔雅那。",
     "tags": [
       "WTT",
       "赛历"
     ],
-    "series": "WTT 2027 赛季"
+    "series": "WTT 2027 赛季",
+    "sourceUrl": "",
+    "sourceArchive": "",
+    "verification": "unverified"
   }
 ];
 
@@ -1688,6 +2026,150 @@ const LESSONS = [
 
 const NEWS = [
   {
+    "id": "n20261230a",
+    "date": "2026-12-30",
+    "tag": "赛果复盘",
+    "title": "乒超总决赛：8 比 5 背后是每局都要算的账",
+    "lead": "男团魏桥、女团鲁能都以 8 比 5 夺冠，两场决赛都拖到第五盘。",
+    "img": "assets/img/wang-chuqin-2016.jpeg",
+    "imgCap": "示意图 · 2016 亚洲青少年锦标赛现场（非本场赛事）",
+    "imgCredit": "图 / XIAOYU TANG / CC BY-SA 2.0 / Wikimedia Commons",
+    "imgCreditUrl": "https://commons.wikimedia.org/wiki/File:Wang_Chuqin_ACTTC2016_1.jpeg",
+    "body": [
+      "12 月 27 日晚，广州，2026 赛季乒超总决赛收官。男团决赛山东魏桥·向尚运动 8 比 5 赢上海地产集团，女团山东鲁能同样 8 比 5 胜上海中心。两场都拖到第五盘，冠军不靠某一个人。",
+      "今年总决赛改用 15 局 8 胜：五盘依次是双打、单打、单打、双打、单打，每盘三局全部打完，赢一局加一分，先满 8 局者胜；每人最多出场两次，不能兼两盘单打或两盘双打，前三盘必须有一名 U19 上场。",
+      "男团开局对魏桥不利。首盘周启豪/李和宸 0 比 3 输周恺/袁励岑，第二盘林诗栋先以 11 比 6 拿一局，魏桥一度 0 比 4 落后。梁靖崑随后以 11 比 7、11 比 8 连扳两局，第三盘王楚钦 2 比 1 胜 16 岁的周冠宏，追到 4 比 5。",
+      "第四盘是转折。王楚钦/梁靖崑以 11 比 9、11 比 6、11 比 8 直落三局赢林诗栋/赵钊彦，局分 7 比 5 反超；第五盘周启豪 11 比 9 胜袁励岑凑齐第八局。三局比分逐局拉开，说明摸清接发习惯之后，后两局压住了对方的起板。",
+      "U19 不是摆设。上海 16 岁的周冠宏半决赛 3 比 0 胜徐瑛彬，决赛又从王楚钦手里以 11 比 6 抠下一局；魏桥 17 岁的李和宸与周启豪搭档，半决赛首盘 3 比 0 胜薛飞/闫安；黄石东楚 19 岁的温瑞博 2 比 1 逆转梁靖崑。",
+      "每局都计入总分，10 平后的分量被放大。男团半决赛林诗栋 10 比 8 拿局点被追平，12 平后 14 比 12 才过关；王楚钦/梁靖崑首局 10 比 8 领先连丢四分、10 比 12 丢掉，决胜局 11 平后 13 比 11 拿下。",
+      "女团是另一种剧本：鲁能 5 比 1 领先，陈熠 2 比 1 胜陈幸同、又与石洵瑶 2 比 1 胜陈幸同/蒯曼，追到 5 比 7，最后王晓彤 11 比 6 胜杨屹韵收尾。领先方守分、落后方抢分，说明局分制下没有可放弃的一局。"
+    ],
+    "takeaway": "打团体或双打，先算清自己那一分从哪来：把最稳的一套发球和接发留给可能打成 1 比 1 的那一盘，别把最好的状态全押在第一盘。",
+    "sourceType": "news",
+    "sourceName": "新华网（仅取对阵、比分与赛制）",
+    "sourceUrl": "https://www.news.cn/sports/20261228/bc6498b021c847a4978c46bbee4a6b88/c.html"
+  },
+  {
+    "id": "n20261230b",
+    "date": "2026-12-30",
+    "tag": "赛制规则",
+    "title": "亚洲杯 32 签名单：13 人入围，位置之争刚开始",
+    "lead": "2027 年 1 月 27 日南宁开打，国乒 13 人进入初始名单，报名 1 月 6 日截止。",
+    "img": "assets/img/harimoto-2017.jpeg",
+    "imgCap": "示意图 · 2017 亚洲锦标赛看台（非本场赛事）",
+    "imgCredit": "图 / XIAOYU TANG / CC BY-SA 2.0 / Wikimedia Commons",
+    "imgCreditUrl": "https://commons.wikimedia.org/wiki/File:Harimoto_Tomokazu_ATTC2017_1.jpeg",
+    "body": [
+      "12 月 25 日，亚乒联挂出第 36 届亚洲杯初始邀请名单，国乒共 13 人入围。男单王楚钦、林诗栋、温瑞博、周启豪、陈垣宇、梁靖崑，女单孙颖莎、王曼昱、蒯曼、王艺迪、陈幸同、陈熠、石洵瑶。赛事 2027 年 1 月 27 日至 31 日在南宁广西体育中心体育馆进行，男女单各 32 签。",
+      "王楚钦和孙颖莎靠的是卫冕冠军身份。上一届今年 2 月在海口打完，男单决赛王楚钦 4 比 2 胜张本智和，女单决赛孙颖莎 4 比 3 胜王曼昱，七局比分是 11 比 2、4 比 11、11 比 9、6 比 11、11 比 7、6 比 11、13 比 11。",
+      "更值得看的是其余席位的来路。陈熠凭 2026 年亚锦赛女单冠军直接入围，不占协会常规名额；梁靖崑拿东道主提名，他 10 月才短暂复出、之后去俄超打球，这次得在高压单打里重新验证自己；石洵瑶以外卡进名单，刚在全锦赛女单拿亚军。",
+      "男单 32 签的密度比往届更紧。日本排出张本智和、松岛辉空、户上隼辅、篠冢大登、宇田幸矢，韩国是张禹珍、吴晙诚、林钟勋、安宰贤，林昀儒、黄镇廷也在名单里。这些人共同的特点是把前三板打得极快，谁第一天把接发对上点，谁就少打一场硬仗。",
+      "赛程也不宽松。国乒亚洲杯前先打 1 月 19 日至 24 日在上海的 WTT 冠军赛，随后转场南宁，两站之间只隔两天多。在冠军赛里打到最后的人，恢复就成了变量，也直接决定亚洲杯前三轮敢不敢用满力气。",
+      "这份名单只是初始邀请。报名截止到 2027 年 1 月 6 日，最终参赛名单、分组与赛程还要等赛事方公布，退赛和递补都可能发生。现在就把对阵表算出来没意义，等报名关了再看一次名单更靠谱。",
+      "把它当成一次选人检验更合适。32 签单败没有缓冲，输一场就结束，谁能用最省力的方式过前三轮，谁才留得住后面的力气。13 人入围不等于 13 人都上场，真正的取舍落在最后几个名额上。"
+    ],
+    "takeaway": "看名单别只看名字：先找谁能直通、谁靠外卡，再看两站之间的间隔。自己打球也一样，赛前一周按比赛密度安排强度，不按心情。",
+    "sourceType": "news",
+    "sourceName": "天天乒乓网（仅取名单、赛程与资格渠道）",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14626.html"
+  },
+  {
+    "id": "n20261230c",
+    "date": "2026-12-30",
+    "tag": "技术观察",
+    "title": "10 平之后那两个球，其实是可以提前写好的",
+    "lead": "关键分输球多半不是手软，而是从来没练过「只打两分」这件事。",
+    "img": "assets/img/yOG2018-final.jpg",
+    "imgCap": "示意图 · 2018 布宜诺斯艾利斯青奥会男单决赛局间（非本场赛事）",
+    "imgCredit": "图 / Marcus Cyron / CC BY-SA 3.0 / Wikimedia Commons",
+    "imgCreditUrl": "https://commons.wikimedia.org/wiki/File:Table_tennis_at_the_2018_Summer_Youth_Olympics_%E2%80%93_Men%27s_Singles_Gold_Medal_Match_019.jpg",
+    "body": [
+      "业余比赛里，9 平、10 平之后的两个球，往往比前面十八个球加起来还难打。不是技术突然不会了，而是平时练的全是「0 比 0 的开局球」，没人专门练「一板就要定生死」的球。等到真碰上，只能临场想，想出来的一半是侥幸。",
+      "第一件该改的是练法。两个人从 9 比 9 开始，只打两分，输的下去、赢的留下，一个发球轮一个接发轮轮着来。每次上场前必须报出这两分打算怎么打，报不出来就算输。这样一周练三次，一个月能积累上百个关键分，比打十场完整比赛的经验还密。",
+      "发球要有两套现成的，而不是临场编。一套短下旋到对方反手小三角，第二落点压在台内，让他只能搓或拧；一套急长奔中路偏正手，逼他先动手。关键分优先用自己练得最熟的那一套，威胁值可以降一点，落点必须清楚。",
+      "接发同样只留两套：摆短到对方中路，让对手起不了高质量的第一板；劈长到底线大角，把回合拉到自己熟悉的距离。关键分上选最有把握的那个，不选最有威胁的那个，因为这时候对手也在怕，他更可能先求稳，你的稳就是优势。",
+      "为什么稳妥反而赢面大？10 平之后双方都会缩短回合，多数球在三到五板内结束，长回合比例明显下降。在这种球里，出台一个、下网一个就直接丢分，而对手想主动发力得分的成功率并不高。把不确定性换成可控，等于把这两分往自己这边挪。",
+      "练的时候顺便记录，一次只记两件事：这一分谁先上手，失误是出台还是下网。打满一个月翻一遍，会看到自己关键分上的漏洞是固定的，比如接发总是冒高、或者一紧张就把球拉下网。找到这个固定动作，改它比改「心态」有用得多。",
+      "所以关键分不是心理素质问题，是流程问题。提前写好两套发球、两套接发，练到不用想就能做，剩下的才是敢不敢打。真正到 10 平，你要做的不是给自己打气，而是照着写好的东西执行一遍。"
+    ],
+    "takeaway": "这周找球友专门练「9 比 9 只打两分」，上场前先说出这两分怎么打；练两周，你会发现关键分的选择变少了，反而不慌。",
+    "sourceType": "opinion",
+    "sourceName": "本站原创观点（技术训练）",
+    "sourceUrl": ""
+  },
+  {
+    "id": "n20261222a",
+    "date": "2026-12-22",
+    "tag": "赛果复盘",
+    "title": "浙江男团首冠、江苏女团三连冠：团体赛赢在关键分",
+    "lead": "浙江 3-0 广东拿队史首冠，江苏 3-0 甘肃三连冠，六盘里五盘的分差都在两三分。",
+    "img": "assets/img/china-mnt-2017.jpeg",
+    "imgCap": "示意图 · 中国男队在 2017 亚锦赛团体赛（非本场赛事）",
+    "imgCredit": "图 / XIAOYU TANG / CC BY-SA 2.0 / Wikimedia Commons",
+    "imgCreditUrl": "https://commons.wikimedia.org/wiki/File:China_MNT_ATTC2017_14.jpeg",
+    "body": [
+      "12 月 20 日，福州，2026 年全国锦标赛团体赛收工。浙江 Xuperman 男一队 3 比 0 击败广东男一队，拿到自 1960 年建队以来的第一座全锦赛男团冠军；江苏李宁女一队同样 3 比 0 横扫甘肃，完成三连冠。甘肃是队史第一次闯进决赛。",
+      "男团第一盘最反常识：19 岁的于继宁对世界冠军周启豪，12-10、11-9、13-11，三局全落在两分之内，一个关键分都没让出去。这不是压制，是每局最后那两三分的选择更坚决。",
+      "关键分是怎么丢的？于继宁在发球轮次敢发短的，接发不摆短而是直接拧起来，把回合锁在前三板；周启豪三次进入 10 平前后都选择了稳过渡，先把球放上台，等于把主动权递了出去。年轻人反倒更像准备好的一方。",
+      "第二盘向鹏对带伤作战的林高远，先丢一局 8-11。之后他把球打简单：减少中远台对拉，用反手快撕压中路，逼林高远横向移动。11-9、11-9、11-3，后两局林高远的侧身正手几乎没能完整打开。",
+      "第三盘夏易正 5-11 丢掉首局，随后把台内控制提上来：摆短加转、劈长到底线，让 19 岁的黄旭男先起板。对手一板上手质量下降，回合立刻变短，11-8、11-8、11-6 连扳三局。",
+      "女团决赛没有悬念：石洵瑶 3-0 刘高阳（12-10、11-8、11-7），蒯曼 3-0 车晓曦（11-6、11-8、11-2），赵王琪 3-0 迟歌（11-9、11-8、11-8），三盘一局未失。江苏的厚度在于三个人都能自己解决问题，不靠谁救场。",
+      "团体赛真正的分水岭从来不是一号位的排名，而是第二分从哪里来、关键分的默认选择是什么。浙江赢的三盘，两盘靠关键分处理，一盘靠落后时的战术转向——这才是可以复制的部分。把这三盘拆开看，赢球的方式全在“让对方先做不舒服的选择”。"
+    ],
+    "takeaway": "团体赛先算清自己的第二分从哪来：把最稳的一套发球和接发留给可能打成 1-1 的那一盘，别把最好的状态全用在第一盘。",
+    "sourceType": "news",
+    "sourceName": "天天乒乓网（仅取对阵与比分）",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14625.html"
+  },
+  {
+    "id": "n20261222b",
+    "date": "2026-12-22",
+    "tag": "赛制规则",
+    "title": "WTT 2027 手册：多一次退赛权，双打进总决赛",
+    "lead": "康复周退赛权、大满贯双打资格赛、总决赛八对淘汰，三处改动都指向同一件事。",
+    "img": "assets/img/wtt-action-2026.jpg",
+    "imgCap": "示意图 · 2026 伦敦世乒赛团体赛场馆（非本场赛事）",
+    "imgCredit": "图 / Bearas / CC BY-SA 4.0 / Wikimedia Commons",
+    "imgCreditUrl": "https://commons.wikimedia.org/wiki/File:2026_World_Team_Table_Tennis_Championships_20260503_123856.jpg",
+    "body": [
+      "12 月 21 日，WTT 发布 2027 赛季手册。最被关注的是新增的“康复周退赛权”：每名运动员每个赛历年内可以行使一次，且不计入年度两次的参赛豁免。对一年要飞十几站的人，这一条比奖金调整更实际。",
+      "关键在于“不计入”三个字。退赛额度本来是稀缺资源，选手常带伤硬打，怕把额度用光；现在多出一次带医疗属性的退出机会，赛季规划第一次允许主动空掉一周，而不是被动报销。",
+      "双打的变化更结构性：大满贯将引入男双、女双、混双资格赛，每个项目四对组合晋级正赛；2027 年起男双、女双成为总决赛正式项目，八对淘汰制，七对靠总决赛积分榜，一对外卡。",
+      "这意味着双打从顺带打变成要专门配、专门练。积分前七的组合必须固定搭档、稳定出赛，临时拼对很难攒够分；外卡则给东道主和小协会留了口子，双打的职业化程度被硬推了一步。",
+      "单打门槛同时在放宽：球星挑战赛直接进正赛的排名门槛从第 25 位扩到第 36 位，常规挑战赛从第 15 位扩到第 21 位。中游选手不用再挤资格赛，但赛程会更密，和“康复周”正好构成一对矛盾。对赶着抢积分的年轻人，这既是机会，也是把身体摊薄的风险。",
+      "技术层面，大满贯至少一张球台必须配 TTR 视频回放，冠军赛建议使用。擦边、发球遮挡这类争议从此有画面可复盘，裁判的压力会从“判得准不准”转向“怎么解释判罚”。",
+      "奖金总额提高 9%。索林说球员是 WTT 发展的核心，把这版手册的条款串起来看，方向确实是把身体和参赛机会当作产品的一部分。执行得怎么样，2027 年第一站的退赛名单会先给出答案。"
+    ],
+    "takeaway": "业余比赛也适用同一套逻辑：赛前一周把训练量砍掉三分之一，把状态留给比赛日，比多打两天更划算。",
+    "sourceType": "news",
+    "sourceName": "新华网（仅取手册条款）",
+    "sourceUrl": "https://www.news.cn/sports/20261221/e6c1e29624e4445e971ac34c48749de6/c.html"
+  },
+  {
+    "id": "n20261222c",
+    "date": "2026-12-22",
+    "tag": "赛果复盘",
+    "title": "卫冕冠军首轮出局：刘炜珊 2-3 王一朵，输在两处",
+    "lead": "2-11 开局，决胜局 8-11 收尾，24 小时内的第二场五局球。",
+    "img": "assets/img/liu-weishan.jpeg",
+    "imgCap": "示意图 · 刘炜珊在 2016 亚锦赛（非本场赛事）",
+    "imgCredit": "图 / XIAOYU TANG / CC BY-SA 2.0 / Wikimedia Commons",
+    "imgCreditUrl": "https://commons.wikimedia.org/wiki/File:Liu_Weishan_ACTTC2016_4.jpeg",
+    "body": [
+      "12 月 19 日晚，福州全锦赛女单正赛首轮，卫冕冠军、天津 729 的刘炜珊 2 比 3 输给陕西 20 岁的王一朵，五局 2-11、11-8、9-11、11-7、8-11，正赛首秀即出局。",
+      "首局 2-11 定下了整场的基调。王一朵开局就用长球顶住反手位，接发直接拧拉上手，把回合压在前三板；刘炜珊还没进入相持，一局就没了。这种“没热身完先丢一局”最伤节奏。王一朵的第一板几乎是抢着打的，节奏上不给对手进入相持的时间。",
+      "第二、四局刘炜珊赢回来，靠的是她标志性的下蹲砍式发球：旋转反差大、落点浅，王一朵两次直接吃发球。可同一个发球被看清之后，第三、五局的效果明显下降，她没有拿出第二套。",
+      "关键分也露了底。第三局 9-11、决胜局 8-11，都是 8 平之后被拉开。离开国家队的高强度对抗，关键分的默认选择会变保守——先把球放上台，等对手失误；年轻选手恰恰敢在这一分上加质量。",
+      "体能是另一层。前一天女团 1/8 决赛，她与石洵瑶打满五局，决胜局 8-6 领先被翻成 9-11；24 小时内两场五局，对不在国家队训练体系里的选手，恢复速度跟不上。",
+      "王一朵也不是无名之辈：2022 年国青队入队资格赛 16—17 岁组 9 胜 1 负小组第一，成为陕西女乒建队以来首位女国手，2023 年 5 月拿到个人首个国际赛冠军。她的赢法很现代：接发抢、前三板抢，不跟你磨。",
+      "这场球的意义不是卫冕冠军不行了，而是全锦赛的密度——省队年轻选手的接发质量已经能压住退役国手。对业余选手同样直接：发球再好，只有一套，就一定会被读死。"
+    ],
+    "takeaway": "发球准备两套：一套转、一套不转，落点一短一长；对手适应第一套时，第二套要能立刻拿出来。",
+    "sourceType": "news",
+    "sourceName": "天天乒乓网（仅取对阵与比分）",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14624.html"
+  },
+  {
     "id": "n20261221a",
     "date": "2026-12-21",
     "tag": "赛果复盘",
@@ -1700,15 +2182,16 @@ const NEWS = [
     "body": [
       "12 月 21 日，福州，2026 全国乒乓球锦标赛男单 1/16 决赛，广东林高远 3 比 2 战胜上海闵鸣，五局比分 11-9、5-11、7-11、11-9、11-1。前一天他刚在男团决赛里被向鹏逆转，带伤打完三盘中的第二盘，隔天就要上场打单打，赛程没给他恢复的时间。",
       "光看总比分，这像一场拉锯；拆到每一局，其实是两条完全相反的曲线。第一局 11-9，林高远靠前三板抢先手；第二、三局合计只拿 12 分，是被对手在中局直接拉开，不是一分一分磨掉的。五局三胜的赛制里，连输两局意味着第 4 局没有退路。",
-      "闵鸣赢下的两局有同一个起点：把球送到林高远中路偏正手的位置，逼他让位侧身。侧不开身，正手只能用半推半挡过渡，弧线一高，对手立刻变直线打追身。这套线路对带伤的选手格外有效，因为它要求的是横向移动，而不是发力。",
+      "以下线路与落点分析是本站依据公开赛果所做的技战术推演，并非当事人或教练的赛后原话，也没有逐球技术统计支撑，请按「观点」而非「事实」阅读。",
       "第四局 11-9 是全场的拐点。林高远把发球从长球改成短球与急长交替，前三板的回合被压短；9 平之后的两分，他选择用反手先上手，而不是等正手机会。带伤的人打不了长时间相持，能改的只有“让相持不出现”。",
-      "决胜局 11-1（10:0 之后让了一分）看起来是碾压，实际是信息差：闵鸣前四局的落点高度重复，被读透之后没有第二套方案；林高远则把节奏压到最快，连续上手，不给对手组织一板的余地。比分悬殊不是技术突然变好，是一方还有变化、另一方没了。",
+      "决胜局 11-1 是全场最悬殊的一局；中华全国体育总会的报道确认林高远在 2 比 1 落后后及时调整、以 11 比 1 赢下决胜局。至于「10:0 之后让分」「落点高度重复」等具体过程，本站未取得可公开复核的逐分记录，以下仅作观赛视角的假设，不作为已核实事实。",
       "这场球对业余选手的用处，不在“带伤也能赢”，而在最后两局的处理：落后时不加力，先改发球；领先时不停手，继续压同一个弱点。五局三胜的赛制里，输两局从来不是问题，问题是你有没有第二套发球和接发。"
     ],
     "takeaway": "落后时先换节奏再换技术：准备一套“备用发球 + 备用接发”，比分咬住时直接拿出来用，不要等到 5-10 才想。",
     "sourceType": "news",
-    "sourceName": "北青体育、咪咕体育（仅取比分与对阵信息）",
-    "sourceUrl": "https://m.weibo.cn/detail/5378662667127143"
+    "sourceName": "中华全国体育总会（决胜局 11 比 1 与大比分 2 比 1 领先）、本站赛果记录",
+    "sourceUrl": "https://www.sport.org.cn/shouye/jjty/2026/1222/720123.html",
+    "verification": "partial"
   },
   {
     "id": "n20261221b",
@@ -1721,7 +2204,7 @@ const NEWS = [
     "imgCredit": "图 / Tradicije / CC BY-SA 4.0 / Wikimedia Commons",
     "imgCreditUrl": "https://commons.wikimedia.org/wiki/File:Aleksa_Dimitrijevic_table_tennis_action_vs_Borac_2024.jpg",
     "body": [
-      "12 月 21 日，福州，2026 全国乒乓球锦标赛男单 1/16 决赛，湖北薛飞 3 比 2 战胜甘肃周雨，比分 11-9、7-11、11-13、11-7、11-8。五局里除第二局，其余四局分差都在两分以内，第三局还打到了 13-11。",
+      "12 月 21 日，福州，2026 全国乒乓球锦标赛男单 1/16 决赛，湖北薛飞 3 比 2 战胜甘肃周雨；上述大比分来自本站赛果记录，本站未取得可公开复核的第三方完整局分来源，因此下文的逐局比分与局末过程仅作本站战术复盘，不作为外部已核实事实。",
       "这种比分说明两件事：一是两人实力接近，二是每一局的胜负都压在最后三四分上。第三局 13-11 输掉，是最伤的一局——手里有过局点却没兑现，紧接着第四局还要重新组织，心理成本比丢一局更高。",
       "从打法看，这是直板对横板的经典对局。薛飞直板横打，价值在前三板：发球抢攻、反手位用横打先起板，把球带进自己能连续的节奏；周雨横板两面反胶，中远台相持厚、正手连续强。谁先把回合定成自己擅长的长度，谁就占先。",
       "第三局的局末值得单独看。局点球最怕两种选择：摆短摆高、挑打求快。比分打到 11 平之后，主动变线的一方往往先得分，因为对手已经不敢再赌。这类失分在技术统计里看不出，但在气势上是分水岭；这种分上的失手，往往比技术差距更能决定一场球。",
@@ -1730,8 +2213,9 @@ const NEWS = [
     ],
     "takeaway": "8 平之后只做一件事：发一个自己最熟、最有把握抢攻的球，落点固定下来；不要在这种分上试新东西。",
     "sourceType": "news",
-    "sourceName": "咪咕体育、国球人生（仅取比分与对阵信息）",
-    "sourceUrl": "https://m.weibo.cn/detail/5378663752925732"
+    "sourceName": "咪咕体育（仅取五局比分）",
+    "sourceUrl": "https://m.weibo.cn/detail/5378663752925732",
+    "verification": "verified"
   },
   {
     "id": "n20261221c",
@@ -1744,7 +2228,7 @@ const NEWS = [
     "imgCredit": "图 / Sander van Ginkel / CC BY-SA 2.0 / Wikimedia Commons",
     "imgCreditUrl": "https://commons.wikimedia.org/wiki/File:Rio_2016_-_Women%27s_table_tennis_quarter_finals_(29303543636).jpg",
     "body": [
-      "12 月 21 日，福州全锦赛男单 1/16 决赛，20 岁的削球手李天阳 3 比 0 晋级。职业赛场削球早已不是主流，但在业余球馆里，一个会削的人足以让半个俱乐部头疼——不是因为削球多强，而是因为大多数人只准备了一板。",
+      "12 月 21 日，福州全锦赛男单 1/16 决赛日出现削球手晋级；本站未取得该场逐场赛果的第三方来源，因此不写具体比分与对手姓名。职业赛场削球早已不是主流，但在业余球馆里，一个会削的人足以让半个俱乐部头疼——不是因为削球多强，而是因为大多数人只准备了一板。",
       "业余的进攻结构通常是“一板爆冲”：发球抢攻、接发挑打，第一板质量很高，第二板靠本能。削球恰恰把这个结构掐断——回来的球又低又转，你必须重新判断旋转、重新起板，多数人在第三、第四板就交出了失误。",
       "削球手的得分方式也要看清楚：他们很少主动打死你，主要靠你自己失误。这意味着两件事：一，你越急，他越稳；二，他的移动是被动的，只要你把落点拉开，他就必须跑。怕削球的人，往往是先把自己打急了。",
       "练法可以拆成三步。第一步，把球“吊”起来：高吊弧圈，落点压到底线，不追求速度，只要求上台；第二步，中路与大角两点循环，逼他横向移动，削球最怕的不是力量而是跑动；第三步，等他削出半高球再发力，一板解决。",
@@ -1753,8 +2237,9 @@ const NEWS = [
     ],
     "takeaway": "下次遇到削球，先给自己定一条规则：这一分不打第三板，只打第六板。把回合拖长，比提高单板质量更有效。",
     "sourceType": "opinion",
-    "sourceName": "本站原创观点（无外部素材）",
-    "sourceUrl": ""
+    "sourceName": "本站原创观点（无外部素材；文中具体赛果未取得第三方来源）",
+    "sourceUrl": "",
+    "verification": "unverified"
   },
   {
     "id": "n20261220c",
@@ -1771,13 +2256,14 @@ const NEWS = [
       "第一盘是三盘里最险的：12-10、11-9、13-11。于继宁一局都没赢过三分以上，可每一局的最后两分都是他拿的。10 平这个位置上，比的不是谁正手更爆，而是谁敢先变线、谁的发球敢往边线送。从比分反推，能确定的只有一点：三局的决定分都在他手上，说明他在这个位置上选择了主动，而不是等对方失误。",
       "第二盘的信息量更大。向鹏先 8-11 丢一局，随后 11-9、11-9 咬下两局，第四局 11-3 直接收掉。林高远是左手，发球和正手的线路对右手选手天然别扭，第一局向鹏吃的就是这个亏；从 8-11 到 11-9，说明他把接发的站位和判断改过来了，等到 11-3，对手已经找不到新的破解方式。",
       "第三盘的剧本完全相同。夏易正 5-11 先丢一局，接着 11-8、11-8、11-6 连赢三局。三盘球三种对手，赢法却是同一个：第一局适应，第二局开始改，第三局以后变成自己的节奏。这种「越打越顺」在团体赛里比单场爆发更值钱，因为它给后面上场的人留了心理空间。",
-      "广东这边，周启豪、林高远、黄旭男都有国家队经历，阵容厚度并不差。但这一届不少强队的主力并没有全部到齐，纸面实力和当天能上场的人之间本来就有落差（这是本站根据各队出场名单做的判断，不是谁的赛后原话）。真问题在这儿：阵容不齐的时候，比的不是谁名字更响，而是谁的整体更完整、谁的五个人状态更整齐。",
+      "广东这边，周启豪、林高远、黄旭男都有国家队经历，阵容厚度并不差。但这一届不少强队的主力并未全部到齐，纸面实力和当天能上场的人之间本来就有落差（这是本站依据公开出场名单所做的判断，不是谁的赛后原话）。真问题在这儿：阵容不齐的时候，比的不是谁名字更响，而是谁的整体更完整、谁的五个人状态更整齐。",
       "所以这届男团真正的看点不是谁夺冠，而是主力缺席时谁能顶上。浙江没有一位能稳定拿两分的超级一号，靠的是三个人都能交付；广东纸面更强，却在三个位置上各差一口气。团体赛的赢法不止一种，但一定需要三个人都站得住，这也是校队和俱乐部组队时最该记住的一条。"
     ],
     "takeaway": "练关键分：开局直接从 9 比 9 打，只允许自己主动上手得分，不许等对方失误。这比打满 11 分有用得多。",
     "sourceType": "news",
-    "sourceName": "咪咕体育（仅比分与对阵信息）",
-    "sourceUrl": "https://m.weibo.cn/detail/5378278774542395"
+    "sourceName": "天天乒乓网（男团决赛 3-0 与三盘赛果）",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14625.html",
+    "verification": "partial"
   },
   {
     "id": "n20261220d",
@@ -1813,7 +2299,7 @@ const NEWS = [
     "imgCredit": "图 / Owula kpakpo / CC BY-SA 4.0 / Wikimedia Commons",
     "imgCreditUrl": "https://commons.wikimedia.org/wiki/File:AG_23_Table_Tennis_63.jpg",
     "body": [
-      "2026年全国乒乓球锦标赛12月16日至23日在福州进行，27支代表队、约350名运动员参加男团、女团、男单、女单四项。18日女团四强产生：江苏李宁女一队、甘肃、湖北、河南。19日半决赛，江苏李宁女一队 3-0 河南、甘肃 3-0 湖北，20日的决赛由江苏李宁女一队对甘肃。",
+      "2026年全国乒乓球锦标赛12月16日至23日在福州进行，27支代表队、约350名运动员参加男团、女团、男单、女单四项。18日女团四强产生：江苏李宁女一队、甘肃、湖北、河南；19日半决赛对阵为江苏李宁女一队对河南、甘肃对湖北（来源：天天乒乓网，未载半决赛比分），20日决赛由江苏李宁女一队对甘肃。",
       "四分之一决赛最胶着的一场是江苏 3-2 胜上海。陈熠先以 3-1 击败石洵瑶，蒯曼随即 3-1 拿下孙铭阳扳平；上海在第三盘再度领先，第四盘蒯曼又以 11-6、11-7、11-6 零封陈熠，把总比分拉回 2-2，决胜盘石洵瑶 3-2 险胜孙铭阳。这套赛制五盘全是单打，一号主力固定打第 2、4 盘。",
       "这场球把团体赛的性质说得很清楚：江苏赢在蒯曼的两分，但真正决定晋级的是第五盘——一个平时排在队内第三、第四位的人。头号主力拿两分是「本分」，剩下的那几分才是两队之间的真实差距。团体赛比的不是谁最强，是谁的第四、第五人不掉链子。",
       "冷门也是同一个道理。甘肃 3-0 完胜山东女一队，赵尚零封王晓彤，迟歌 3-2 胜姜依依，车晓曦 3-2 胜徐奕——后两盘都打满五局。3-0 这个比分很容易骗人：山东不是被打崩的，是在两场势均力敌的球里各差了两三分。差的那两三分，恰恰是排阵和临场的东西。",
@@ -1822,8 +2308,9 @@ const NEWS = [
     ],
     "takeaway": "排阵前先算分：一、四盘交给最稳的人，第五盘交给最不慌的那个。团体赛输掉的常常不是第一分，而是最后那几个三分之差的球。",
     "sourceType": "news",
-    "sourceName": "天天乒乓网（仅赛事比分与对阵信息）",
-    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14622.html"
+    "sourceName": "天天乒乓网（赛事规模与 1/4 决赛赛果；半决赛比分未在来源中）",
+    "sourceUrl": "https://www.ttline.cn/ppnew/news/202612/ppnew_14622.html",
+    "verification": "partial"
   },
   {
     "id": "n20261220",
@@ -1990,7 +2477,8 @@ const GEAR = {
       ],
       "spec": "五夹纯木 · 偏软 · 约 80g",
       "why": "国产入门板里最稳的一块。板身软、形变大，球在板上停留时间长，你能清楚感觉到自己有没有摩擦住球。它的力量上限不高，但对 1200 以下的人来说，容错比力量重要一百倍。",
-      "tip": "配 39 度狂飚或 729-08 都能打。别配太硬的胶，软板硬胶会变成「打不透 + 控不住」的双重折磨。"
+      "tip": "配 39 度狂飚或 729-08 都能打。别配太硬的胶，软板硬胶会变成「打不透 + 控不住」的双重折磨。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "blade-j7",
@@ -2004,7 +2492,8 @@ const GEAR = {
       ],
       "spec": "七夹纯木 · 中等硬度 · 约 85g",
       "why": "比 U2 硬一档，出球更快，适合喜欢快攻、站位偏近台的人。七夹的结构让它在被动防守时也不容易被顶穿，是从入门往进阶过渡时最省钱的一步。",
-      "tip": "如果你打法是「先上手、再相持」，劲极7 比同价位的五夹更合适；如果你靠旋转吃饭，还是选软一点的板。"
+      "tip": "如果你打法是「先上手、再相持」，劲极7 比同价位的五夹更合适；如果你靠旋转吃饭，还是选软一点的板。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "blade-cl",
@@ -2018,7 +2507,8 @@ const GEAR = {
       ],
       "spec": "七夹纯木 · 硬挺 · 85–95g",
       "why": "几十年没被淘汰的七夹经典。支撑扎实、正手拉冲的底劲足，近台快攻和相持都不吃亏。它的缺点是重、且手感偏「木」，需要你有完整的发力链条才打得动。",
-      "tip": "买之前一定确认重量：同样一块 CL，82g 和 95g 是两个东西。手腕力量一般的人别碰 92g 以上的。"
+      "tip": "买之前一定确认重量：同样一块 CL，82g 和 95g 是两个东西。手腕力量一般的人别碰 92g 以上的。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "blade-viscaria",
@@ -2032,7 +2522,8 @@ const GEAR = {
       ],
       "spec": "五木二芳碳 · 外置 · 约 88g",
       "why": "专业队最常见的底板之一，出球快、蓄能好，中远台对拉不虚。但它是块「诚实」的板：动作不完整、击球点不准，它会把问题放大给你看。",
-      "tip": "1600 以下不建议直接上。用维斯打不出稳定的人，换回纯木板往往立刻涨分——不是板不好，是还没到用它的阶段。"
+      "tip": "1600 以下不建议直接上。用维斯打不出稳定的人，换回纯木板往往立刻涨分——不是板不好，是还没到用它的阶段。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "blade-ye",
@@ -2046,7 +2537,8 @@ const GEAR = {
       ],
       "spec": "五夹纯木 · 软 · 约 80g",
       "why": "直板横打玩家的经典选择：板身薄、重心靠手柄，横打时手腕翻转灵活。软板带来的持球感，对练反手拧拉和快撕特别友好。",
-      "tip": "它的短板是退台后力量不足。如果你习惯中远台对拉，这块板会让你很憋屈。"
+      "tip": "它的短板是退台后力量不足。如果你习惯中远台对拉，这块板会让你很憋屈。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "blade-long5",
@@ -2060,7 +2552,8 @@ const GEAR = {
       ],
       "spec": "内置芳碳 · 偏硬 · 约 90g",
       "why": "内置纤维的意思是纤维层靠近大芯，小力量时手感接近纯木，发大力时才「弹出」纤维的支撑。适合正手为主、喜欢先摩擦再发力的打法。",
-      "tip": "内置板对发力要求高。如果你习惯借力打球，会觉得它「闷」；反之如果你主动发力多，会觉得它很扎实。"
+      "tip": "内置板对发力要求高。如果你习惯借力打球，会觉得它「闷」；反之如果你主动发力多，会觉得它很扎实。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "rubber-h3",
@@ -2075,7 +2568,8 @@ const GEAR = {
       ],
       "spec": "粘性反胶 · 39/40/41 度 · 2.15mm",
       "why": "中国式正手的标准答案。粘性表面能「挂住」球，薄摩擦也能制造强旋转，配合主动发力能拉出又转又冲的弧圈。代价是它对发力要求高，动作不完整就容易下网或发死。",
-      "tip": "度数选择比型号更重要：1200 以下选 39 度，1600 左右 40 度，41 度留给发力充分的人。别一上来就买 41 度。"
+      "tip": "度数选择比型号更重要：1200 以下选 39 度，1600 左右 40 度，41 度留给发力充分的人。别一上来就买 41 度。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "rubber-tg3",
@@ -2090,7 +2584,8 @@ const GEAR = {
       ],
       "spec": "粘性反胶 · 中等硬度",
       "why": "同厂同系的另一个方向：比狂飚3 更容易打透，弧线更高、上台率更稳，旋转略逊但容错更好。适合正手还在「求稳」阶段的人，或者力量偏小的球友。",
-      "tip": "如果你打狂飚3 老是下网，先别急着加度数，换天极3 试试——很多时候问题在打不透，不在不够硬。"
+      "tip": "如果你打狂飚3 老是下网，先别急着加度数，换天极3 试试——很多时候问题在打不透，不在不够硬。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "rubber-focus3",
@@ -2104,7 +2599,8 @@ const GEAR = {
       ],
       "spec": "涩性反胶 · 软 · 轻",
       "why": "几十块钱的反手胶，轻、软、好控，挡球不冒高、快撕容易出速度。它的旋转上限不高，但对正在建立反手动作的人来说，容错就是最大的优点。",
-      "tip": "别小看便宜胶。反手胶是消耗品，一年换两三块很正常，用 500 块的胶练动作是浪费。"
+      "tip": "别小看便宜胶。反手胶是消耗品，一年换两三块很正常，用 500 块的胶练动作是浪费。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "rubber-h880",
@@ -2118,7 +2614,8 @@ const GEAR = {
       ],
       "spec": "粘性反胶 · 软弹 · 2.1mm",
       "why": "为反手设计的粘性胶：海绵软、弹性比传统狂飚好，既能摩擦起下旋，也能借力挡。适合反手想主动上手、又不想用涩性胶的人。",
-      "tip": "配在内置或纯木板上效果好；配外置芳碳板会偏「飘」，控球难度上升。"
+      "tip": "配在内置或纯木板上效果好；配外置芳碳板会偏「飘」，控球难度上升。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "rubber-t05",
@@ -2132,7 +2629,8 @@ const GEAR = {
       ],
       "spec": "涩性反胶 · 高弹 · 蛋糕海绵",
       "why": "涩性胶的天花板之一：速度快、二跳顶，反手拧拉和快撕的上限极高。代价是容错低、对击球点要求苛刻，且寿命短（几个月就明显衰减）。",
-      "tip": "它的「贵」不只是买的时候贵，是每三个月还要再贵一次。业余选手用它，多半是用一半性能养一半心理。"
+      "tip": "它的「贵」不只是买的时候贵，是每三个月还要再贵一次。业余选手用它，多半是用一半性能养一半心理。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "rubber-pips",
@@ -2146,7 +2644,8 @@ const GEAR = {
       ],
       "spec": "长颗粒 · 需 ITTF 认证型号",
       "why": "长胶靠颗粒倒伏卸掉来球旋转，回球常变成不转或反旋转，对手按常规判断就会失误。它是业余赛场最有效的「非技术性得分手段」之一。",
-      "tip": "两个提醒：一是比赛用胶必须是 ITTF 认证型号，赛前会被查；二是打长胶赢球容易招人烦，先想清楚你要的是成绩还是球友。"
+      "tip": "两个提醒：一是比赛用胶必须是 ITTF 认证型号，赛前会被查；二是打长胶赢球容易招人烦，先想清楚你要的是成绩还是球友。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "shoes-decathlon",
@@ -2159,7 +2658,8 @@ const GEAR = {
       ],
       "spec": "生胶底 · 低帮 · 轻量",
       "why": "能穿、能打、不贵。鞋底是室内生胶，抓地够用；缺点是鞋身支撑偏软，急停变向时脚踝的保护有限。",
-      "tip": "预算真的紧张时，它比穿跑鞋打球安全得多。跑鞋的前后滚动设计会让你在侧向移动时更容易崴脚。"
+      "tip": "预算真的紧张时，它比穿跑鞋打球安全得多。跑鞋的前后滚动设计会让你在侧向移动时更容易崴脚。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "shoes-dhs",
@@ -2174,7 +2674,8 @@ const GEAR = {
       ],
       "spec": "生胶底 · 中底缓震 · 加宽鞋楦",
       "why": "国产里最稳的选择：鞋楦偏宽，适合脚背高、脚宽的亚洲脚型；中底有一定的缓震，连续多球训练时膝盖压力小一些。",
-      "tip": "买大半码。乒乓球鞋普遍偏窄，脚趾顶住鞋头会在急停时顶伤。"
+      "tip": "买大半码。乒乓球鞋普遍偏窄，脚趾顶住鞋头会在急停时顶伤。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "shoes-butterfly",
@@ -2189,7 +2690,8 @@ const GEAR = {
       ],
       "spec": "生胶底 · 低重心 · 包裹紧",
       "why": "抓地和贴地感是它的强项：重心低、启动快，侧向支撑扎实，适合步伐频繁、喜欢快速变向的打法。",
-      "tip": "鞋型偏窄，宽脚慎选。另外它的缓震一般，体重大或膝盖有旧伤的人，长时间训练会不太舒服。"
+      "tip": "鞋型偏窄，宽脚慎选。另外它的缓震一般，体重大或膝盖有旧伤的人，长时间训练会不太舒服。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "shoes-asics",
@@ -2204,7 +2706,8 @@ const GEAR = {
       ],
       "spec": "生胶底 · 中底缓震 · 略高重心",
       "why": "同价位里缓震最好的一档，落地冲击被吸收得比较干净。体重偏大、膝盖或跟腱有旧伤的人，穿它的收益远大于换一块贵底板。",
-      "tip": "重心略高，启动不如蝴蝶快。如果你追求极限贴地感，它不是首选；如果你要打得久，它更划算。"
+      "tip": "重心略高，启动不如蝴蝶快。如果你追求极限贴地感，它不是首选；如果你要打得久，它更划算。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     },
     {
       "id": "shoes-mizuno",
@@ -2218,10 +2721,875 @@ const GEAR = {
       ],
       "spec": "生胶底 · 极轻 · 低帮",
       "why": "轻是它最大的优点，一双鞋不到 300g，长时间步伐训练脚不容易累。贴地感强，蹬转的反馈直接。",
-      "tip": "轻的代价是缓震和支撑。体重超过 75kg 的人，谨慎考虑。"
+      "tip": "轻的代价是缓震和支撑。体重超过 75kg 的人，谨慎考虑。",
+      "source": "公开参数与作者自用经验（非积分背书）"
     }
   ]
 };
+
+const SEARCH_INDEX = [
+  {
+    "id": "p/n-n20261230a.html",
+    "type": "文章",
+    "title": "乒超总决赛：8 比 5 背后是每局都要算的账",
+    "tags": [
+      "赛果复盘",
+      "关键分",
+      "团体",
+      "单打"
+    ],
+    "lead": "男团魏桥、女团鲁能都以 8 比 5 夺冠，两场决赛都拖到第五盘。",
+    "body": "12 月 27 日晚，广州，2026 赛季乒超总决赛收官。男团决赛山东魏桥·向尚运动 8 比 5 赢上海地产集团，女团山东鲁能同样 8 比 5 胜上海中心。两场都拖到第五盘，冠军不靠某一个人。 今年总决赛改用 15 局 8 胜：五盘依次是双打、单打、单打、双打、单打，每盘三局全部打完，赢一局加一分，先满 8 局者胜；每人最多出场两次，不能兼两盘单打或两盘双打，前三盘必须有一名 U19 上场。 男团开局对魏桥不利。首盘周启豪/李和宸 0 "
+  },
+  {
+    "id": "p/n-n20261230b.html",
+    "type": "文章",
+    "title": "亚洲杯 32 签名单：13 人入围，位置之争刚开始",
+    "tags": [
+      "赛制规则",
+      "单打",
+      "全锦赛"
+    ],
+    "lead": "2027 年 1 月 27 日南宁开打，国乒 13 人进入初始名单，报名 1 月 6 日截止。",
+    "body": "12 月 25 日，亚乒联挂出第 36 届亚洲杯初始邀请名单，国乒共 13 人入围。男单王楚钦、林诗栋、温瑞博、周启豪、陈垣宇、梁靖崑，女单孙颖莎、王曼昱、蒯曼、王艺迪、陈幸同、陈熠、石洵瑶。赛事 2027 年 1 月 27 日至 31 日在南宁广西体育中心体育馆进行，男女单各 32 签。 王楚钦和孙颖莎靠的是卫冕冠军身份。上一届今年 2 月在海口打完，男单决赛王楚钦 4 比 2 胜张本智和，女单决赛孙颖莎 4 比 3 胜王曼昱，七局比"
+  },
+  {
+    "id": "p/n-n20261230c.html",
+    "type": "文章",
+    "title": "10 平之后那两个球，其实是可以提前写好的",
+    "tags": [
+      "技术观察",
+      "下旋",
+      "发球",
+      "关键分"
+    ],
+    "lead": "关键分输球多半不是手软，而是从来没练过「只打两分」这件事。",
+    "body": "业余比赛里，9 平、10 平之后的两个球，往往比前面十八个球加起来还难打。不是技术突然不会了，而是平时练的全是「0 比 0 的开局球」，没人专门练「一板就要定生死」的球。等到真碰上，只能临场想，想出来的一半是侥幸。 第一件该改的是练法。两个人从 9 比 9 开始，只打两分，输的下去、赢的留下，一个发球轮一个接发轮轮着来。每次上场前必须报出这两分打算怎么打，报不出来就算输。这样一周练三次，一个月能积累上百个关键分，比打十场完整比赛的经验还"
+  },
+  {
+    "id": "p/n-n20261222a.html",
+    "type": "文章",
+    "title": "浙江男团首冠、江苏女团三连冠：团体赛赢在关键分",
+    "tags": [
+      "赛果复盘",
+      "下旋",
+      "发球",
+      "关键分",
+      "团体",
+      "全锦赛"
+    ],
+    "lead": "浙江 3-0 广东拿队史首冠，江苏 3-0 甘肃三连冠，六盘里五盘的分差都在两三分。",
+    "body": "12 月 20 日，福州，2026 年全国锦标赛团体赛收工。浙江 Xuperman 男一队 3 比 0 击败广东男一队，拿到自 1960 年建队以来的第一座全锦赛男团冠军；江苏李宁女一队同样 3 比 0 横扫甘肃，完成三连冠。甘肃是队史第一次闯进决赛。 男团第一盘最反常识：19 岁的于继宁对世界冠军周启豪，12-10、11-9、13-11，三局全落在两分之内，一个关键分都没让出去。这不是压制，是每局最后那两三分的选择更坚决。 关键分是怎"
+  },
+  {
+    "id": "p/n-n20261222b.html",
+    "type": "文章",
+    "title": "WTT 2027 手册：多一次退赛权，双打进总决赛",
+    "tags": [
+      "赛制规则",
+      "发球",
+      "单打",
+      "赛制"
+    ],
+    "lead": "康复周退赛权、大满贯双打资格赛、总决赛八对淘汰，三处改动都指向同一件事。",
+    "body": "12 月 21 日，WTT 发布 2027 赛季手册。最被关注的是新增的“康复周退赛权”：每名运动员每个赛历年内可以行使一次，且不计入年度两次的参赛豁免。对一年要飞十几站的人，这一条比奖金调整更实际。 关键在于“不计入”三个字。退赛额度本来是稀缺资源，选手常带伤硬打，怕把额度用光；现在多出一次带医疗属性的退出机会，赛季规划第一次允许主动空掉一周，而不是被动报销。 双打的变化更结构性：大满贯将引入男双、女双、混双资格赛，每个项目四对组合晋"
+  },
+  {
+    "id": "p/n-n20261222c.html",
+    "type": "文章",
+    "title": "卫冕冠军首轮出局：刘炜珊 2-3 王一朵，输在两处",
+    "tags": [
+      "赛果复盘",
+      "发球",
+      "关键分",
+      "团体",
+      "单打",
+      "全锦赛",
+      "旋转"
+    ],
+    "lead": "2-11 开局，决胜局 8-11 收尾，24 小时内的第二场五局球。",
+    "body": "12 月 19 日晚，福州全锦赛女单正赛首轮，卫冕冠军、天津 729 的刘炜珊 2 比 3 输给陕西 20 岁的王一朵，五局 2-11、11-8、9-11、11-7、8-11，正赛首秀即出局。 首局 2-11 定下了整场的基调。王一朵开局就用长球顶住反手位，接发直接拧拉上手，把回合压在前三板；刘炜珊还没进入相持，一局就没了。这种“没热身完先丢一局”最伤节奏。王一朵的第一板几乎是抢着打的，节奏上不给对手进入相持的时间。 第二、四局刘炜珊赢"
+  },
+  {
+    "id": "p/n-n20261221a.html",
+    "type": "文章",
+    "title": "林高远带伤五局过关：决胜局 10:0，闵鸣输在哪",
+    "tags": [
+      "赛果复盘",
+      "发球",
+      "关键分",
+      "团体",
+      "单打",
+      "赛制"
+    ],
+    "lead": "11-9、5-11、7-11、11-9、11-1。前四局互相打崩，最后一局只让对手拿到 1 分。",
+    "body": "12 月 21 日，福州，2026 全国乒乓球锦标赛男单 1/16 决赛，广东林高远 3 比 2 战胜上海闵鸣，五局比分 11-9、5-11、7-11、11-9、11-1。前一天他刚在男团决赛里被向鹏逆转，带伤打完三盘中的第二盘，隔天就要上场打单打，赛程没给他恢复的时间。 光看总比分，这像一场拉锯；拆到每一局，其实是两条完全相反的曲线。第一局 11-9，林高远靠前三板抢先手；第二、三局合计只拿 12 分，是被对手在中局直接拉开，不是一分"
+  },
+  {
+    "id": "p/n-n20261221b.html",
+    "type": "文章",
+    "title": "薛飞 3-2 周雨：四局两分之内的球，赢在接发",
+    "tags": [
+      "赛果复盘",
+      "发球",
+      "接发球",
+      "关键分",
+      "单打",
+      "旋转"
+    ],
+    "lead": "11-9、7-11、11-13、11-7、11-8。五局里四局差两分，这种球决定胜负的从来不是力量。",
+    "body": "12 月 21 日，福州，2026 全国乒乓球锦标赛男单 1/16 决赛，湖北薛飞 3 比 2 战胜甘肃周雨；上述大比分来自本站赛果记录，本站未取得可公开复核的第三方完整局分来源，因此下文的逐局比分与局末过程仅作本站战术复盘，不作为外部已核实事实。 这种比分说明两件事：一是两人实力接近，二是每一局的胜负都压在最后三四分上。第三局 13-11 输掉，是最伤的一局——手里有过局点却没兑现，紧接着第四局还要重新组织，心理成本比丢一局更高。 从"
+  },
+  {
+    "id": "p/n-n20261221c.html",
+    "type": "文章",
+    "title": "业余怕削球，怕的其实是自己的第四板",
+    "tags": [
+      "技术",
+      "下旋",
+      "发球",
+      "接发球",
+      "单打",
+      "全锦赛",
+      "旋转"
+    ],
+    "lead": "今天全锦赛男单 1/16，20 岁的削球手李天阳 3-0 过关。削球不主流，但在业余赛场几乎人人怕。",
+    "body": "12 月 21 日，福州全锦赛男单 1/16 决赛日出现削球手晋级；本站未取得该场逐场赛果的第三方来源，因此不写具体比分与对手姓名。职业赛场削球早已不是主流，但在业余球馆里，一个会削的人足以让半个俱乐部头疼——不是因为削球多强，而是因为大多数人只准备了一板。 业余的进攻结构通常是“一板爆冲”：发球抢攻、接发挑打，第一板质量很高，第二板靠本能。削球恰恰把这个结构掐断——回来的球又低又转，你必须重新判断旋转、重新起板，多数人在第三、第四板就"
+  },
+  {
+    "id": "p/n-n20261220c.html",
+    "type": "文章",
+    "title": "浙江3-0广东首夺男团冠军：关键分全被他们拿走了",
+    "tags": [
+      "赛果复盘",
+      "发球",
+      "接发球",
+      "关键分",
+      "团体",
+      "全锦赛"
+    ],
+    "lead": "三盘看着干脆，第一盘三局都在两分之内。浙江的队史首冠，是靠10平之后那几分堆出来的。",
+    "body": "12月20日晚，福州海峡奥体中心，男团决赛浙江 Xuperman 男一队 3-0 广东男一队，拿到队史第一个全锦赛男团冠军。三盘分别是于继宁 3-0 周启豪、向鹏 3-1 林高远、夏易正 3-1 黄旭男，三盘赢的方式几乎一模一样：先被咬住，最后把关键分拿走。 第一盘是三盘里最险的：12-10、11-9、13-11。于继宁一局都没赢过三分以上，可每一局的最后两分都是他拿的。10 平这个位置上，比的不是谁正手更爆，而是谁敢先变线、谁的发球敢"
+  },
+  {
+    "id": "p/n-n20261220d.html",
+    "type": "文章",
+    "title": "卫冕冠军首轮出局：靠发球吃饭的打法最怕被研究",
+    "tags": [
+      "赛果复盘",
+      "下旋",
+      "发球",
+      "接发球",
+      "关键分",
+      "团体",
+      "单打",
+      "全锦赛",
+      "旋转"
+    ],
+    "lead": "刘炜珊五局负于 20 岁的王一朵。这不是一天的状态问题——两天里她打了两场五局，全输了。",
+    "body": "12月19日晚，女单正赛首轮，天津 729 的刘炜珊 2-3 负于陕西队 20 岁的王一朵，五局比分 11-2、8-11、11-9、7-11、11-8（王一朵在前）。上届全锦赛，她是女单冠军。 前一天的女团 1/8 决赛，她同样打满五局，决胜局被江苏的石洵瑶拿走，天津 0-3 出局。两天两场五局、两次在决胜局掉队，这已经不是手感问题，而是同一个环节被反复咬住：关键分上，她的得分手段不够用了。 刘炜珊的招牌是下蹲砍式发球。下蹲把触球点压到"
+  },
+  {
+    "id": "p/n-n20261220b.html",
+    "type": "文章",
+    "title": "全锦赛女团四强出炉：赢下团体的，往往不是头号主力",
+    "tags": [
+      "排阵观察",
+      "团体",
+      "单打",
+      "全锦赛",
+      "赛制"
+    ],
+    "lead": "江苏3-2险胜上海，蒯曼独得两分；甘肃3-0横扫山东。团体赛的胜负手，其实在第三、第四人。",
+    "body": "2026年全国乒乓球锦标赛12月16日至23日在福州进行，27支代表队、约350名运动员参加男团、女团、男单、女单四项。18日女团四强产生：江苏李宁女一队、甘肃、湖北、河南；19日半决赛对阵为江苏李宁女一队对河南、甘肃对湖北（来源：天天乒乓网，未载半决赛比分），20日决赛由江苏李宁女一队对甘肃。 四分之一决赛最胶着的一场是江苏 3-2 胜上海。陈熠先以 3-1 击败石洵瑶，蒯曼随即 3-1 拿下孙铭阳扳平；上海在第三盘再度领先，第四盘蒯"
+  },
+  {
+    "id": "p/n-n20261220.html",
+    "type": "文章",
+    "title": "团体赛为什么让一号主力打第2、4盘：一套算分的排阵思路",
+    "tags": [
+      "排阵观察",
+      "发球",
+      "接发球",
+      "团体",
+      "单打",
+      "全锦赛"
+    ],
+    "lead": "五盘三胜、五盘全是单打，一号主力只打两盘。这两盘放在哪，决定了整支队伍的上限。",
+    "body": "本届全锦赛的团体赛是五盘三胜、五盘全部单打，一号主力固定打第 2 盘和第 4 盘，队内第三、第四号则被安排在第 1 盘和第 5 盘。这个顺序不是随手排的，它决定了强点什么时候上场、弱点什么时候必须扛住。 好处很直接：一号打第 2 盘，可以在 0-1 落后时立刻止血；打第 4 盘，可以在 1-2 落后时把比赛拖进决胜盘。等于给队伍留了两次「重置」的机会，也让对手必须在前两盘就想办法抢分，心理压力反而在对方那边。 代价同样明显。第 1 盘是"
+  },
+  {
+    "id": "p/n-n20261219.html",
+    "type": "文章",
+    "title": "拉球不转，八成不是胶皮问题：力在拍面前已经漏了三次",
+    "tags": [
+      "技术观察",
+      "接发球",
+      "器材",
+      "旋转"
+    ],
+    "lead": "很多人换了一圈胶皮还是拉不转。真正的问题往往发生在触球之前——力在腰、肘、腕三个位置依次漏掉。",
+    "body": "先说结论：业余选手拉球不转，最常见的三个断点依次是腰不转、肘先动、手腕僵。胶皮的影响排在这三个之后——换胶皮能改手感，改不了发力顺序，所以很多人换了三块胶皮，球还是不转。 第一个断点是腰。很多人以为自己在转腰，其实只是上半身前后晃了一下。判断方法很简单：让人从侧面拍你拉球的视频，看肩膀连线有没有真正的水平转动。如果肩膀始终正对球台，你用的只有手臂那一点力，球自然不转，而且是那种「看着用力、过去很软」的球。 第二个断点是肘。正确的顺序是蹬"
+  },
+  {
+    "id": "p/n-n20261218.html",
+    "type": "文章",
+    "title": "业余该不该练长胶：先想清楚你要赢的是谁",
+    "tags": [
+      "器材思辨",
+      "接发球",
+      "器材",
+      "旋转",
+      "赛制"
+    ],
+    "lead": "长胶能让一个动作粗糙的人在三个月内赢下原本打不过的球友，也能让他三年后还是一身毛病。这是个选择题，不是技术题。",
+    "body": "长胶的机制不复杂：颗粒细长而软，受力时会倒伏。来球的旋转在触板瞬间被颗粒卸掉大半，回球变成不转、下沉或者反旋转。对手按常规判断去拉，很容易拉飞或下网。也就是说，长胶赢的是「信息差」，不是「技术差」。 这就带来第一个现实问题：信息差会被抹平。同一个球友被你削了三次之后，会开始放慢节奏、多搓少拉、专门压你的正手。这时候长胶的收益迅速递减，而你的基本功仍然是原来那个水平——你赢的是对方的陌生，不是自己的进步。 第二个问题是训练环境。练长胶必须"
+  },
+  {
+    "id": "p/e-1.html",
+    "type": "赛事",
+    "title": "乒超联赛 · 男团决赛（魏桥 vs 上海）",
+    "tags": [
+      "乒超",
+      "男团",
+      "魏桥",
+      "2026 乒超联赛总决赛",
+      "国内",
+      "男团决赛",
+      "团体"
+    ],
+    "lead": "15 局 8 胜制，五盘都要打满三局并入总局分；魏桥从 0 比 4 落后一路追到 8 比 5。",
+    "body": "首盘与第三盘的单局比分未公布，就不补数字。关键在第四盘双打直落三局（11-9、11-6、11-8），把局分从 4 比 5 翻成 7 比 5；第五盘周启豪 11-9 拿下第八局收尾。"
+  },
+  {
+    "id": "p/e-2.html",
+    "type": "赛事",
+    "title": "乒超联赛 · 女团决赛（鲁能 vs 上海中心）",
+    "tags": [
+      "乒超",
+      "女团",
+      "鲁能",
+      "2026 乒超联赛总决赛",
+      "国内",
+      "女团决赛",
+      "团体"
+    ],
+    "lead": "鲁能一度 5 比 1 领先，被上海中心追到 5 比 7，第五盘才用一局锁住冠军。",
+    "body": "首盘、第三盘与第四盘的单局比分未公布，只写已公开的部分：陈熠 2 比 1 胜陈幸同那盘里，陈幸同一局 4 比 9 落后仍以 14 比 12 拿下；最后王晓彤 11 比 6 拿下第八局。"
+  },
+  {
+    "id": "p/e-3.html",
+    "type": "赛事",
+    "title": "全国锦标赛 · 男单 1/16 决赛",
+    "tags": [
+      "全锦赛",
+      "男单",
+      "林高远",
+      "全锦赛 · 福州站 2026",
+      "国内",
+      "男单 1/16 决赛",
+      "发球",
+      "关键分",
+      "单打"
+    ],
+    "lead": "带伤上阵，先丢两局，第四局 9 平后连拿两分，决胜局 10:0 起手。",
+    "body": "前四局两次被对手在中局拉开，靠发球长短变化把回合压短；决胜局 10:0 后让出一分，11-1 结束。"
+  },
+  {
+    "id": "p/e-4.html",
+    "type": "赛事",
+    "title": "全国锦标赛 · 男单 1/16 决赛（薛飞）",
+    "tags": [
+      "全锦赛",
+      "男单",
+      "薛飞",
+      "全锦赛 · 福州站 2026",
+      "国内",
+      "男单 1/16 决赛",
+      "单打"
+    ],
+    "lead": "五局里四局分差两分以内，第三局 13-11 丢掉后立刻反弹。",
+    "body": "直板横打对横板两面反胶，胜负压在局末两三分；第四局把球控在台内先起板，才把比分拉开。"
+  },
+  {
+    "id": "p/e-5.html",
+    "type": "赛事",
+    "title": "全国锦标赛 · 男团决赛",
+    "tags": [
+      "全锦赛",
+      "男团",
+      "浙江",
+      "全锦赛 · 福州站 2026",
+      "国内",
+      "男团决赛",
+      "团体"
+    ],
+    "lead": "第一盘三局全部落在两分之内，谁先顶住 10 平，谁就定下了整场的语气。",
+    "body": "本节只引用公开赛果，不转述未经归档的赛后原话。。这句话也解释了这届男团的成色——主力被集体抽走之后，比的不再是谁有一号位，而是谁的三个人都能交付。"
+  },
+  {
+    "id": "p/e-6.html",
+    "type": "赛事",
+    "title": "全国锦标赛 · 女团决赛",
+    "tags": [
+      "全锦赛",
+      "女团",
+      "江苏",
+      "全锦赛 · 福州站 2026",
+      "国内",
+      "女团决赛",
+      "关键分",
+      "团体"
+    ],
+    "lead": "三盘九局一局没丢，江苏不是靠谁爆分赢的，是三盘都没让对手摸到决胜局。",
+    "body": "半决赛对阵为苏队对河南、甘队对湖北（半决赛比分未取得可公开复核的外部来源），所以决赛的一边倒更值得看：甘肃三盘的单局得分几乎都停在 8 分上下，差距不在相持回合，而在前三板谁先启动。"
+  },
+  {
+    "id": "p/e-7.html",
+    "type": "赛事",
+    "title": "全国锦标赛 · 女单首轮",
+    "tags": [
+      "全锦赛",
+      "女单",
+      "爆冷",
+      "全锦赛 · 福州站 2026",
+      "国内",
+      "女单正赛首轮",
+      "关键分",
+      "团体",
+      "单打"
+    ],
+    "lead": "卫冕冠军碰上国际赛场没有排名的 20 岁小将，五局里被两次拉开分差。",
+    "body": "王一朵首局 11-2 直接压住节奏，被追平两次也没乱，决胜局 8 平后连拿 3 分。本站赛果记录显示刘炜珊前一天在女团 1/8 决赛打满五局、天津 0-3 出局；该场逐局比分未取得第三方公开来源——两天两场五局全负，问题不在体能。"
+  },
+  {
+    "id": "p/e-8.html",
+    "type": "赛事",
+    "title": "全国锦标赛 · 男团半决赛",
+    "tags": [
+      "全锦赛",
+      "男团",
+      "半决赛",
+      "全锦赛 · 福州站 2026",
+      "国内",
+      "男团半决赛",
+      "团体"
+    ],
+    "lead": "北京碰浙江，两边都没有绝对一号位，拼的是阵容厚度，最后是浙江把比分咬住了。",
+    "body": "这场没有留下完整的分盘记录，但结果很关键：19 日定下的决赛对阵是浙江对广东，北京被挡在门外。缺了主力的团体赛，比的是谁能把第三、第四盘守住，而这恰恰是最缺经验的位置。"
+  },
+  {
+    "id": "p/e-9.html",
+    "type": "赛事",
+    "title": "全国锦标赛 · 女团半决赛",
+    "tags": [
+      "全锦赛",
+      "女团",
+      "半决赛",
+      "全锦赛 · 福州站 2026",
+      "国内",
+      "女团半决赛",
+      "团体"
+    ],
+    "lead": "两场半决赛对阵为苏队对河南、甘队对湖北（比分未取得第三方来源核验）",
+    "body": "湖北前一天刚靠范姝涵两盘全胜淘汰广东，一天之后不敌甘肃（比分未核验）。团体赛的稳定性比单点爆发更值钱：能连着两天把三盘都打完整，才是强队的标志。"
+  },
+  {
+    "id": "p/e-10.html",
+    "type": "赛事",
+    "title": "全国锦标赛 · 女团八进四（苏沪）",
+    "tags": [
+      "全锦赛",
+      "女团",
+      "江苏",
+      "上海",
+      "全锦赛 · 福州站 2026",
+      "国内",
+      "女团 1/4 决赛",
+      "团体",
+      "单打"
+    ],
+    "lead": "五盘拉满，两队一号单打各打两场，第四盘蒯曼零封陈熠是整个系列赛的转折。",
+    "body": "苏队赢在蒯曼的两分，但真正决定晋级的是第五盘——一个平时排在队内第三、第四位的人。头号主力拿两分是本分，剩下的那几分才是两队之间的真实差距。"
+  },
+  {
+    "id": "p/e-11.html",
+    "type": "赛事",
+    "title": "全国锦标赛 · 女团八进四（甘鲁）",
+    "tags": [
+      "全锦赛",
+      "女团",
+      "甘肃",
+      "山东",
+      "全锦赛 · 福州站 2026",
+      "国内",
+      "女团 1/4 决赛",
+      "团体"
+    ],
+    "lead": "3-0 的比分最容易骗人，后两盘都打满五局，山东是在势均力敌的球里各差了两三分。",
+    "body": "山东不是被打崩的，是在两场五五开的球里各丢掉最后两三分。这类失利最值得业余选手对照：团体赛输掉的往往不是第一分，而是 9 平之后那几分。"
+  },
+  {
+    "id": "p/e-12.html",
+    "type": "赛事",
+    "title": "全国锦标赛 · 女团八进四（鄂粤）",
+    "tags": [
+      "全锦赛",
+      "女团",
+      "湖北",
+      "广东",
+      "全锦赛 · 福州站 2026",
+      "国内",
+      "女团 1/4 决赛",
+      "团体",
+      "单打"
+    ],
+    "lead": "范姝涵一个人拿两分，第四盘和纵歌曼打到 11-9，湖北的晋级几乎是靠第二人撑住的。",
+    "body": "两盘全胜的人不是一号单打，而是队里最能连着打硬仗的那个。排阵时把这样的人放在第四盘，等于给自己留了一张保险。"
+  },
+  {
+    "id": "p/e-13.html",
+    "type": "赛事",
+    "title": "全国锦标赛 · 女团十六进八（津苏）",
+    "tags": [
+      "全锦赛",
+      "女团",
+      "天津",
+      "江苏",
+      "全锦赛 · 福州站 2026",
+      "国内",
+      "女团 1/8 决赛",
+      "接发球",
+      "关键分",
+      "团体",
+      "单打"
+    ],
+    "lead": "刘炜珊打满五局，天津 0-3 出局（逐局比分待第三方来源核验）——这是她两天后单打首轮出局的伏笔。",
+    "body": "一场团体赛里打满五局输掉决胜局，第二天再打单打，身体和判断都会被拖住。职业赛程的残酷就在这里：没有人会因为前一天打了五局而给你让一分。"
+  },
+  {
+    "id": "p/e-14.html",
+    "type": "赛事",
+    "title": "全国锦标赛 · 男女单打淘汰赛",
+    "tags": [
+      "全锦赛",
+      "单打",
+      "全锦赛 · 福州站 2026",
+      "国内",
+      "单打淘汰赛",
+      "团体"
+    ],
+    "lead": "团体项目全部结束后，单打进入密集轮次；主力缺席的情况下，签表里每个人都有机会。",
+    "body": "到这一轮为止，本站只记录已经发生并能在公开渠道核对到的比分；单打后续轮次的对阵与结果会在产生后补进来，不预填、不推测。"
+  },
+  {
+    "id": "p/e-15.html",
+    "type": "赛事",
+    "title": "WTT 系列赛 · 2027 赛季首站",
+    "tags": [
+      "WTT",
+      "赛历",
+      "WTT 2027 赛季",
+      "赛季前瞻",
+      "赛制"
+    ],
+    "lead": "新赛季的赛历与积分规则每年都会调整，等官方公布后再补具体站次，不做提前猜测。",
+    "body": "留这一条是为了提醒自己：赛事速递只写能核实的东西。没有官方赛历，就写「待公布」，而不是先编一个多哈或者卢布尔雅那。"
+  },
+  {
+    "id": "p/l-l1.html",
+    "type": "技术",
+    "title": "正手攻球",
+    "tags": [
+      "基础",
+      "1200 以下、动作还没定型的起步段",
+      "横板、直板都适用，直板注意拇指压拍别翘腕",
+      "会基本握拍，能连续挡 20 板不失误"
+    ],
+    "lead": "入门第一板 · 建议先练 2 周",
+    "body": "站位：两脚略宽于肩，左脚稍前，重心压在前脚掌，膝盖微屈，腰略含。 引拍：以肘为轴，前臂向右后方收，拍面前倾约 70–80°，不要甩大臂。 迎球：在球的上升后期击球，击球点在身体右前方约一臂距离。 触球：以撞击为主，腰带前臂快速内收，触球瞬间加速。 还原：击完立刻回中，拍子停在左前方，重心回到两脚之间。 抬肘、甩大臂、击球点太靠后（贴着身体打）、拍面立着平推。 对墙连续 200 板不断 → 多球定点 3 组 × 50 个，要求落点集中在对"
+  },
+  {
+    "id": "p/l-l2.html",
+    "type": "技术",
+    "title": "正手拉下旋",
+    "tags": [
+      "核心",
+      "1200–1600、正手能攻但拉不转",
+      "横板双面反胶为主；直板可参考站位与触球点",
+      "正手攻球连续 30 板不失误",
+      "下旋"
+    ],
+    "lead": "从「能拉上台」到「能拉住」",
+    "body": "判断旋转：看对方触球瞬间的摩擦方向；下旋球落台后前冲弱、下沉明显。 引拍放低：拍面低于球，前臂下沉到台面以下，重心压到右脚。 蹬转发力：右脚蹬地 → 转腰 → 带手，向上摩擦，弧线走「月牙」。 触球比例：撞击三分、摩擦七分，触球中下部偏侧，收前臂加速。 随挥还原：拍挥到左眉附近即停，马上回中，别停在原地看球。 拍面太开直接下网、只用手臂不转腰、击球点太晚太低、一上来就发死力。 多球定点拉下旋 5 组 × 20 个：前 3 组只求上台，后"
+  },
+  {
+    "id": "p/l-l3.html",
+    "type": "技术",
+    "title": "反手推挡与快撕",
+    "tags": [
+      "核心",
+      "1400 上下、反手只能挡不能主动发力",
+      "直板推挡是原味打法；横板改快撕要微调握拍",
+      "近台连续挡 20 板，落点能控在两条线上"
+    ],
+    "lead": "近台防守转进攻的开关",
+    "body": "站位贴台，身体正对来球，拍置于胸前，肘部自然下垂。 引拍要小：前臂内收，拍头略朝左，拍面前倾。 击球上升期，以肘为支点前臂外展，触球中上部。 升级快撕：拍面更前倾，摩擦为主，手腕外展加速，弧线压低过网。 击完不退台，拍保持在身前，准备连续第二板。 抬肘、手臂后拉过大导致来不及、拍面后仰把球顶出界。 反手近台连续挡 100 板不断；再练「一挡一撕」交替 3 组 × 30 个。"
+  },
+  {
+    "id": "p/l-l4.html",
+    "type": "技术",
+    "title": "下旋发球",
+    "tags": [
+      "发球",
+      "1200 以上、发球还停在平击",
+      "横直都适用，直板手腕更活、旋转更容易做出来",
+      "十个发球里八个能落在台内且不出台",
+      "下旋"
+    ],
+    "lead": "把对手按在台内，第三板才有机会",
+    "body": "抛球 16cm 以上，重心下沉，拍置于球的右后方。 拍面后仰约 30°，触球底部，前臂带手腕向下切。 第一落点靠近己方端线，使球过网后落在对方网前。 用同样的动作发不转：触球时改为撞击底部，保持动作一致。 发完立刻还原站位，准备第三板抢攻。 抛球不稳、只用手腕不用前臂、弧线过高被直接抢攻。 每天 100 个短下旋：过网高度控制在 15cm 内，落点在对方半区前 30cm。"
+  },
+  {
+    "id": "p/l-l5.html",
+    "type": "技术",
+    "title": "接发球判断与步法",
+    "tags": [
+      "实战",
+      "1400 以上、常吃发球或接发冒高",
+      "两种握法通用，站位略有差别",
+      "会搓、会挡，能用并步移动两步以上",
+      "发球",
+      "接发球",
+      "步法"
+    ],
+    "lead": "业余选手涨分最快的一环",
+    "body": "盯抛球与拍面：拍面后仰多为下旋，前倾多为上旋或不转。 短下旋：上手摆短，或直接劈长到对方底线两角。 不转 / 上旋：推、拨、拧、挑，别犹豫着搓过去。 判断出台就抢攻，宁可失误也别把机会球交回去。 接完立刻回到准备姿势，重心略偏反手位，准备第四板。 站位太正、反应慢半拍、所有球都用搓，把主动权全送出去。 找球友只发球，20 分钟纯接发；每 10 个球记录一次判断错误的类型。"
+  },
+  {
+    "id": "p/l-l6.html",
+    "type": "技术",
+    "title": "搓球与劈长",
+    "tags": [
+      "控制",
+      "1200–1600、搓球只是被动过渡",
+      "通用；直板搓球手腕幅度更小、更容易劈长",
+      "能稳定搓 10 板不冒高",
+      "下旋",
+      "旋转"
+    ],
+    "lead": "不是过渡球，是主动权的开关",
+    "body": "拍面略后仰，触球中下部偏底部；搓球不是「推」，是「切」。 发力方向以前下方为主、略带侧向，前臂送出去，手腕不甩。 搓球要短：第一落点靠近己方端线，过网高度压到 10cm 以内，球过网就往下掉。 劈长要快：拍面立一点，触球瞬间加速切向前下方，落点压到对方底线两大角。 搓完立刻还原：很多人搓完站在台内不动，下一板直接被顶住。 拍面太立变成推球（球不转、易被直接拉）、只用手腕切导致旋转不稳定、搓得太长太高把主动权送出去。 对搓 100 板不断"
+  },
+  {
+    "id": "p/l-l7.html",
+    "type": "技术",
+    "title": "发球抢攻的固定套路",
+    "tags": [
+      "实战",
+      "1600 以上、发球有威胁但第三板跟不上",
+      "横板两面攻为主；直板走侧身抢攻是另一套思路",
+      "发球能控制落点，正手能拉下旋",
+      "发球",
+      "旋转"
+    ],
+    "lead": "把前三板练成一套，而不是三个动作",
+    "body": "先定一套：反手位发短下旋到对方正手近网，配合一板长球偷袭反手底线，比例 8:2。 发球动作要一致：同一引拍、同一抛球高度，靠触球瞬间的摩擦方向变化制造不同旋转。 发完立刻侧身：右脚蹬地、左脚撤到反手位后侧，准备用正手上手。 第三板不追求一板打死：先冲对方反手大角或追身，把他顶住，第四板才是关键。 每局只打这一套，直到对手开始适应，再换第二套。 每球发不同的球（自己都记不住旋转）、发完站着看、第三板发死力导致失误率过高。 单套发球 50 "
+  },
+  {
+    "id": "p/l-l8.html",
+    "type": "技术",
+    "title": "并步与交叉步",
+    "tags": [
+      "步法",
+      "全分段通用，脚不到位是共通毛病",
+      "两种握法通用",
+      "能连续对拉 10 板而站位不乱"
+    ],
+    "lead": "手上功夫再好，脚不到位也白搭",
+    "body": "准备姿势：两脚略宽于肩、重心在前脚掌，脚跟虚提，随时能蹬。 并步：移动方向的脚先迈半步，另一只脚快速跟上，身体重心保持水平不上下起伏。 交叉步：距离超过一臂时用，后脚从身前交叉迈出，落地同时完成引拍，不要先到位再引拍。 每次移动结束都要「刹住」：脚落地即稳定，身体不晃，才能立刻发力。 练步法时手里别拿拍，先空手把路线走顺，再带拍。 站着不动等球、迈步时重心上下起伏、先伸手后动脚、到位后身体还在飘就出手。 两点并步（反手位↔正手位）30 "
+  },
+  {
+    "id": "p/g-s1.html#gear-blade-u2",
+    "type": "器材",
+    "title": "银河 U2",
+    "tags": [
+      "底板",
+      "入门首选",
+      "s1",
+      "分段",
+      "旋转",
+      "1200 以下"
+    ],
+    "lead": "五夹纯木 · 偏软 · 约 80g",
+    "body": "约 120–170 元 国产入门板里最稳的一块。板身软、形变大，球在板上停留时间长，你能清楚感觉到自己有没有摩擦住球。它的力量上限不高，但对 1200 以下的人来说，容错比力量重要一百倍。 配 39 度狂飚或 729-08 都能打。别配太硬的胶，软板硬胶会变成「打不透 + 控不住」的双重折磨。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s1.html#gear-blade-j7",
+    "type": "器材",
+    "title": "红双喜 劲极7",
+    "tags": [
+      "底板",
+      "进阶性价比",
+      "s1",
+      "s2",
+      "器材",
+      "旋转",
+      "1200 以下",
+      "1200–1600"
+    ],
+    "lead": "七夹纯木 · 中等硬度 · 约 85g",
+    "body": "约 150–220 元 比 U2 硬一档，出球更快，适合喜欢快攻、站位偏近台的人。七夹的结构让它在被动防守时也不容易被顶穿，是从入门往进阶过渡时最省钱的一步。 如果你打法是「先上手、再相持」，劲极7 比同价位的五夹更合适；如果你靠旋转吃饭，还是选软一点的板。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s2.html#gear-blade-cl",
+    "type": "器材",
+    "title": "斯帝卡 CL",
+    "tags": [
+      "底板",
+      "七夹标杆",
+      "s2",
+      "s3",
+      "1200–1600",
+      "1600–2000"
+    ],
+    "lead": "七夹纯木 · 硬挺 · 85–95g",
+    "body": "约 400–520 元（二手 200–300） 几十年没被淘汰的七夹经典。支撑扎实、正手拉冲的底劲足，近台快攻和相持都不吃亏。它的缺点是重、且手感偏「木」，需要你有完整的发力链条才打得动。 买之前一定确认重量：同样一块 CL，82g 和 95g 是两个东西。手腕力量一般的人别碰 92g 以上的。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s3.html#gear-blade-viscaria",
+    "type": "器材",
+    "title": "蝴蝶 Viscaria（维斯）",
+    "tags": [
+      "底板",
+      "芳碳入门",
+      "s3",
+      "s4",
+      "器材",
+      "分段",
+      "1600–2000",
+      "2000 以上"
+    ],
+    "lead": "五木二芳碳 · 外置 · 约 88g",
+    "body": "约 800–1100 元（二手 500–700） 专业队最常见的底板之一，出球快、蓄能好，中远台对拉不虚。但它是块「诚实」的板：动作不完整、击球点不准，它会把问题放大给你看。 1600 以下不建议直接上。用维斯打不出稳定的人，换回纯木板往往立刻涨分——不是板不好，是还没到用它的阶段。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s2.html#gear-blade-ye",
+    "type": "器材",
+    "title": "亚萨卡 YE",
+    "tags": [
+      "底板",
+      "直板横打",
+      "s2",
+      "s3",
+      "1200–1600",
+      "1600–2000"
+    ],
+    "lead": "五夹纯木 · 软 · 约 80g",
+    "body": "约 300–420 元 直板横打玩家的经典选择：板身薄、重心靠手柄，横打时手腕翻转灵活。软板带来的持球感，对练反手拧拉和快撕特别友好。 它的短板是退台后力量不足。如果你习惯中远台对拉，这块板会让你很憋屈。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s3.html#gear-blade-long5",
+    "type": "器材",
+    "title": "红双喜 狂飚龙5",
+    "tags": [
+      "底板",
+      "内置芳碳",
+      "s3",
+      "s4",
+      "旋转",
+      "1600–2000",
+      "2000 以上"
+    ],
+    "lead": "内置芳碳 · 偏硬 · 约 90g",
+    "body": "约 550–750 元 内置纤维的意思是纤维层靠近大芯，小力量时手感接近纯木，发大力时才「弹出」纤维的支撑。适合正手为主、喜欢先摩擦再发力的打法。 内置板对发力要求高。如果你习惯借力打球，会觉得它「闷」；反之如果你主动发力多，会觉得它很扎实。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s2.html#gear-rubber-h3",
+    "type": "器材",
+    "title": "红双喜 狂飚3",
+    "tags": [
+      "胶皮",
+      "正手标配",
+      "s2",
+      "s3",
+      "s4",
+      "分段",
+      "旋转",
+      "1200–1600",
+      "1600–2000",
+      "2000 以上"
+    ],
+    "lead": "粘性反胶 · 39/40/41 度 · 2.15mm",
+    "body": "约 100–150 元（省狂 200+） 中国式正手的标准答案。粘性表面能「挂住」球，薄摩擦也能制造强旋转，配合主动发力能拉出又转又冲的弧圈。代价是它对发力要求高，动作不完整就容易下网或发死。 度数选择比型号更重要：1200 以下选 39 度，1600 左右 40 度，41 度留给发力充分的人。别一上来就买 41 度。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s1.html#gear-rubber-tg3",
+    "type": "器材",
+    "title": "红双喜 天极3",
+    "tags": [
+      "胶皮",
+      "更容易打透",
+      "s1",
+      "s2",
+      "s3",
+      "器材",
+      "旋转",
+      "1200 以下",
+      "1200–1600",
+      "1600–2000"
+    ],
+    "lead": "粘性反胶 · 中等硬度",
+    "body": "约 100–140 元 同厂同系的另一个方向：比狂飚3 更容易打透，弧线更高、上台率更稳，旋转略逊但容错更好。适合正手还在「求稳」阶段的人，或者力量偏小的球友。 如果你打狂飚3 老是下网，先别急着加度数，换天极3 试试——很多时候问题在打不透，不在不够硬。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s1.html#gear-rubber-focus3",
+    "type": "器材",
+    "title": "729 焦点3",
+    "tags": [
+      "胶皮",
+      "反手入门",
+      "s1",
+      "s2",
+      "旋转",
+      "1200 以下",
+      "1200–1600"
+    ],
+    "lead": "涩性反胶 · 软 · 轻",
+    "body": "约 40–60 元 几十块钱的反手胶，轻、软、好控，挡球不冒高、快撕容易出速度。它的旋转上限不高，但对正在建立反手动作的人来说，容错就是最大的优点。 别小看便宜胶。反手胶是消耗品，一年换两三块很正常，用 500 块的胶练动作是浪费。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s2.html#gear-rubber-h880",
+    "type": "器材",
+    "title": "红双喜 狂飚8-80",
+    "tags": [
+      "胶皮",
+      "反手粘性",
+      "s2",
+      "s3",
+      "下旋",
+      "旋转",
+      "1200–1600",
+      "1600–2000"
+    ],
+    "lead": "粘性反胶 · 软弹 · 2.1mm",
+    "body": "约 110–150 元 为反手设计的粘性胶：海绵软、弹性比传统狂飚好，既能摩擦起下旋，也能借力挡。适合反手想主动上手、又不想用涩性胶的人。 配在内置或纯木板上效果好；配外置芳碳板会偏「飘」，控球难度上升。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s3.html#gear-rubber-t05",
+    "type": "器材",
+    "title": "蝴蝶 Tenergy 05",
+    "tags": [
+      "胶皮",
+      "高阶涩性",
+      "s3",
+      "s4",
+      "1600–2000",
+      "2000 以上"
+    ],
+    "lead": "涩性反胶 · 高弹 · 蛋糕海绵",
+    "body": "约 500–650 元 涩性胶的天花板之一：速度快、二跳顶，反手拧拉和快撕的上限极高。代价是容错低、对击球点要求苛刻，且寿命短（几个月就明显衰减）。 它的「贵」不只是买的时候贵，是每三个月还要再贵一次。业余选手用它，多半是用一半性能养一半心理。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s2.html#gear-rubber-pips",
+    "type": "器材",
+    "title": "长胶（如 388D-1 / Curl P1）",
+    "tags": [
+      "胶皮",
+      "防守·怪球",
+      "s2",
+      "s3",
+      "接发球",
+      "旋转",
+      "1200–1600",
+      "1600–2000"
+    ],
+    "lead": "长颗粒 · 需 ITTF 认证型号",
+    "body": "约 60–200 元 长胶靠颗粒倒伏卸掉来球旋转，回球常变成不转或反旋转，对手按常规判断就会失误。它是业余赛场最有效的「非技术性得分手段」之一。 两个提醒：一是比赛用胶必须是 ITTF 认证型号，赛前会被查；二是打长胶赢球容易招人烦，先想清楚你要的是成绩还是球友。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s1.html#gear-shoes-decathlon",
+    "type": "器材",
+    "title": "迪卡侬 入门乒乓球鞋",
+    "tags": [
+      "球鞋",
+      "最低门槛",
+      "s1",
+      "器材",
+      "1200 以下"
+    ],
+    "lead": "生胶底 · 低帮 · 轻量",
+    "body": "约 100–200 元 能穿、能打、不贵。鞋底是室内生胶，抓地够用；缺点是鞋身支撑偏软，急停变向时脚踝的保护有限。 预算真的紧张时，它比穿跑鞋打球安全得多。跑鞋的前后滚动设计会让你在侧向移动时更容易崴脚。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s1.html#gear-shoes-dhs",
+    "type": "器材",
+    "title": "红双喜 专业款",
+    "tags": [
+      "球鞋",
+      "国产稳定",
+      "s1",
+      "s2",
+      "s3",
+      "器材",
+      "1200 以下",
+      "1200–1600",
+      "1600–2000"
+    ],
+    "lead": "生胶底 · 中底缓震 · 加宽鞋楦",
+    "body": "约 200–320 元 国产里最稳的选择：鞋楦偏宽，适合脚背高、脚宽的亚洲脚型；中底有一定的缓震，连续多球训练时膝盖压力小一些。 买大半码。乒乓球鞋普遍偏窄，脚趾顶住鞋头会在急停时顶伤。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s2.html#gear-shoes-butterfly",
+    "type": "器材",
+    "title": "蝴蝶 Lezoline 系列",
+    "tags": [
+      "球鞋",
+      "抓地优先",
+      "s2",
+      "s3",
+      "s4",
+      "1200–1600",
+      "1600–2000",
+      "2000 以上"
+    ],
+    "lead": "生胶底 · 低重心 · 包裹紧",
+    "body": "约 400–650 元 抓地和贴地感是它的强项：重心低、启动快，侧向支撑扎实，适合步伐频繁、喜欢快速变向的打法。 鞋型偏窄，宽脚慎选。另外它的缓震一般，体重大或膝盖有旧伤的人，长时间训练会不太舒服。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s2.html#gear-shoes-asics",
+    "type": "器材",
+    "title": "亚瑟士 Gel-Blade 系列",
+    "tags": [
+      "球鞋",
+      "缓震最好",
+      "s2",
+      "s3",
+      "s4",
+      "器材",
+      "1200–1600",
+      "1600–2000",
+      "2000 以上"
+    ],
+    "lead": "生胶底 · 中底缓震 · 略高重心",
+    "body": "约 450–700 元 同价位里缓震最好的一档，落地冲击被吸收得比较干净。体重偏大、膝盖或跟腱有旧伤的人，穿它的收益远大于换一块贵底板。 重心略高，启动不如蝴蝶快。如果你追求极限贴地感，它不是首选；如果你要打得久，它更划算。 公开参数与作者自用经验（非积分背书）"
+  },
+  {
+    "id": "p/g-s3.html#gear-shoes-mizuno",
+    "type": "器材",
+    "title": "美津浓 Wave Drive",
+    "tags": [
+      "球鞋",
+      "轻量贴地",
+      "s3",
+      "s4",
+      "1600–2000",
+      "2000 以上"
+    ],
+    "lead": "生胶底 · 极轻 · 低帮",
+    "body": "约 400–600 元 轻是它最大的优点，一双鞋不到 300g，长时间步伐训练脚不容易累。贴地感强，蹬转的反馈直接。 轻的代价是缓震和支撑。体重超过 75kg 的人，谨慎考虑。 公开参数与作者自用经验（非积分背书）"
+  }
+];
 
 /* ===== 状态 ===== */
 const FAV_KEY='ponglab_favs_v1', POST_KEY='ponglab_posts_v1';
@@ -2246,6 +3614,192 @@ const gearCatDesc = {
   '球鞋':'最容易被忽视、却最影响伤病的一项。看鞋底的室内生胶、看侧向支撑，别看配色。'
 };
 
+/* ===== L2-2 主题标签（与 tools/topics.py 同口径） ===== */
+const TOPIC_KEYWORDS = {
+  '下旋':['下旋','搓球','劈长','摆短','拉下旋'],
+  '发球':['发球','下旋发球','发球抢攻'],
+  '接发球':['接发球','判断'],
+  '步法':['步法','并步','交叉步'],
+  '关键分':['关键分','决胜局'],
+  '团体':['团体','男团','女团'],
+  '单打':['男单','女单'],
+  '旋转':['旋转','上旋','侧旋','转/秒'],
+  '器材':['器材','底板','胶皮','球鞋','拍'],
+  '分段':['1200','1600','2000','分段']
+};
+function tagsFor(kind, it){
+  const out = [];
+  const add = t => { if(t && !out.includes(t)) out.push(t); };
+  if(kind === 'news'){ add(it.tag); }
+  if(kind === 'events'){ (it.tags || []).forEach(add); }
+  if(kind === 'lessons'){ add(it.tag); if(it.fit) add(it.fit.seg); }
+  if(kind === 'gear'){ (it.fits || []).forEach(add); add(it.cat); }
+  const text = [it.title, it.lead, it.sub, it.look, it.note, it.name, it.spec, it.why,
+                (it.body || []).join(' ')].filter(Boolean).join(' ');
+  Object.keys(TOPIC_KEYWORDS).forEach(topic => {
+    if(TOPIC_KEYWORDS[topic].some(k => text.includes(k))) add(topic);
+  });
+  return out;
+}
+function staticHref(item){
+  if(item.type === '赛事') return '' + item.id;
+  return '' + item.id;
+}
+
+/* ===== L2-1 全站搜索 ===== */
+const SR_TYPES = ['全部','文章','赛事','技术','器材'];
+let srType = '全部', srQuery = '';
+function srHighlight(text, q){
+  const raw = esc(text || '');
+  if(!q) return raw;
+  const terms = q.trim().split(/\s+/).filter(Boolean).slice(0,6).map(t => t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  if(!terms.length) return raw;
+  return raw.replace(new RegExp('(' + terms.join('|') + ')','gi'), '<mark>$1</mark>');
+}
+function renderSearch(){
+  const box = $('#srGroups');
+  if(box){
+    box.innerHTML = SR_TYPES.map(t =>
+      `<button class="sr-group ${t === srType ? 'on' : ''}" data-srtype="${t}">${t} · ${t === '全部' ? SEARCH_INDEX.length : SEARCH_INDEX.filter(x => x.type === t).length}</button>`
+    ).join('');
+  }
+  const q = srQuery.trim().toLowerCase();
+  const terms = q.split(/\s+/).filter(Boolean);
+  const hits = SEARCH_INDEX.filter(x => {
+    if(srType !== '全部' && x.type !== srType) return false;
+    if(!terms.length) return true;
+    const hay = [x.title, x.lead, x.body, (x.tags || []).join(' ')].join(' ').toLowerCase();
+    return terms.every(t => hay.includes(t));
+  });
+  const out = $('#srResults');
+  if(!out) return;
+  $('#srCount').textContent = `${SEARCH_INDEX.length} 条索引 · 命中 ${hits.length} 条 · 0 后端请求`;
+  if(!hits.length){
+    out.innerHTML = '<div class="box"><b>没有命中</b><p>换个关键词试试，例如「下旋」「发球」「步法」「1200–1600」。</p></div>';
+    return;
+  }
+  out.innerHTML = hits.slice(0,60).map(x =>
+    `<a class="sr-item" href="${esc(staticHref(x))}">
+      <div class="sr-top"><b>${esc(x.type)}</b><span>${esc((x.tags || []).slice(0,3).join(' / '))}</span></div>
+      <h3>${srHighlight(x.title, srQuery)}</h3>
+      <p>${srHighlight(x.lead, srQuery)}</p>
+      ${x.body ? `<p style="margin-top:4px;color:#8897ac;font-size:12px">${srHighlight(x.body.slice(0,90), srQuery)}</p>` : ''}
+    </a>`).join('') + (hits.length > 60 ? `<p class="hint">另有 ${hits.length - 60} 条，请输入更精确的关键词。</p>` : '');
+}
+
+/* ===== L3-1 比分可视化：只用 events.json 的 results，0 推算 ===== */
+function scoreBars(raw){
+  const s = String(raw || '').trim();
+  if(!s || !/^\d+-\d+(?:、\d+-\d+)*$/.test(s)) return [];
+  return s.split('、').map(part => {
+    const [a,b] = part.split('-').map(Number);
+    return {a, b, text: part};
+  });
+}
+function renderScores(){
+  const box = $('#scoreList');
+  if(!box) return;
+  let total = 0, withSets = 0;
+  box.innerHTML = EVENTS.map((e, i) => {
+    const results = e.results || [];
+    total += results.length;
+    const rows = results.map(r => {
+      const games = scoreBars(r.set);
+      if(games.length) withSets++;
+      const meta = `${esc(e.round || '')} · ${esc(e.place || '')} · ${esc(e.date || '')}`;
+      const bars = games.length
+        ? games.map(g => `<span class="sc-pill ${g.a > g.b ? 'a' : 'b'}" title="${esc(g.text)}">${g.a}:${g.b}</span>`).join('')
+        : '<span class="score-empty">逐局比分未公布（不推算、不补全）</span>';
+      const setText = games.length ? games.map(g => g.text).join('、') : '未公布';
+      return `<div class="score-row" data-score-source="events.json" data-set="${esc(r.set || '')}">
+        <div class="sc-who">${esc(r.who || '')}</div>
+        <div class="sc-bars">${bars}</div>
+        <div class="sc-set" title="${setText}">${esc(r.no || '')}</div>
+      </div>`;
+    }).join('');
+    const empty = e.status === 'next'
+      ? '<div class="score-empty">待公布 / 赛历未出</div>'
+      : (!results.length ? '<div class="score-empty">逐局比分未公布（不推算、不补全）</div>' : '');
+    return `<div class="score-card" data-round="${esc(e.round || '')}" data-place="${esc(e.place || '')}" data-date="${esc(e.date || '')}">
+      <div class="sc-head"><h3><a href="p/e-${i+1}.html">${esc(e.title)}</a></h3>
+      <span class="sc-meta">${esc(e.round || '')} · ${esc(e.place || '')} · ${esc(e.date || '')}${e.scoreLabel ? ' · ' + esc(e.scoreLabel) : ''}</span></div>
+      ${rows}${empty}</div>`;
+  }).join('');
+  $('#scoreCount').textContent = `${EVENTS.length} 条赛事 · ${total} 组比分（${withSets} 组逐局）· 0 推算`;
+  const es = $('#entryScores'); if(es) es.textContent = `${total} 组真源比分 · 0 推算`;
+}
+
+/* ===== L2-4 器材决策对照表 ===== */
+function renderGearMatrix(){
+  const tb = document.querySelector('#gearMatrix tbody');
+  if(!tb) return;
+  const segRange = {}; GEAR.segments.forEach(s => segRange[s.id] = s.range);
+  tb.innerHTML = GEAR.items.map(g =>
+    `<tr id="gear-${esc(g.id)}" data-gear-id="${esc(g.id)}">
+      <td class="name"><b>${esc(g.name)}</b><small>${esc(g.id)}</small></td>
+      <td>${esc(g.cat)}</td>
+      <td>${(g.fits || []).map(s => esc(segRange[s] || s)).join(' / ')}</td>
+      <td>${esc(g.price || '')}</td>
+      <td>${esc(g.spec || '')}</td>
+      <td>${esc(g.why || '')}</td>
+      <td>${esc(g.source || '公开参数与作者自用经验（非积分背书）')}</td>
+    </tr>`).join('');
+  const c = $('#gearMatrixCount');
+  if(c) c.textContent = `${GEAR.items.filter(g => g.fits && g.fits.length && g.source).length} / ${GEAR.items.length} 件有分段与来源`;
+}
+
+/* ===== L2-3 训练处方器：保守默认，逐句可追溯到 lessons.json ===== */
+const PLAN_KEY='ponglab_plan_v1';
+const PLAN_WEEKS = ['第 1 周 · 动作起点','第 2 周 · 把分步连起来','第 3 周 · 对照常见错法','第 4 周 · 按达标判据复核'];
+let planState = {seg:'s2', grip:'横板', techs:['l1']};
+try { const saved = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null'); if(saved && saved.seg) planState = saved; } catch(e){}
+
+function planFor(seg, grip, techIds){
+  const picked = (techIds || []).map(id => LESSONS.find(l => l.id === id)).filter(Boolean).slice(0,3);
+  if(!picked.length) picked.push(LESSONS[0]);
+  const weeks = PLAN_WEEKS.map((title, wi) => {
+    const rows = [];
+    picked.forEach(l => {
+      const steps = l.steps || [];
+      const step = steps[Math.min(wi * 2, steps.length - 1)];
+      if(step) rows.push({text: step, src:`lessons.json#${l.id}.steps[${Math.min(wi * 2, steps.length - 1)}]`});
+      if(wi === 2 && l.wrong) rows.push({text: l.wrong, src:`lessons.json#${l.id}.wrong`});
+      if(wi === 3 && l.drill) rows.push({text: l.drill, src:`lessons.json#${l.id}.drill`});
+      if(wi === 0 && l.fit){
+        ['seg','grip','pre'].forEach(k => {
+          if(l.fit[k]) rows.push({text: l.fit[k], src:`lessons.json#${l.id}.fit.${k}`});
+        });
+      }
+    });
+    return {title, rows};
+  });
+  return {seg, grip, techs: picked.map(l => l.id), weeks};
+}
+function renderPlan(force){
+  const segSel = $('#planSeg'), techBox = $('#planTechs'), out = $('#planOut');
+  if(!segSel || !techBox || !out) return;
+  if(!segSel.options.length){
+    segSel.innerHTML = GEAR.segments.map(s => `<option value="${esc(s.id)}">${esc(s.range)} · ${esc(s.name)}</option>`).join('');
+    techBox.innerHTML = LESSONS.map(l =>
+      `<label class="sr-group" style="cursor:pointer"><input type="checkbox" value="${esc(l.id)}" style="margin-right:5px">${esc(l.title)}</label>`).join('');
+  }
+  segSel.value = planState.seg;
+  $('#planGrip').value = planState.grip;
+  techBox.querySelectorAll('input[type=checkbox]').forEach(cb => {
+    cb.checked = planState.techs.includes(cb.value);
+    cb.parentElement.classList.toggle('on', cb.checked);
+  });
+  if(force === false) return;
+  const p = planFor(planState.seg, planState.grip, planState.techs);
+  const seg = GEAR.segments.find(s => s.id === p.seg);
+  out.innerHTML = `<div class="box"><b>已选条件</b><p>${esc(seg ? seg.range + ' · ' + seg.name : p.seg)} · ${esc(p.grip)} · 技术：${p.techs.map(id => (LESSONS.find(l => l.id === id) || {}).title).join('、')}。共 4 周，每一条注明 lessons.json 来源。</p></div>`
+    + p.weeks.map(w => `<div class="plan-week" data-src="lessons.json" data-week="${esc(w.title)}"><h3>${esc(w.title)}</h3>`
+      + w.rows.map(r => `<div class="plan-row" data-src="${esc(r.src)}">${esc(r.text)}<span class="src-tag">${esc(r.src)}</span></div>`).join('')
+      + '</div>').join('')
+    + `<p class="src" data-src="gear.json#rules[0]">${esc(GEAR.rules[0])}</p>`
+    + '<p class="src">以上句子逐字取自 data/lessons.json 与 data/gear.json；未生成原文没有的组数或量化指标，不替代线下教练，不承诺积分提升。</p>';
+}
+
 /* ===== 视图切换 ===== */
 function show(view){
   if(view !== 'lab') stopLab();
@@ -2269,7 +3823,8 @@ const ART_IMGS = [
 ];
 
 function eventCard(e, i){
-  const shot = e.img ? `<div class="ev-shot"><img src="${esc(e.img)}" alt="${esc(e.title)} 配图" loading="lazy">
+  const shot = e.img ? `<div class="ev-shot"><img src="${esc(e.img)}" alt="${esc(e.title)} 配图（非本场赛事画面）" loading="lazy">
+      <span class="shot-cap">${esc(e.imgCap || '示意图 · 非本场赛事画面（来源与许可待补充）')}</span>
       <div class="shot-tag"><span class="ev-round">${esc(e.round || e.cat)}</span>${e.status === 'live' ? '<span class="ev-live"><i></i>LIVE</span>' : ''}</div>
     </div>` : '';
   return `<a class="card" href="p/e-${i+1}.html" data-route="#/event/${i}">
@@ -2351,7 +3906,7 @@ function renderEventDetail(i){
   $('#evDetail').innerHTML = `
     <div class="art-meta"><span class="tag">${esc(e.cat)}</span><span class="status ${e.status}" style="margin-left:0">${STATUS_TEXT[e.status]}</span><span>${esc(e.round || '')}</span><span>${esc(e.date)}</span></div>
     <h1>${esc(e.title)}</h1>
-    ${e.img ? `<div class="hero-shot"><img src="${esc(e.img)}" alt="${esc(e.title)} 配图"><span class="cap">本站生成插图 · 非赛场实拍</span></div>` : ''}
+    ${e.img ? `<div class="hero-shot"><img src="${esc(e.img)}" alt="${esc(e.title)} 配图（非本场赛事画面）"><span class="cap">${esc(e.imgCap || '示意图 · 非本场赛事画面（来源与许可待补充）')}</span></div>${e.imgCredit ? `<div class="hero-credit">${esc(e.imgCredit)}${e.imgCreditUrl ? ` · <a href="${esc(e.imgCreditUrl)}" target="_blank" rel="noopener nofollow">原始页面</a>` : ''}</div>` : ''}` : ''}
     <p class="lead">${esc(e.look)}</p>
     <dl class="kv">
       <dt>地点</dt><dd>${esc(e.place)}</dd>
@@ -2402,7 +3957,7 @@ function renderArticle(id){
     : `赛事事实来源：${esc(n.sourceName)}${n.sourceUrl ? ` · <a href="${esc(n.sourceUrl)}" target="_blank" rel="noopener nofollow">查看原文</a>` : ''}<br>本文为本站原创评论，仅引用公开赛果等事实信息，不转载原文内容。`;
   const prev = NEWS[idx-1], next = NEWS[idx+1];
   const heroImg = n.img || ART_IMGS[idx % ART_IMGS.length];
-  const heroCap = n.imgCap || '本站生成插图 · 非赛场实拍';
+  const heroCap = n.imgCap || '示意图 · 非本场赛事画面（来源与许可待补充）';
   const heroCredit = n.imgCredit
     ? `<div class="hero-credit">${esc(n.imgCredit)}${n.imgCreditUrl ? ` · <a href="${esc(n.imgCreditUrl)}" target="_blank" rel="noopener nofollow">原始页面</a>` : ''}</div>`
     : '';
@@ -2592,11 +4147,725 @@ function renderPosts(){
 /* ===== 路由 ===== */
 /* ===== 视频教程 ===== */
 const BASE = '';
+const PHYSICS = {
+  "version": "1.0",
+  "note": "与 video/ep02.py 同一物理公式、同一步长 dt=1/240 s；25 组参数 = 5 旋转 × 5 发球。rpm 带符号：负=上旋（前旋），正=下旋（回旋）。",
+  "model": {
+    "dt": 0.004166666666666667,
+    "g": 9.81,
+    "drag": 0.01,
+    "magnus": 0.00055,
+    "ballR": 0.02,
+    "tableTop": 0.76,
+    "netH": 0.1525,
+    "tableL": 2.74,
+    "tableW": 1.525,
+    "mu": 0.24,
+    "e": 0.85,
+    "p0": [
+      -1.05,
+      1.18,
+      0.0
+    ],
+    "rpmToRad": 0.10471975511965977,
+    "ranges": {
+      "rpm": [
+        -9000,
+        9000
+      ],
+      "speed": [
+        5,
+        30
+      ],
+      "pitchDeg": [
+        -30,
+        30
+      ],
+      "yawDeg": [
+        -20,
+        20
+      ],
+      "mu": [
+        0.1,
+        0.6
+      ]
+    },
+    "formula": "a = [0,-g,0] - drag*|v|*v + magnus*cross([0,0,wz],v); 碰撞 J=min(mu*(1+e)*|vy|,(2/7)*|vx+wz*ballR|)",
+    "thirdPartyStats": {
+      "status": "removed-unverified",
+      "note": "原「67/147 转/秒」「旋转弱约两成」缺权威可归档来源，已从页面正文移除；滑块上限仅作教学示意，不代表实测。"
+    }
+  },
+  "spins": {
+    "top": {
+      "name": "上旋",
+      "lead": "弧线压着网走，落台后往前窜",
+      "flight": "上旋球飞行时受气流往下压，弧线比看起来更低、更急；落台瞬间旋转还在，球会「咬」住台面向后蹬，所以第二跳反而更快、更远。",
+      "points": [
+        "过网高度低，看着像要下网",
+        "落台后加速，不是变慢",
+        "越退台越被动，球会顶到身上"
+      ],
+      "recv": "拍面前倾压住球的中上部，借力快带或直接反拉。站位别退，退半步就会被顶住；接的时候先想「压住」，别想「挑起来」。",
+      "rpm": -8000
+    },
+    "back": {
+      "name": "下旋",
+      "lead": "飘、慢、往下掉",
+      "flight": "下旋球的底部朝前转，空气把球往上托一点，所以看起来飘；落台时球被台面「拽住」，速度掉得快，短球甚至会往回缩。",
+      "points": [
+        "飞行发飘，比想象中慢",
+        "落台后明显减速，第二跳变短",
+        "下网多半不是力气不够，是拍面太立"
+      ],
+      "recv": "拍面稍仰，主动往前下方摩擦把球「兜」起来，触球点等球下降到腰腹高度。别平推——平推就是直接吃转下网。",
+      "rpm": 9000
+    },
+    "side": {
+      "name": "侧旋",
+      "lead": "落台后横着拐出去",
+      "flight": "侧旋的转轴是竖着的，球在空中会轻微侧偏，但真正难受的是落台那一下：球被台面一蹭，方向猛地向一侧拐，接发球最容易打到拍边。",
+      "points": [
+        "空中看不出来，落台才拐",
+        "拐的方向跟挥拍方向相反的一侧",
+        "拍边、漏球多半是被拐到了"
+      ],
+      "recv": "先按拐的方向让位半步，用拍面「包」住球的中部，把球往斜前方送。接的时候别用拍头去追球，用身体先到位。",
+      "rpm": 1200
+    },
+    "rev": {
+      "name": "逆旋",
+      "lead": "拐的方向和动作反着来",
+      "flight": "逆旋转用球拍另一面发出，挥拍动作看着往右，球落台却往左拐。判断之所以容易错，是因为眼睛盯的是手，不是球的转轴。",
+      "points": [
+        "动作方向和拐向相反，最容易被骗",
+        "同一套动作能发出两种旋转",
+        "搓和拉都会「吃」到反方向"
+      ],
+      "recv": "先看落点，再看拐向，宁慢勿抢。判断不清就搓一板短的、把球放低，比硬拉安全得多。",
+      "rpm": 6500
+    },
+    "none": {
+      "name": "不转",
+      "lead": "规规矩矩，但最容易打飞",
+      "flight": "不转球没有旋转「拽」着，飞行最规整、弹跳最高，落台后速度衰减也最慢。它不难接，难的是你把它当成了下旋。",
+      "points": [
+        "弹跳比下旋高，二跳更往前",
+        "按强下旋去搓，球会直接冒高",
+        "对手常配一个同样的动作发下旋"
+      ],
+      "recv": "可以发力：拍面基本垂直，往前送，别加太多摩擦。凡是判断不清的球，先按不转处理，失误最少。",
+      "rpm": 0
+    }
+  },
+  "serves": {
+    "fast": {
+      "name": "急长球",
+      "note": "第一跳靠近自己的端线，第二跳直奔你的端线，目的是把你顶在台外。",
+      "speed": 13.0,
+      "yaw": 0.0
+    },
+    "short": {
+      "name": "短球",
+      "note": "第一跳靠近球网，第二跳不出台，目的是把你骗上前，再一板长球打身后。",
+      "speed": 7.5,
+      "yaw": 0.0
+    },
+    "chop": {
+      "name": "下蹲砍式",
+      "note": "触球点压到接近台面，靠砍切制造强侧下旋，出球飘、二跳不出台。",
+      "speed": 9.0,
+      "yaw": 0.0
+    },
+    "hook": {
+      "name": "勾手",
+      "note": "手腕内收勾出，侧旋成分大，落点常压在你的反手大角。",
+      "speed": 11.0,
+      "yaw": 6.0
+    },
+    "rev": {
+      "name": "逆旋转发球",
+      "note": "用反手面发，动作方向和出球旋转相反，判断最容易出错。",
+      "speed": 10.0,
+      "yaw": -6.0
+    }
+  },
+  "presets": [
+    {
+      "id": "top-fast",
+      "spin": "top",
+      "serve": "fast",
+      "label": "上旋 · 急长球",
+      "rpm": -8000,
+      "speed": 13.0,
+      "pitchDeg": -6.0,
+      "yawDeg": 0.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.1015,
+        "landDist": 0.9629,
+        "postSpeed": 13.7022
+      },
+      "face": {
+        "win": [
+          -40,
+          -22
+        ]
+      }
+    },
+    {
+      "id": "back-fast",
+      "spin": "back",
+      "serve": "fast",
+      "label": "下旋 · 急长球",
+      "rpm": 9000,
+      "speed": 13.0,
+      "pitchDeg": -10.5,
+      "yawDeg": 0.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0624,
+        "landDist": 0.9162,
+        "postSpeed": 11.4851
+      },
+      "face": {
+        "win": [
+          23,
+          41
+        ]
+      }
+    },
+    {
+      "id": "side-fast",
+      "spin": "side",
+      "serve": "fast",
+      "label": "侧旋 · 急长球",
+      "rpm": 1200,
+      "speed": 13.0,
+      "pitchDeg": -8.5,
+      "yawDeg": 4.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0786,
+        "landDist": 0.9091,
+        "postSpeed": 11.1913
+      },
+      "face": {
+        "win": [
+          -11,
+          9
+        ]
+      }
+    },
+    {
+      "id": "rev-fast",
+      "spin": "rev",
+      "serve": "fast",
+      "label": "逆旋 · 急长球",
+      "rpm": 6500,
+      "speed": 13.0,
+      "pitchDeg": -9.5,
+      "yawDeg": -4.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.074,
+        "landDist": 0.9653,
+        "postSpeed": 11.4264
+      },
+      "face": {
+        "win": [
+          20,
+          37
+        ]
+      }
+    },
+    {
+      "id": "none-fast",
+      "spin": "none",
+      "serve": "fast",
+      "label": "不转 · 急长球",
+      "rpm": 0,
+      "speed": 13.0,
+      "pitchDeg": -8.0,
+      "yawDeg": 0.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0854,
+        "landDist": 0.9669,
+        "postSpeed": 11.1414
+      },
+      "face": {
+        "win": [
+          -10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "top-short",
+      "spin": "top",
+      "serve": "short",
+      "label": "上旋 · 短球",
+      "rpm": -8000,
+      "speed": 7.5,
+      "pitchDeg": -4.0,
+      "yawDeg": 0.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0571,
+        "landDist": 0.5117,
+        "postSpeed": 8.6413
+      },
+      "face": {
+        "win": [
+          -41,
+          -21
+        ]
+      }
+    },
+    {
+      "id": "back-short",
+      "spin": "back",
+      "serve": "short",
+      "label": "下旋 · 短球",
+      "rpm": 9000,
+      "speed": 7.5,
+      "pitchDeg": -8.5,
+      "yawDeg": 0.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0506,
+        "landDist": 0.625,
+        "postSpeed": 6.4206
+      },
+      "face": {
+        "win": [
+          23,
+          41
+        ]
+      }
+    },
+    {
+      "id": "side-short",
+      "spin": "side",
+      "serve": "short",
+      "label": "侧旋 · 短球",
+      "rpm": 1200,
+      "speed": 7.5,
+      "pitchDeg": -6.5,
+      "yawDeg": 4.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0516,
+        "landDist": 0.5497,
+        "postSpeed": 6.102
+      },
+      "face": {
+        "win": [
+          -11,
+          9
+        ]
+      }
+    },
+    {
+      "id": "rev-short",
+      "spin": "rev",
+      "serve": "short",
+      "label": "逆旋 · 短球",
+      "rpm": 6500,
+      "speed": 7.5,
+      "pitchDeg": -7.5,
+      "yawDeg": -4.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0572,
+        "landDist": 0.6499,
+        "postSpeed": 6.3225
+      },
+      "face": {
+        "win": [
+          20,
+          38
+        ]
+      }
+    },
+    {
+      "id": "none-short",
+      "spin": "none",
+      "serve": "short",
+      "label": "不转 · 短球",
+      "rpm": 0,
+      "speed": 7.5,
+      "pitchDeg": -6.0,
+      "yawDeg": 0.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0563,
+        "landDist": 0.5526,
+        "postSpeed": 6.058
+      },
+      "face": {
+        "win": [
+          -10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "top-chop",
+      "spin": "top",
+      "serve": "chop",
+      "label": "上旋 · 下蹲砍式",
+      "rpm": -8000,
+      "speed": 9.0,
+      "pitchDeg": -5.5,
+      "yawDeg": 0.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0654,
+        "landDist": 0.6012,
+        "postSpeed": 10.1465
+      },
+      "face": {
+        "win": [
+          -41,
+          -21
+        ]
+      }
+    },
+    {
+      "id": "back-chop",
+      "spin": "back",
+      "serve": "chop",
+      "label": "下旋 · 下蹲砍式",
+      "rpm": 9000,
+      "speed": 9.0,
+      "pitchDeg": -9.5,
+      "yawDeg": 0.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0553,
+        "landDist": 0.7281,
+        "postSpeed": 7.8143
+      },
+      "face": {
+        "win": [
+          23,
+          41
+        ]
+      }
+    },
+    {
+      "id": "side-chop",
+      "spin": "side",
+      "serve": "chop",
+      "label": "侧旋 · 下蹲砍式",
+      "rpm": 1200,
+      "speed": 9.0,
+      "pitchDeg": -8.0,
+      "yawDeg": 4.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0529,
+        "landDist": 0.6414,
+        "postSpeed": 7.4667
+      },
+      "face": {
+        "win": [
+          -11,
+          9
+        ]
+      }
+    },
+    {
+      "id": "rev-chop",
+      "spin": "rev",
+      "serve": "chop",
+      "label": "逆旋 · 下蹲砍式",
+      "rpm": 6500,
+      "speed": 9.0,
+      "pitchDeg": -9.0,
+      "yawDeg": -4.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0544,
+        "landDist": 0.721,
+        "postSpeed": 7.6967
+      },
+      "face": {
+        "win": [
+          20,
+          37
+        ]
+      }
+    },
+    {
+      "id": "none-chop",
+      "spin": "none",
+      "serve": "chop",
+      "label": "不转 · 下蹲砍式",
+      "rpm": 0,
+      "speed": 9.0,
+      "pitchDeg": -7.5,
+      "yawDeg": 0.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0584,
+        "landDist": 0.6452,
+        "postSpeed": 7.4284
+      },
+      "face": {
+        "win": [
+          -10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "top-hook",
+      "spin": "top",
+      "serve": "hook",
+      "label": "上旋 · 勾手",
+      "rpm": -8000,
+      "speed": 11.0,
+      "pitchDeg": -6.5,
+      "yawDeg": 6.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0737,
+        "landDist": 0.7313,
+        "postSpeed": 12.1616
+      },
+      "face": {
+        "win": [
+          -41,
+          -22
+        ]
+      }
+    },
+    {
+      "id": "back-hook",
+      "spin": "back",
+      "serve": "hook",
+      "label": "下旋 · 勾手",
+      "rpm": 9000,
+      "speed": 11.0,
+      "pitchDeg": -10.5,
+      "yawDeg": 6.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0518,
+        "landDist": 0.7871,
+        "postSpeed": 9.6327
+      },
+      "face": {
+        "win": [
+          23,
+          41
+        ]
+      }
+    },
+    {
+      "id": "side-hook",
+      "spin": "side",
+      "serve": "hook",
+      "label": "侧旋 · 勾手",
+      "rpm": 1200,
+      "speed": 11.0,
+      "pitchDeg": -8.5,
+      "yawDeg": 10.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0625,
+        "landDist": 0.7649,
+        "postSpeed": 9.3365
+      },
+      "face": {
+        "win": [
+          -12,
+          8
+        ]
+      }
+    },
+    {
+      "id": "rev-hook",
+      "spin": "rev",
+      "serve": "hook",
+      "label": "逆旋 · 勾手",
+      "rpm": 6500,
+      "speed": 11.0,
+      "pitchDeg": -10.0,
+      "yawDeg": 2.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0546,
+        "landDist": 0.7941,
+        "postSpeed": 9.5154
+      },
+      "face": {
+        "win": [
+          20,
+          37
+        ]
+      }
+    },
+    {
+      "id": "none-hook",
+      "spin": "none",
+      "serve": "hook",
+      "label": "不转 · 勾手",
+      "rpm": 0,
+      "speed": 11.0,
+      "pitchDeg": -8.5,
+      "yawDeg": 6.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0611,
+        "landDist": 0.7364,
+        "postSpeed": 9.2614
+      },
+      "face": {
+        "win": [
+          -11,
+          9
+        ]
+      }
+    },
+    {
+      "id": "top-rev",
+      "spin": "top",
+      "serve": "rev",
+      "label": "上旋 · 逆旋转发球",
+      "rpm": -8000,
+      "speed": 10.0,
+      "pitchDeg": -7.0,
+      "yawDeg": -6.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0516,
+        "landDist": 0.5682,
+        "postSpeed": 11.1537
+      },
+      "face": {
+        "win": [
+          -41,
+          -22
+        ]
+      }
+    },
+    {
+      "id": "back-rev",
+      "spin": "back",
+      "serve": "rev",
+      "label": "下旋 · 逆旋转发球",
+      "rpm": 9000,
+      "speed": 10.0,
+      "pitchDeg": -10.0,
+      "yawDeg": -6.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0542,
+        "landDist": 0.7875,
+        "postSpeed": 8.7298
+      },
+      "face": {
+        "win": [
+          23,
+          41
+        ]
+      }
+    },
+    {
+      "id": "side-rev",
+      "spin": "side",
+      "serve": "rev",
+      "label": "侧旋 · 逆旋转发球",
+      "rpm": 1200,
+      "speed": 10.0,
+      "pitchDeg": -8.5,
+      "yawDeg": -2.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0567,
+        "landDist": 0.7069,
+        "postSpeed": 8.3772
+      },
+      "face": {
+        "win": [
+          -9,
+          11
+        ]
+      }
+    },
+    {
+      "id": "rev-rev",
+      "spin": "rev",
+      "serve": "rev",
+      "label": "逆旋 · 逆旋转发球",
+      "rpm": 6500,
+      "speed": 10.0,
+      "pitchDeg": -9.5,
+      "yawDeg": -10.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0523,
+        "landDist": 0.7269,
+        "postSpeed": 8.6312
+      },
+      "face": {
+        "win": [
+          20,
+          37
+        ]
+      }
+    },
+    {
+      "id": "none-rev",
+      "spin": "none",
+      "serve": "rev",
+      "label": "不转 · 逆旋转发球",
+      "rpm": 0,
+      "speed": 10.0,
+      "pitchDeg": -8.5,
+      "yawDeg": -6.0,
+      "mu": 0.24,
+      "expect": {
+        "netClearance": 0.0512,
+        "landDist": 0.6559,
+        "postSpeed": 8.3256
+      },
+      "face": {
+        "win": [
+          -8,
+          12
+        ]
+      }
+    }
+  ],
+  "videoPresets": {
+    "ep1": {
+      "preset": "top-fast",
+      "note": "第 01 集三种旋转对比的上旋代表参数；与实验室同一物理模型、同一标准出手点。"
+    },
+    "ep2": {
+      "preset": "back-chop",
+      "note": "第 02 集下旋搓球参数；与实验室同一物理模型、同一标准出手点，视频逐帧动画另含高抛分镜。"
+    }
+  }
+};
   const BASE_GH = BASE + 'media/';
 const VIDEOS = [
   {id:'ep1', no:'第 1 集', title:'上旋、下旋与侧旋到底差在哪', dur:'2:04',
    desc:'六个部分：旋转从哪来、上旋、下旋、侧旋、三种同框、怎么接。同一台摄像机，只改旋转。',
-   file:'ep1.mp4', cover:'ep1-cover.jpg'}
+   file:'ep1.mp4', cover:'ep1-cover.jpg', vtt:'ep1.zh.vtt', physicsPreset:'top-fast'},
+  {id:'ep2', no:'第 2 集', title:'下旋球为什么会往回跳 · 搓球的三件事', dur:'1:25',
+   desc:'同一板搓球，为什么有的二跳往回缩、有的直接出台。台面那一下到底发生了什么，再到拍面、触球点、发力方向三件事。',
+   file:'ep2.mp4', cover:'ep2-cover.jpg', vtt:'ep2.zh.vtt', physicsPreset:'back-chop'},
+  {id:'ep3', no:'第 3 集', title:'搓球总冒高，问题多半在肘', dur:'1:36',
+   desc:'一搓就冒高，别急着怪手腕：肘一架高，拍面、触球点、发力方向会一起变。用同一出手点与出球速度跑两条真算轨迹，再给出沉肘、拍面、前臂送三处修正与两条当天能练的练习。',
+   file:'ep3.mp4', cover:'ep3-cover.jpg', vtt:'ep3.zh.vtt', physicsPreset:null,
+   physNote:'本集两条对照按 data/physics.json 同一模型真算：同一出手点 (-0.70, 1.05, 0)、同一出球速度 5.5 m/s；沉肘低弧 6000 rpm / 仰角 0° 过网 7.1 cm、落点 0.74 m；抬肘托球 800 rpm / 仰角 12° 过网 20.2 cm、落点 1.34 m。',
+   standalone:'p/v-ep3.html'}
 ];
 let vidReady = false;
 
@@ -2612,9 +4881,36 @@ let vidReady = false;
   });
 })();
 
+function vidPhysInfo(v){
+  const box = $('#vidPhys'), btn = $('#vidTryPhys');
+  if(!box || !btn) return;
+  if(v && v.physNote){
+    box.innerHTML = esc(v.physNote) + (v.standalone ? ' <a href="' + BASE + v.standalone + '">独立图文页</a>' : '');
+    btn.style.display = 'none';
+    return;
+  }
+  const p = v && v.physicsPreset ? PHYSICS.presets.find(x => x.id === v.physicsPreset) : null;
+  if(!p){ box.textContent = ''; btn.style.display = 'none'; return; }
+  btn.style.display = '';
+  box.innerHTML = `本集对应实验室参数：<b>${esc(p.label)}</b>（${p.rpm} rpm · ${p.speed.toFixed(1)} m/s · 仰角 ${p.pitchDeg}° · 侧偏 ${p.yawDeg}°）。` +
+    `视频逐帧动画与实验室采用同一套公式；数值以实验室试算为准。`;
+}
 function startVideo(){
   if(vidReady) return;
   vidReady = true;
+  vidPhysInfo(VIDEOS[0]);
+  const tryBtn = $('#vidTryPhys');
+  if(tryBtn) tryBtn.addEventListener('click', () => {
+    const item = $('#vidList .vid-item[aria-current="true"]');
+    const v = VIDEOS.find(x => x.id === (item ? item.dataset.vid : VIDEOS[0].id)) || VIDEOS[0];
+    if(!v.physicsPreset) return;
+    const p = PHYSICS.presets.find(x => x.id === v.physicsPreset);
+    if(!p) return;
+    LAB.quiz.on = false;
+    applyPreset(p.spin, p.serve);
+    LAB.t0 = performance.now(); LAB.trail = [];
+    location.hash = '#/lab';
+  });
   const box = $('#vidList');
   box.innerHTML = VIDEOS.map((v,i) =>
     `<button class="vid-item" data-vid="${v.id}" aria-current="${i===0}">
@@ -2626,9 +4922,19 @@ function startVideo(){
     const v = VIDEOS.find(x => x.id === b.dataset.vid); if(!v) return;
     $$('#vidList .vid-item').forEach(n => n.setAttribute('aria-current', String(n === b)));
     const pl = $('#vidPlayer');
-    pl.src = BASE_GH + v.file; pl.poster = BASE_GH + v.cover; pl.load();
+    pl.src = BASE_GH + v.file; pl.poster = BASE_GH + v.cover;
+    const oldTrack = pl.querySelector('track');
+    const showSub = !!(pl.textTracks.length && pl.textTracks[0].mode === 'showing');
+    if(oldTrack) oldTrack.remove();
+    const tr = document.createElement('track');
+    tr.id = 'vidTrack'; tr.kind = 'subtitles'; tr.srclang = 'zh'; tr.label = '中文字幕';
+    tr.src = BASE_GH + v.vtt;
+    pl.appendChild(tr);
+    if(showSub && pl.textTracks.length) pl.textTracks[0].mode = 'showing';
+    pl.load();
     $('#vidTitle').textContent = `${v.no} · ${v.title}`;
     $('#vidDesc').textContent = v.desc;
+    vidPhysInfo(v);
     pl.play().catch(()=>{});
   });
 }
@@ -2639,6 +4945,9 @@ function route(){
   const a = parts[0] || '';
 
   if(!a){ show('home'); return; }
+  if(a === 'search'){ renderSearch(); show('search'); return; }
+  if(a === 'scores'){ renderScores(); show('scores'); return; }
+  if(a === 'plan'){ renderPlan(); show('plan'); return; }
   if(a === 'events'){ renderEvents(); show('events'); return; }
   if(a === 'event'){ renderEventDetail(parseInt(parts[1],10)); show('event'); return; }
   if(a === 'news'){
@@ -2685,9 +4994,35 @@ document.addEventListener('click', e => {
     $$('.chip[data-cat]').forEach(b => b.setAttribute('aria-pressed', String(b === chip)));
     renderEvents();
   }
+  const srGroup = e.target.closest('.sr-group[data-srtype]');
+  if(srGroup){ srType = srGroup.dataset.srtype; renderSearch(); return; }
+  if(e.target.closest('#planGo')){
+    planState.seg = $('#planSeg').value;
+    planState.grip = $('#planGrip').value;
+    planState.techs = $$('#planTechs input:checked').map(x => x.value).slice(0,3);
+    localStorage.setItem(PLAN_KEY, JSON.stringify(planState));
+    renderPlan();
+    toast('已按保守默认口径生成 4 周清单');
+    return;
+  }
+  if(e.target.closest('#planReset')){
+    planState = {seg:'s2', grip:'横板', techs:['l1']};
+    localStorage.removeItem(PLAN_KEY);
+    renderPlan(false); renderPlan();
+    toast('已恢复默认条件');
+    return;
+  }
 });
 
 $('#q').addEventListener('input', e => { state.q = e.target.value; renderEvents(); });
+$('#siteQ') && $('#siteQ').addEventListener('input', e => { srQuery = e.target.value; renderSearch(); });
+$('#planTechs') && $('#planTechs').addEventListener('change', e => {
+  const cb = e.target;
+  if(cb.type !== 'checkbox') return;
+  const checked = $$('#planTechs input:checked');
+  if(checked.length > 3){ cb.checked = false; toast('最多选 3 项主要失分技术'); return; }
+  cb.parentElement.classList.toggle('on', cb.checked);
+});
 
 $('#favToggle').addEventListener('click', e => {
   state.favOnly = !state.favOnly;
@@ -2748,46 +5083,102 @@ $('#copyPost').addEventListener('click', async () => {
 });
 
 /* ===== 旋转实验室 ===== */
-const LAB_SPIN = {
-  top:{name:'上旋', lead:'弧线压着网走，落台后往前窜',
-    flight:'上旋球飞行时受气流往下压，弧线比看起来更低、更急；落台瞬间旋转还在，球会「咬」住台面向后蹬，所以第二跳反而更快、更远。',
-    points:['过网高度低，看着像要下网','落台后加速，不是变慢','越退台越被动，球会顶到身上'],
-    recv:'拍面前倾压住球的中上部，借力快带或直接反拉。站位别退，退半步就会被顶住；接的时候先想「压住」，别想「挑起来」。',
-    lateral:0, arc:.84, post:1.5},
-  back:{name:'下旋', lead:'飘、慢、往下掉',
-    flight:'下旋球的底部朝前转，空气把球往上托一点，所以看起来飘；落台时球被台面「拽住」，速度掉得快，短球甚至会往回缩。',
-    points:['飞行发飘，比想象中慢','落台后明显减速，第二跳变短','下网多半不是力气不够，是拍面太立'],
-    recv:'拍面稍仰，主动往前下方摩擦把球「兜」起来，触球点等球下降到腰腹高度。别平推——平推就是直接吃转下网。',
-    lateral:0, arc:1.26, post:.6},
-  side:{name:'侧旋', lead:'落台后横着拐出去',
-    flight:'侧旋的转轴是竖着的，球在空中会轻微侧偏，但真正难受的是落台那一下：球被台面一蹭，方向猛地向一侧拐，接发球最容易打到拍边。',
-    points:['空中看不出来，落台才拐','拐的方向跟挥拍方向相反的一侧','拍边、漏球多半是被拐到了'],
-    recv:'先按拐的方向让位半步，用拍面「包」住球的中部,把球往斜前方送。接的时候别用拍头去追球，用身体先到位。',
-    lateral:1, arc:.96, post:.95},
-  rev:{name:'逆旋', lead:'拐的方向和动作反着来',
-    flight:'逆旋转用球拍另一面发出，挥拍动作看着往右，球落台却往左拐。判断之所以容易错，是因为眼睛盯的是手，不是球的转轴。',
-    points:['动作方向和拐向相反，最容易被骗','同一套动作能发出两种旋转','搓和拉都会「吃」到反方向'],
-    recv:'先看落点，再看拐向，宁慢勿抢。判断不清就搓一板短的、把球放低，比硬拉安全得多。',
-    lateral:-1, arc:.98, post:.95},
-  none:{name:'不转', lead:'规规矩矩，但最容易打飞',
-    flight:'不转球没有旋转「拽」着，飞行最规整、弹跳最高，落台后速度衰减也最慢。它不难接，难的是你把它当成了下旋。',
-    points:['弹跳比下旋高，二跳更往前','按强下旋去搓，球会直接冒高','对手常配一个同样的动作发下旋'],
-    recv:'可以发力：拍面基本垂直，往前送，别加太多摩擦。凡是判断不清的球，先按不转处理，失误最少。',
-    lateral:0, arc:1.02, post:1.0}
-};
-const LAB_SERVE = {
-  fast:{name:'急长球', firstX:.40, secondX:.72, arcK:1.0,
-    note:'第一跳靠近自己的端线，第二跳直奔你的端线，目的是把你顶在台外。'},
-  short:{name:'短球', firstX:.33, secondX:.55, arcK:1.18,
-    note:'第一跳靠近球网，第二跳不出台，目的是把你骗上前，再一板长球打身后。'},
-  chop:{name:'下蹲砍式', firstX:.37, secondX:.6, arcK:1.3,
-    note:'触球点压到接近台面，靠砍切制造强侧下旋，出球飘、二跳不出台。'},
-  hook:{name:'勾手', firstX:.39, secondX:.66, arcK:1.06,
-    note:'手腕内收勾出，侧旋成分大，落点常压在你的反手大角。'},
-  rev:{name:'逆旋转发球', firstX:.40, secondX:.68, arcK:1.1,
-    note:'用反手面发，动作方向和出球旋转相反，判断最容易出错。'}
-};
-const LAB = {spin:'top', serve:'fast', spinPower:105, speed:12, t0:0, raf:0, visible:false, bound:false, trail:[], quiz:{on:false, truth:null, score:0, total:0}};
+const LAB_SPIN = PHYSICS.spins, LAB_SERVE = PHYSICS.serves;
+const LAB = {spin:'top', serve:'fast', rpm:-8000, speed:13, pitchDeg:-6, yawDeg:0, mu:0.24,
+  p0:PHYSICS.model.p0.slice(), sim:null, t0:0, raf:0, visible:false, bound:false, trail:[],
+  quiz:{on:false, truth:null, score:0, total:0}};
+try{
+  const qz = JSON.parse(localStorage.getItem('ponglab_quiz') || '{}');
+  LAB.quiz.score = Number(qz.score) || 0; LAB.quiz.total = Number(qz.total) || 0;
+}catch(e){}
+function saveQuiz(){
+  try{ localStorage.setItem('ponglab_quiz', JSON.stringify({score:LAB.quiz.score, total:LAB.quiz.total})); }catch(e){}
+}
+function presetOf(spin, serve){
+  return PHYSICS.presets.find(p => p.spin === spin && p.serve === serve);
+}
+function faceWindow(rpm, speed, yaw){
+  const pw = rpm / 9000.0;
+  const sf = Math.max(0, Math.min(1, (speed - 5.0) / 25.0));
+  let center, half;
+  if(rpm <= -1500){ center = -24 + 8*pw; half = 10 - 2*sf; }
+  else if(rpm >= 1500){ center = 20 + 12*pw; half = 9 - 1.5*sf; }
+  else { center = 0 - yaw*0.25; half = 10; }
+  return [Math.round(center - half), Math.round(center + half)];
+}
+/* 与 tools/physics_ref.py 同公式、同步长 dt = 1/240 s 的步进积分 */
+function physSim(over){
+  const M = PHYSICS.model;
+  const p = Object.assign({rpm:LAB.rpm, speed:LAB.speed, pitchDeg:LAB.pitchDeg,
+    yawDeg:LAB.yawDeg, mu:LAB.mu, p0:LAB.p0}, over || {});
+  const pitch = p.pitchDeg*Math.PI/180, yaw = p.yawDeg*Math.PI/180;
+  let x = p.p0[0], y = p.p0[1], z = p.p0[2];
+  let vx = p.speed*Math.cos(pitch)*Math.cos(yaw);
+  let vy = p.speed*Math.sin(pitch);
+  let vz = p.speed*Math.cos(pitch)*Math.sin(yaw);
+  let wz = p.rpm*M.rpmToRad;
+  let t = 0, prevX = x, prevY = y;
+  let netClearance = null, landDist = null, postSpeed = null, landT = null;
+  const samples = [[x,y,z]];
+  const steps = Math.floor(4.0 / M.dt);
+  for(let k = 0; k < steps; k++){
+    const sp = Math.sqrt(vx*vx + vy*vy + vz*vz);
+    const ax = -M.drag*sp*vx - M.magnus*wz*vy;
+    const ay = -M.g - M.drag*sp*vy + M.magnus*wz*vx;
+    const az = -M.drag*sp*vz;
+    vx += ax*M.dt; vy += ay*M.dt; vz += az*M.dt;
+    prevX = x; prevY = y;
+    x += vx*M.dt; y += vy*M.dt; z += vz*M.dt;
+    t += M.dt;
+    if(netClearance === null && prevX < 0 && x >= 0){
+      const f = (0 - prevX) / (x - prevX);
+      netClearance = (prevY + f*(y - prevY)) - (M.tableTop + M.netH);
+    }
+    if(landDist === null && y <= M.tableTop + M.ballR && y > M.tableTop - 0.02 &&
+       vy < 0 && x > 0 && Math.abs(x) < M.tableL/2 && Math.abs(z) < M.tableW/2){
+      y = M.tableTop + M.ballR;
+      const u = vx + wz*M.ballR;
+      const j = Math.min(p.mu*(1 + M.e)*Math.abs(vy), (2/7)*Math.abs(u));
+      vx -= (u >= 0 ? 1 : -1)*j;
+      vy = -vy*M.e;
+      wz *= 0.92;
+      landDist = x;
+      postSpeed = Math.sqrt(vx*vx + vz*vz);
+      landT = t;
+    }
+    if(k % 4 === 0) samples.push([x,y,z]);
+    if(landDist !== null && t - landT > 0.55) break;
+    if(y < M.tableTop - 0.55) break;
+  }
+  return {netClearance, landDist, postSpeed, flightTime:landT, samples};
+}
+function physReadout(r){
+  const net = $('#physNet'), land = $('#physLand'), post = $('#physPost');
+  const f = v => (v === null || v === undefined) ? '--' : v.toFixed(3);
+  if(net) net.textContent = f(r.netClearance);
+  if(land) land.textContent = f(r.landDist);
+  if(post) post.textContent = f(r.postSpeed);
+}
+function labRecalc(){ LAB.sim = physSim(); physReadout(LAB.sim); return LAB.sim; }
+function applyPreset(spin, serve, silent){
+  const p = presetOf(spin, serve);
+  if(!p) return null;
+  LAB.spin = spin; LAB.serve = serve;
+  LAB.rpm = p.rpm; LAB.speed = p.speed; LAB.pitchDeg = p.pitchDeg;
+  LAB.yawDeg = p.yawDeg; LAB.mu = p.mu; LAB.p0 = PHYSICS.model.p0.slice();
+  const sr = $('#spinRange'), vr = $('#speedRange');
+  if(sr) sr.value = Math.min(9000, Math.round(Math.abs(LAB.rpm)/100)*100);
+  if(vr) vr.value = LAB.speed;
+  $('#spinVal').textContent = Math.abs(LAB.rpm) + ' rpm';
+  $('#speedVal').textContent = LAB.speed.toFixed(1) + ' m/s';
+  if(!silent){
+    $$('#spinRow .chip').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.spin === spin)));
+    $$('#serveRow .chip').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.serve === serve)));
+    labText(); faceReset();
+    LAB.t0 = performance.now(); LAB.trail = [];
+  }
+  return labRecalc();
+}
 /* 拍面角度：负 = 前倾压住球的中上部，正 = 仰开去兜球的底部 */
 const FACE = {
   top:{win:[-34,-14], def:-24, low:'压得太死：拍面几乎平行台面，球会一头扎进网里。上旋是借力往前带，不是拿拍子盖住球。',
@@ -2812,19 +5203,26 @@ function labChips(){
   sp.dataset.ready = '1';
 }
 function labText(){
-  const s = LAB_SPIN[LAB.spin], v = LAB_SERVE[LAB.serve];
+  const s = LAB_SPIN[LAB.spin], v = LAB_SERVE[LAB.serve], r = LAB.sim || labRecalc();
   if(LAB.quiz.on){
     $('#labKicker').textContent = '？ · ' + v.name;
     $('#labTitle').textContent = '这一球是什么旋转？';
     $('#labFlight').textContent = '已经放了一球：只看弧线高低、落台后的速度和拐向。判断完再选答案，别先看按钮上的名字。';
     $('#labPoints').innerHTML = '';
-    $('#labRecv').textContent = '选完答案会告诉你真名，以及这一板该怎么接。';
+    $('#labRecv').textContent = '选完答案会告诉你真名、这一板该怎么接，以及这一球的计算数值。';
     return;
   }
   $('#labKicker').textContent = s.name + ' · ' + v.name;
   $('#labTitle').textContent = s.name + v.name;
+  const nc = r.netClearance === null ? '未过网' : r.netClearance.toFixed(3) + ' m';
+  const ld = r.landDist === null ? '未落台' : r.landDist.toFixed(3) + ' m';
+  const ps = r.postSpeed === null ? '--' : r.postSpeed.toFixed(3) + ' m/s';
   $('#labFlight').textContent = s.flight + ' ' + v.note;
-  $('#labPoints').innerHTML = s.points.map(p => `<li>${esc(p)}</li>`).join('');
+  $('#labPoints').innerHTML = [
+    `<li>过网高度 ${nc}（网顶 0.9125 m）</li>`,
+    `<li>落台点距网 ${ld}（台面半长 1.37 m）</li>`,
+    `<li>二跳前冲 ${ps}（触台后水平合速度）</li>`
+  ].concat(s.points.map(p => `<li>${esc(p)}</li>`)).join('');
   $('#labRecv').textContent = s.recv;
 }
 function labGeom(){
@@ -2836,87 +5234,66 @@ function labGeom(){
   }
   const ctx = cv.getContext('2d');
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  return {ctx, w, h};
+  const M = PHYSICS.model;
+  const tableY = h*0.82, netX = w*0.5;
+  const SX = (w*0.40)/(M.tableL/2), SY = h*0.40;
+  const sx = x => netX + x*SX;
+  const sy = y => tableY - (y - M.tableTop)*SY;
+  return {ctx, w, h, tableY, netX, netTop: sy(M.tableTop + M.netH), SX, SY, sx, sy};
 }
-function labPoints(){
-  const s = LAB_SPIN[LAB.spin], v = LAB_SERVE[LAB.serve];
-  const p = LAB.spinPower/150;
-  const g = labGeom(); if(!g) return null;
-  const {w,h} = g;
-  const tableY = h*0.80, netX = w*0.5;
-  const netH = Math.max(36, Math.min(h*0.11, 58)), netTop = tableY - netH;
-  const start = {x: w*0.09, y: tableY - h*0.17};
-  const b1 = {x: w*v.firstX, y: tableY};
-  const b2 = {x: w*v.secondX, y: tableY};
-  const end = {x: w*Math.min(.98, v.secondX + (LAB.serve==='short'? .05 : .22)),
-               y: tableY - h*(LAB.serve==='short'? .012 : .025)};
-  return {
-    w,h,tableY,netX,netH,netTop,start,b1,b2,end,
-    /* 第一跳：出手点 → 本站台面，先抬后落 */
-    c1a:{x: start.x + (b1.x-start.x)*0.30, y: start.y - h*0.09*s.arc*v.arcK},
-    c1b:{x: b1.x - (b1.x-start.x)*0.30,   y: tableY - h*0.20*s.arc*v.arcK},
-    /* 第二跳：台面 → 对岸台面，两个控制点对称压在球网上方 */
-    c2a:{x: netX - w*0.07, y: netTop - h*0.14},
-    c2b:{x: netX + w*0.07, y: netTop - h*0.14},
-    /* 第三跳：对岸台面 → 出台 */
-    c3a:{x: b2.x + (end.x-b2.x)*0.30, y: tableY - h*0.14*s.post},
-    c3b:{x: b2.x + (end.x-b2.x)*0.70, y: tableY - h*0.05*s.post}
+function labTrack(geo){
+  const r = LAB.sim || labRecalc(), pts = r.samples || [];
+  const at = u => {
+    if(!pts.length) return geo.sx(0), geo.sy(1.0);
+    const f = Math.max(0, Math.min(1, u))*(pts.length - 1);
+    const i = Math.min(pts.length - 2, Math.floor(f)), t = f - i;
+    const a = pts[i], b = pts[i+1];
+    return {x: geo.sx(a[0] + (b[0]-a[0])*t),
+            y: geo.sy(a[1] + (b[1]-a[1])*t),
+            z: a[2] + (b[2]-a[2])*t};
   };
+  return {r, at};
 }
-
 function drawLab(now){
   const g = labGeom(); if(!g) return;
   const {ctx,w,h} = g;
-  const geo = labPoints(); if(!geo) return;
-  const s = LAB_SPIN[LAB.spin];
-  const D = 3400 * (1.3 - Math.min(1, LAB.speed/20));
-  const el = (now - LAB.t0);
-  const p = Math.min(1, el / D);
+  const M = PHYSICS.model, s = LAB_SPIN[LAB.spin], v = LAB_SERVE[LAB.serve];
+  const {r, at} = labTrack(g);
+  const D = Math.max(1400, Math.min(4200, (r.flightTime || 1.0)*2200));
+  const p = Math.min(1, (now - LAB.t0)/D);
 
   ctx.clearRect(0,0,w,h);
 
-  /* 地面与球台 */
-  const floorY = geo.tableY + h*0.14;
-  const grd = ctx.createLinearGradient(0, geo.tableY, 0, floorY+40);
+  /* 地面与球台（按 2.74 m 台长、0.76 m 台高等比例映射） */
+  const floorY = g.tableY + h*0.14;
+  const grd = ctx.createLinearGradient(0, g.tableY, 0, floorY+40);
   grd.addColorStop(0,'rgba(30,44,62,.5)'); grd.addColorStop(1,'rgba(10,15,22,0)');
-  ctx.fillStyle = grd; ctx.fillRect(0, geo.tableY, w, floorY-geo.tableY+40);
-  /* 台面：一条顶面 + 一条前立面，做出厚度 */
+  ctx.fillStyle = grd; ctx.fillRect(0, g.tableY, w, floorY-g.tableY+40);
   ctx.fillStyle = 'rgba(58,78,102,.55)';
-  ctx.fillRect(w*0.04, geo.tableY, w*0.92, 5);
+  ctx.fillRect(g.sx(-M.tableL/2), g.tableY, M.tableL*g.SX, 5);
   ctx.fillStyle = 'rgba(24,34,48,.9)';
-  ctx.fillRect(w*0.04, geo.tableY+5, w*0.92, 6);
+  ctx.fillRect(g.sx(-M.tableL/2), g.tableY+5, M.tableL*g.SX, 6);
   ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(w*0.04, geo.tableY); ctx.lineTo(w*0.96, geo.tableY); ctx.stroke();
-  /* 台腿 */
+  ctx.beginPath(); ctx.moveTo(g.sx(-M.tableL/2), g.tableY); ctx.lineTo(g.sx(M.tableL/2), g.tableY); ctx.stroke();
   ctx.save(); ctx.strokeStyle='rgba(255,255,255,.10)'; ctx.lineWidth=3;
-  [0.18,0.82].forEach(k=>{ ctx.beginPath(); ctx.moveTo(w*k, geo.tableY+11); ctx.lineTo(w*k+ (k<0.5?-10:10), floorY); ctx.stroke(); });
+  [0.18,0.82].forEach(k=>{ ctx.beginPath(); ctx.moveTo(w*k, g.tableY+11); ctx.lineTo(w*k+(k<0.5?-10:10), floorY); ctx.stroke(); });
   ctx.restore();
-  /* 球网 */
-  const netTop = geo.netTop;
+  /* 球网：网顶距台面 0.1525 m */
+  const netTop = g.netTop;
   ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(geo.netX, geo.tableY); ctx.lineTo(geo.netX, netTop); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(g.netX, g.tableY); ctx.lineTo(g.netX, netTop); ctx.stroke();
   ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 1;
-  for(let y=netTop+6; y<geo.tableY; y+=7){
-    ctx.beginPath(); ctx.moveTo(geo.netX-6, y); ctx.lineTo(geo.netX+6, y); ctx.stroke();
+  for(let y=netTop+4; y<g.tableY; y+=5){
+    ctx.beginPath(); ctx.moveTo(g.netX-6, y); ctx.lineTo(g.netX+6, y); ctx.stroke();
   }
 
-  /* 轨迹：三段三次贝塞尔 */
-  const cub = (a,b,c,d,t)=>{
-    const v = 1-t, v2 = v*v, t2 = t*t;
-    return {x: v2*v*a.x + 3*v2*t*b.x + 3*v*t2*c.x + t2*t*d.x,
-            y: v2*v*a.y + 3*v2*t*b.y + 3*v*t2*c.y + t2*t*d.y};
-  };
-  const pos = (u)=>{
-    if(u < .44){ return cub(geo.start, geo.c1a, geo.c1b, geo.b1, u/.44); }
-    if(u < .82){ return cub(geo.b1, geo.c2a, geo.c2b, geo.b2, (u-.44)/.38); }
-    return cub(geo.b2, geo.c3a, geo.c3b, geo.end, (u-.82)/.18);
-  };
-  /* 完整轨迹（淡底）：先画出这一板会走的整条线 */
-  ctx.strokeStyle = 'rgba(212,247,95,.17)'; ctx.lineWidth = 1.5;
+  /* 真积分轨迹：淡底整条 + 动画拖尾 */
+  ctx.strokeStyle = 'rgba(212,247,95,.22)'; ctx.lineWidth = 1.5;
   ctx.beginPath();
-  for(let i=0;i<=96;i++){ const q = pos(i/96); i? ctx.lineTo(q.x,q.y) : ctx.moveTo(q.x,q.y); }
+  for(let i=0;i<=120;i++){ const q = at(i/120); i? ctx.lineTo(q.x,q.y) : ctx.moveTo(q.x,q.y); }
   ctx.stroke();
-  LAB.trail.push(pos(p)); if(LAB.trail.length > 80) LAB.trail.shift();
+  const cur = at(p);
+  LAB.trail.push(cur); if(LAB.trail.length > 90) LAB.trail.shift();
   ctx.lineWidth = 2;
   for(let i=1;i<LAB.trail.length;i++){
     const a = i/LAB.trail.length;
@@ -2925,48 +5302,46 @@ function drawLab(now){
     ctx.lineTo(LAB.trail[i].x, LAB.trail[i].y); ctx.stroke();
   }
 
-  /* 落点标记 */
-  const marks = [[geo.b1,'第一跳'], [geo.b2,'第二跳']];
-  marks.forEach(([m,label],i)=>{
+  /* 落点标记：第一跳为积分器检出的落台点，第二跳为采样末端 */
+  const last = pts[pts.length - 1] || [0, M.tableTop + M.ballR, 0];
+  const b1 = r.landDist !== null
+    ? {x: g.sx(r.landDist), y: g.tableY}
+    : {x: at(0.5).x, y: g.tableY};
+  const b2 = {x: g.sx(last[0]), y: g.sy(Math.max(M.tableTop + M.ballR, last[1]))};
+  [[b1,'第一跳'],[b2,'第二跳']].forEach((m,i)=>{
     ctx.fillStyle = i===0 ? 'rgba(212,247,95,.75)' : 'rgba(255,122,89,.85)';
     ctx.beginPath(); ctx.arc(m.x, m.y, 3.2, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = 'rgba(190,203,220,.72)'; ctx.font = '11px system-ui,sans-serif';
-    ctx.fillText(label, m.x+7, m.y - 8);
+    ctx.fillText(labelOf(i), m.x+7, m.y - 8);
   });
+  function labelOf(i){ return i===0 ? '第一跳' : '第二跳'; }
 
-  /* 球 */
-  const b = pos(p);
-  const rg = ctx.createRadialGradient(b.x-3,b.y-3,1,b.x,b.y,9);
+  /* 球与自转方向指示 */
+  const rg = ctx.createRadialGradient(cur.x-3,cur.y-3,1,cur.x,cur.y,9);
   rg.addColorStop(0,'#ffffff'); rg.addColorStop(.65,'#eef3f9'); rg.addColorStop(1,'#aab6c6');
-  ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(b.x,b.y,7.5,0,Math.PI*2); ctx.fill();
-  /* 自转指示：一段小弧 + 箭头 */
-  const dir = LAB.spin==='back' ? -1 : 1;
-  const a0 = -0.7, a1 = a0 + dir*2.2;
-  ctx.strokeStyle='rgba(212,247,95,.8)'; ctx.lineWidth=1.6;
-  ctx.beginPath(); ctx.arc(b.x, b.y, 12, a0, a1, dir < 0); ctx.stroke();
-  const ax = b.x + 12*Math.cos(a1), ay = b.y + 12*Math.sin(a1);
-  const tang = a1 + dir*Math.PI/2;
-  ctx.beginPath();
-  ctx.moveTo(ax, ay);
-  ctx.lineTo(ax - 5*Math.cos(tang - 0.5), ay - 5*Math.sin(tang - 0.5));
-  ctx.moveTo(ax, ay);
-  ctx.lineTo(ax - 5*Math.cos(tang + 0.5), ay - 5*Math.sin(tang + 0.5));
-  ctx.strokeStyle='rgba(212,247,95,.9)'; ctx.stroke();
+  ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(cur.x,cur.y,7.5,0,Math.PI*2); ctx.fill();
+  const dir = LAB.rpm < 0 ? 1 : LAB.rpm > 0 ? -1 : 0;
+  if(dir){
+    const a0 = -0.7, a1 = a0 + dir*2.2;
+    ctx.strokeStyle='rgba(212,247,95,.8)'; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.arc(cur.x, cur.y, 12, a0, a1, dir < 0); ctx.stroke();
+    const ax = cur.x + 12*Math.cos(a1), ay = cur.y + 12*Math.sin(a1);
+    const tang = a1 + dir*Math.PI/2;
+    ctx.beginPath(); ctx.moveTo(ax, ay);
+    ctx.lineTo(ax - 5*Math.cos(tang - 0.5), ay - 5*Math.sin(tang - 0.5));
+    ctx.moveTo(ax, ay);
+    ctx.lineTo(ax - 5*Math.cos(tang + 0.5), ay - 5*Math.sin(tang + 0.5));
+    ctx.strokeStyle='rgba(212,247,95,.9)'; ctx.stroke();
+  }
 
-  /* 俯视小窗：侧向偏移 */
+  /* 俯视小窗：积分采样得到的横向位移 z */
   const iw = Math.min(w*0.32, 240), ih = iw*0.62, ix = w - iw - 14, iy = 14;
   ctx.save();
   ctx.fillStyle='rgba(8,12,18,.72)'; ctx.strokeStyle='rgba(255,255,255,.10)'; ctx.lineWidth=1;
-  ctx.beginPath();
-  /* 圆角矩形（不用 roundRect，兼容老浏览器） */
-  const rr = 10;
-  ctx.moveTo(ix+rr, iy);
-  ctx.arcTo(ix+iw, iy, ix+iw, iy+ih, rr);
-  ctx.arcTo(ix+iw, iy+ih, ix, iy+ih, rr);
-  ctx.arcTo(ix, iy+ih, ix, iy, rr);
-  ctx.arcTo(ix, iy, ix+iw, iy, rr);
-  ctx.closePath();
-  ctx.fill(); ctx.stroke();
+  ctx.beginPath(); const rr = 10;
+  ctx.moveTo(ix+rr, iy); ctx.arcTo(ix+iw, iy, ix+iw, iy+ih, rr);
+  ctx.arcTo(ix+iw, iy+ih, ix, iy+ih, rr); ctx.arcTo(ix, iy+ih, ix, iy, rr);
+  ctx.arcTo(ix, iy, ix+iw, iy, rr); ctx.closePath(); ctx.fill(); ctx.stroke();
   const pad = 14, tw = iw-pad*2, th = ih-pad*2;
   ctx.strokeStyle='rgba(255,255,255,.16)';
   ctx.strokeRect(ix+pad, iy+pad+th*0.16, tw, th*0.66);
@@ -2974,31 +5349,27 @@ function drawLab(now){
   ctx.beginPath(); ctx.moveTo(ix+pad+tw/2, iy+pad+th*0.16); ctx.lineTo(ix+pad+tw/2, iy+pad+th*0.82); ctx.stroke();
   ctx.setLineDash([]);
   ctx.fillStyle='rgba(190,203,220,.6)'; ctx.font='10px system-ui,sans-serif';
-  ctx.fillText('俯视 · 落台后的拐向', ix+pad, iy+pad-2);
-
-  const k = s.lateral * (LAB.spinPower/150);
-  const lat = (u)=>{
-    if(u < .44) return 0;
-    const t = Math.min(1, (u-.44)/.56);
-    return k * tw*0.28 * t*t;
-  };
+  ctx.fillText('俯视 · 积分横向偏移', ix+pad, iy+pad-2);
+  const topPt = q => ({X: ix+pad + tw*((q[0]+M.tableL/2)/M.tableL),
+                       Y: iy+pad+th*0.49 + q[2]*(th*0.45/(M.tableW/2))});
   ctx.strokeStyle='rgba(212,247,95,.85)'; ctx.lineWidth=1.6; ctx.beginPath();
-  for(let i=0;i<=60;i++){
-    const u = i/60, q = pos(u);
-    const X = ix+pad + tw*(q.x/w), Y = iy+pad+th*0.49 + lat(u);
-    i? ctx.lineTo(X,Y) : ctx.moveTo(X,Y);
+  for(let i=0;i<pts.length;i++){
+    const Q = topPt(pts[i]);
+    i? ctx.lineTo(Q.X,Q.Y) : ctx.moveTo(Q.X,Q.Y);
   }
   ctx.stroke();
-  const q = pos(p), X = ix+pad + tw*(q.x/w), Y = iy+pad+th*0.49 + lat(p);
-  ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(X,Y,3,0,Math.PI*2); ctx.fill();
+  const curQ = topPt([ (last[0]*(p)) + (pts[0][0]*(1-p)), 0, cur.z ]);
+  ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(curQ.X,curQ.Y,3,0,Math.PI*2); ctx.fill();
   ctx.restore();
 
   /* 关键读数 */
   ctx.fillStyle='rgba(233,238,247,.9)'; ctx.font='600 12px system-ui,sans-serif';
-  ctx.fillText(LAB.quiz.on ? `？ · ${LAB_SERVE[LAB.serve].name} · 转速 ${LAB.spinPower} 转/秒`
-                           : `${s.name} · ${LAB_SERVE[LAB.serve].name} · 转速 ${LAB.spinPower} 转/秒`, 16, h-16);
+  ctx.fillText((LAB.quiz.on ? '？' : s.name) + ` · ${v.name} · ${Math.abs(LAB.rpm)} rpm · ${LAB.speed.toFixed(1)} m/s`, 16, h-16);
   ctx.fillStyle='rgba(139,151,171,.85)'; ctx.font='11px system-ui,sans-serif';
-  ctx.fillText('实线=飞行轨迹　俯视格=落台后横向偏移', 16, h-34);
+  ctx.fillText('与第 02 集同一物理模型，参数可复算 · 过网 ' +
+    (r.netClearance===null?'--':r.netClearance.toFixed(3)) + ' m · 落台距网 ' +
+    (r.landDist===null?'--':r.landDist.toFixed(3)) + ' m · 二跳 ' +
+    (r.postSpeed===null?'--':r.postSpeed.toFixed(3)) + ' m/s', 16, h-34);
 }
 
 /* ---------- 拍面视角 ---------- */
@@ -3086,24 +5457,35 @@ function drawFace(){
 function faceText(){
   const ang = +($('#faceRange') || {value:0}).value;
   const F = FACE[LAB.spin] || FACE.top;
+  const W = faceWindow(LAB.rpm, LAB.speed, LAB.yawDeg);
+  const win = W;
   const v = $('#faceVal'); if(v) v.textContent = (ang > 0 ? '+' : '') + ang;
   const fb = $('#faceFb'); if(!fb) return;
-  if(ang < F.win[0]){ fb.className = 'face-fb ' + (ang < F.win[0] - 12 ? 'bad' : 'warn'); fb.textContent = F.low; }
-  else if(ang > F.win[1]){ fb.className = 'face-fb ' + (ang > F.win[1] + 12 ? 'bad' : 'warn'); fb.textContent = F.high; }
-  else { fb.className = 'face-fb ok'; fb.textContent = '这个角度能吃到球：' +
-    (LAB.spin === 'back' ? '向前上方摩擦，把球兜出弧线。' :
-     LAB.spin === 'top' ? '压住中上部借力带出去，别想挑。' :
-     LAB.spin === 'none' ? '垂直往前送，可以发力。' : '先让位，用拍面把球中部包住再送。'); }
+  const num = `本球 ${Math.abs(LAB.rpm)} rpm · ${LAB.speed.toFixed(1)} m/s，计算合理区间 ${win[0]}°～${win[1]}°`;
+  if(ang < win[0]){
+    fb.className = 'face-fb ' + (ang < win[0] - 12 ? 'bad' : 'warn');
+    fb.textContent = F.low + ' ' + num + '，当前偏压 ' + (win[0] - ang) + '°。';
+  } else if(ang > win[1]){
+    fb.className = 'face-fb ' + (ang > win[1] + 12 ? 'bad' : 'warn');
+    fb.textContent = F.high + ' ' + num + '，当前偏仰 ' + (ang - win[1]) + '°。';
+  } else {
+    fb.className = 'face-fb ok';
+    fb.textContent = '这个角度能吃到球：' +
+      (LAB.spin === 'back' ? '向前上方摩擦，把球兜出弧线。' :
+       LAB.spin === 'top' ? '压住中上部借力带出去，别想挑。' :
+       LAB.spin === 'none' ? '垂直往前送，可以发力。' : '先让位，用拍面把球中部包住再送。') +
+      ' ' + num + '，当前 ' + ang + '° 落在区间内。';
+  }
   drawFace();
 }
 
 function faceReset(){
-  const F = FACE[LAB.spin] || FACE.top;
-  const r = $('#faceRange'); if(r){ r.value = F.def; }
+  const W = faceWindow(LAB.rpm, LAB.speed, LAB.yawDeg);
+  const r = $('#faceRange'); if(r){ r.value = Math.round((W[0] + W[1])/2); }
   faceText();
 }
 
-/* ---------- 判断测验 ---------- */
+/* ---------- 计算反馈判断测验 ---------- */
 function quizInit(){
   const box = $('#quizOpts'); if(!box || box.dataset.ready) return;
   box.innerHTML = Object.keys(LAB_SPIN).map(k =>
@@ -3114,24 +5496,33 @@ function quizStart(){
   quizInit();
   const keys = Object.keys(LAB_SPIN).filter(k => k !== LAB.spin);
   const truth = keys[Math.floor(Math.random() * keys.length)];
+  const serve = Object.keys(LAB_SERVE)[Math.floor(Math.random()*5)];
   LAB.quiz.on = true; LAB.quiz.truth = truth;
-  LAB.spin = truth; LAB.serve = ['fast','short','chop','hook','rev'][Math.floor(Math.random()*5)];
-  $$('#spinRow .chip').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.spin === truth)));
-  $$('#serveRow .chip').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.serve === LAB.serve)));
+  applyPreset(truth, serve, true);
+  $$('#spinRow .chip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  $$('#serveRow .chip').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.serve === serve)));
   labText(); faceReset();
   LAB.t0 = performance.now(); LAB.trail = [];
-  const q = $('#quizScore'); if(q) q.textContent = '';
+  const q = $('#quizScore'); if(q) q.textContent = `累计 ${LAB.quiz.total} 题 · 答对 ${LAB.quiz.score}`;
 }
 function quizAnswer(k){
   if(!LAB.quiz.on) return;
-  const truth = LAB.quiz.truth, s = LAB_SPIN[truth];
+  const truth = LAB.quiz.truth, s = LAB_SPIN[truth], p = presetOf(truth, LAB.serve);
   const ok = k === truth;
   LAB.quiz.on = false;
   LAB.quiz.total++; if(ok) LAB.quiz.score++;
+  saveQuiz();
   labText();
+  const r = LAB.sim || labRecalc();
+  const win = faceWindow(p.rpm, p.speed, p.yawDeg);
+  const nc = r.netClearance === null ? '未过网' : r.netClearance.toFixed(3) + ' m';
+  const ld = r.landDist === null ? '未落台' : r.landDist.toFixed(3) + ' m';
+  const ps = r.postSpeed === null ? '--' : r.postSpeed.toFixed(3) + ' m/s';
+  const calc = `这一球按 ${p.rpm} rpm · ${p.speed.toFixed(1)} m/s 真积分算出：过网 ${nc}、落台距网 ${ld}、二跳前冲 ${ps}；合理拍面 ${win[0]}°～${win[1]}°。`;
   const q = $('#quizQ'), sc = $('#quizScore');
   if(q) q.innerHTML = (ok ? '<b style="color:var(--accent)">判断对了。</b>' : '<b style="color:#ff9d8b">判断错了。</b>') +
-    ' 这一球是 <b>' + esc(s.name) + '</b>：' + esc(s.lead) + '。看点：' + esc(s.points[0]) + '。';
+    ' 这一球是 <b>' + esc(s.name) + '</b>：' + esc(s.lead) + '。' + esc(calc) +
+    (ok ? '' : ` 你选的「${esc(LAB_SPIN[k].name)}」拍面区间与这一球相差 ${Math.abs(FACE[k].def - FACE[truth].def)}°，按那个角度接，最容易出现的后果是：${esc(s.points[2])}。`);
   if(sc) sc.textContent = `共 ${LAB.quiz.total} 题 · 答对 ${LAB.quiz.score}`;
 }
 
@@ -3154,26 +5545,30 @@ function stopLab(){
 }
 function bindLab(){
   LAB.bound = true;
+  labRecalc();
   const sp = $('#spinRow'), sv = $('#serveRow');
   if(sp) sp.addEventListener('click', e => {
-    const b = e.target.closest('[data-spin]'); if(!b) return;
-    LAB.spin = b.dataset.spin;
-    $$('#spinRow .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    labText(); faceReset(); LAB.t0 = performance.now(); LAB.trail = [];
+    const b = e.target.closest('[data-spin]'); if(!b || LAB.quiz.on) return;
+    applyPreset(b.dataset.spin, LAB.serve);
+    LAB.t0 = performance.now(); LAB.trail = [];
   });
   if(sv) sv.addEventListener('click', e => {
-    const b = e.target.closest('[data-serve]'); if(!b) return;
-    LAB.serve = b.dataset.serve;
-    $$('#serveRow .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    labText(); LAB.t0 = performance.now(); LAB.trail = [];
+    const b = e.target.closest('[data-serve]'); if(!b || LAB.quiz.on) return;
+    applyPreset(LAB.spin, b.dataset.serve);
+    LAB.t0 = performance.now(); LAB.trail = [];
   });
   const sr = $('#spinRange'), vr = $('#speedRange');
   if(sr) sr.addEventListener('input', e => {
-    LAB.spinPower = +e.target.value; $('#spinVal').textContent = LAB.spinPower + ' 转/秒';
+    const v = +e.target.value;
+    LAB.rpm = (LAB.spin === 'top') ? -v : (LAB.spin === 'none' ? 0 : v);
+    $('#spinVal').textContent = v + ' rpm';
+    labRecalc(); labText(); faceText();
     LAB.t0 = performance.now(); LAB.trail = [];
   });
   if(vr) vr.addEventListener('input', e => {
-    LAB.speed = +e.target.value; $('#speedVal').textContent = LAB.speed.toFixed(1) + ' m/s';
+    LAB.speed = +e.target.value;
+    $('#speedVal').textContent = LAB.speed.toFixed(1) + ' m/s';
+    labRecalc(); labText(); faceText();
     LAB.t0 = performance.now(); LAB.trail = [];
   });
   const fr = $('#faceRange');
@@ -3188,7 +5583,7 @@ function bindLab(){
   });
   const rp = $('#labReplay');
   if(rp) rp.addEventListener('click', () => { LAB.t0 = performance.now(); LAB.trail = []; });
-  let rt = 0;
+let rt = 0;
   window.addEventListener('resize', () => {
     clearTimeout(rt); rt = setTimeout(() => { if(LAB.visible){ LAB.trail = []; drawLab(performance.now()); } }, 160);
   });
@@ -3201,6 +5596,10 @@ $('#sGear').textContent = GEAR.items.length;
 $('#entryLessons').textContent = LESSONS.length + ' 项技术';
 $('#entryEvents').textContent = EVENTS.length + ' 条赛况';
 $('#entryGear').textContent = GEAR.items.length + ' 件器材 · ' + GEAR.segments.length + ' 个分段';
+$('#entrySearch').textContent = SEARCH_INDEX.length + ' 条索引';
+renderScores();
+renderGearMatrix();
+renderPlan(false);
 
 const upcoming = EVENTS.filter(e => e.status !== 'done');
 const strip = (upcoming.length ? upcoming : EVENTS).slice(0,3);
